@@ -2,17 +2,22 @@ using UnityEngine;
 
 public class PlayerInteraction : MonoBehaviour
 {
+    [SerializeField]
+    private int attackDamage = 10;
+
     void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("You hit: " + collision.gameObject.name + "!");
-    }
-
-    void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Gem"))
+        if (collision.gameObject.CompareTag("Wall"))
         {
-            Destroy(collision.gameObject);
-            Debug.Log("You received a gem!");
+            Debug.Log("Hit: " + collision.gameObject.name);
+        }
+        else if (collision.gameObject.CompareTag("Enemy"))
+        {
+            EnemyHealth enemyHealth = collision.gameObject.GetComponent<EnemyHealth>();
+            if (enemyHealth != null)
+            {
+                enemyHealth.TakeDamage(attackDamage);
+            }
         }
     }
 }
