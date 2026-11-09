@@ -19,6 +19,12 @@ public class EnemyHealth : MonoBehaviour
         enemySpawner = FindFirstObjectByType<EnemySpawner>();
     }
 
+    public void SetSpawner(EnemySpawner spawner)
+    {
+        enemySpawner = spawner;
+    }
+
+    // Hàm nhận sát thương từ đạn hoặc vũ khí của Player
     public void TakeDamage(int damage)
     {
         if (isDead || damage <= 0)
@@ -30,6 +36,7 @@ public class EnemyHealth : MonoBehaviour
 
         Debug.Log("Enemy Health: " + currentHealth);
 
+        // Kiểm tra nếu máu về 0 thì gọi hàm Die
         if (currentHealth == 0)
         {
             Die();
@@ -44,11 +51,14 @@ public class EnemyHealth : MonoBehaviour
         }
 
         isDead = true;
+
+        // Gọi spawner để tạo enemy mới (nếu có)
         if (enemySpawner != null)
         {
             enemySpawner.SpawnEnemy();
         }
 
+        // Hủy (xóa) GameObject Enemy khỏi Scene ngay lập tức
         Destroy(gameObject);
     }
 }
