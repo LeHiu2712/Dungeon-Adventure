@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 253471764}
   - component: {fileID: 253471763}
   - component: {fileID: 253471762}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Gem
   m_TagString: Gem
   m_Icon: {fileID: 0}
@@ -258,7 +258,7 @@ GameObject:
   - component: {fileID: 445264634}
   - component: {fileID: 445264633}
   - component: {fileID: 445264632}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -532,7 +532,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc6bf58095de87c4f972ec9de61aaa9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
-  attackDamage: 10
 --- !u!1 &1111119895
 GameObject:
   m_ObjectHideFlags: 0
@@ -853,60 +852,14 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &1707458026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1707458021}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b67b81884a6c794f87f231a31477a9a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
 --- !u!1 &1744901682
 GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 7663716184975183466, guid: 4b7487cb791a55d42a3710529b2afca4, type: 3}
+  m_PrefabInstance: {fileID: 4011245832797955842}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1744901684}
-  - component: {fileID: 1744901683}
-  - component: {fileID: 1744901688}
-  - component: {fileID: 1744901687}
-  - component: {fileID: 1744901686}
-  - component: {fileID: 1744901685}
-  m_Layer: 0
-  m_Name: Enemy
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1744901683
-MonoBehaviour:
+--- !u!1001 &4011245832797955842
+PrefabInstance:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1744901682}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe27be03e86db534aaea05b7d8af77f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  enemyType: Goblin
-  damage: 25
---- !u!4 &1744901684
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1744901682}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5, y: -3, z: 0}
@@ -1001,7 +954,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc6bf58095de87c4f972ec9de61aaa9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
-  attackDamage: 10
 --- !u!114 &1744901688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1021,6 +973,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 1707458024}
   - {fileID: 735537183}
-  - {fileID: 1744901684}
+  - {fileID: 4011245832797955842}
   - {fileID: 445264634}
   - {fileID: 253471764}
