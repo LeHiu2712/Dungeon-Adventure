@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Gem
   - Enemy
+  - Wall
   layers:
   - Default
   - TransparentFX
@@ -42,6 +43,24 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Ground
+    uniqueID: 2209818181
+    locked: 0
+  - name: BackGround
+    uniqueID: 3921929447
+    locked: 0
+  - name: GroundDetails
+    uniqueID: 1581696143
+    locked: 0
+  - name: Environment
+    uniqueID: 2970882549
+    locked: 0
+  - name: Characters
+    uniqueID: 1639298371
+    locked: 0
+  - name: Foreground
+    uniqueID: 1232442507
     locked: 0
   m_RenderingLayers:
   - Default
