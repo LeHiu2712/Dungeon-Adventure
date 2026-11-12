@@ -5,12 +5,12 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField]
     private int maxHealth = 50;
 
+    [Header("EXP Reward Settings")]
+    [SerializeField] private int expReward = 20; // Số EXP nhận được khi tiêu diệt quái này (Boss có thể chỉnh số lớn hơn)
+
     private int currentHealth;
-
     private bool isDead = false;
-
     private EnemySpawner enemySpawner;
-
 
     [System.Obsolete]
     private void Awake()
@@ -24,7 +24,6 @@ public class EnemyHealth : MonoBehaviour
         enemySpawner = spawner;
     }
 
-    // Hàm nhận sát thương từ đạn hoặc vũ khí của Player
     public void TakeDamage(int damage)
     {
         if (isDead || damage <= 0)
@@ -36,7 +35,6 @@ public class EnemyHealth : MonoBehaviour
 
         Debug.Log("Enemy Health: " + currentHealth);
 
-        // Kiểm tra nếu máu về 0 thì gọi hàm Die
         if (currentHealth == 0)
         {
             Die();
@@ -52,13 +50,25 @@ public class EnemyHealth : MonoBehaviour
 
         isDead = true;
 
-        // Gọi spawner để tạo enemy mới (nếu có)
+        // 1. TÌM PLAYER VÀ CỘNG EXP KHI TIÊU DIỆT ENEMY / BOSS
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            PlayerExperience playerExp = player.GetComponent<PlayerExperience>();
+            if (playerExp != null)
+            {
+                playerExp.GainExperience(expReward);
+                Debug.Log("Tiêu diệt thành công, nhận được " + expReward + " EXP!");
+            }
+        }
+
+        // 2. Gọi spawner để tạo enemy mới (nếu có)
         if (enemySpawner != null)
         {
             enemySpawner.SpawnEnemy();
         }
 
-        // Hủy (xóa) GameObject Enemy khỏi Scene ngay lập tức
+        // 3. Hủy đối tượng Enemy khỏi Scene
         Destroy(gameObject);
     }
 }
