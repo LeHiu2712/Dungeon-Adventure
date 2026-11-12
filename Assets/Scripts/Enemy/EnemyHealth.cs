@@ -50,7 +50,7 @@ public class EnemyHealth : MonoBehaviour
 
         isDead = true;
 
-        // 1. TÌM PLAYER VÀ CỘNG EXP KHI TIÊU DIỆT ENEMY / BOSS
+        // 1. Cộng EXP cho Player
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
@@ -58,17 +58,21 @@ public class EnemyHealth : MonoBehaviour
             if (playerExp != null)
             {
                 playerExp.GainExperience(expReward);
-                Debug.Log("Tiêu diệt thành công, nhận được " + expReward + " EXP!");
             }
         }
 
-        // 2. Gọi spawner để tạo enemy mới (nếu có)
+        // 2. Báo cáo về Spawner (để tính tiến độ ra Boss và gọi tiếp con mới)
         if (enemySpawner != null)
         {
-            enemySpawner.SpawnEnemy();
+            enemySpawner.OnEnemyKilled(); // Trừ số lượng quái để check Boss
+            enemySpawner.SpawnEnemy();    // Gọi sinh con quái tiếp theo
+        }
+        else
+        {
+            Debug.LogWarning("EnemyHealth không tìm thấy EnemySpawner!");
         }
 
-        // 3. Hủy đối tượng Enemy khỏi Scene
+        // 3. Hủy đối tượng hiện tại
         Destroy(gameObject);
     }
 }

@@ -26,7 +26,7 @@ public class BossHealth : MonoBehaviour
 
         currentHealth = Mathf.Max(currentHealth - damage, 0);
 
-        Debug.Log("Enemy Health: " + currentHealth);
+        Debug.Log("Boss Health: " + currentHealth);
 
         if (currentHealth == 0)
         {
