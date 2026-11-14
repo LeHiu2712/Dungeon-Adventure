@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class PlayerClickAttack : MonoBehaviour
 {
-    [Header("Click Attack Settings")]
-    [SerializeField] private GameObject projectilePrefab; // Prefab đạn hoặc hiệu ứng chém (nếu có)
+    [Header("Auto-Aim Attack Settings")]
+    [SerializeField] private GameObject projectilePrefab; // Prefab đạn
     [SerializeField] private float attackDamage = 15;
     [SerializeField] private float attackCooldown = 0.5f;
     
@@ -11,30 +11,27 @@ public class PlayerClickAttack : MonoBehaviour
 
     void Update()
     {
-        // Kiểm tra khi click chuột trái (0)
-
-            if (Time.time >= lastAttackTime + attackCooldown)
-            {
-                PerformDirectionalAttack();
-                lastAttackTime = Time.time;
-            }
+        // Tự động tấn công theo thời gian cooldown (không cần click chuột)
+        if (Time.time >= lastAttackTime + attackCooldown)
+        {
+            PerformDirectionalAttack();
+            lastAttackTime = Time.time;
+        }
     }
 
     void PerformDirectionalAttack()
     {
+        if (Camera.main == null) return;
+
         // 1. Lấy vị trí chuột trong thế giới game (2D)
         Vector3 mouseScreenPosition = Input.mousePosition;
         Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(mouseScreenPosition);
-        mouseWorldPosition.z = 0f; // Đảm bảo z bằng 0 trong game 2D
+        mouseWorldPosition.z = 0f;
 
         // 2. Tính hướng từ Player đến vị trí chuột
         Vector2 attackDirection = (mouseWorldPosition - transform.position).normalized;
 
-        Debug.Log("Tấn công theo hướng: " + attackDirection);
-
-        // 3. Xử lý tấn công tùy theo cơ chế game của bạn:
-        
-        // TRƯỜNG HỢP A: Bắn đạn/phép thuật theo hướng chuột
+        // 3. Khai hỏa đạn hướng về phía chuột
         if (projectilePrefab != null)
         {
             GameObject proj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
@@ -43,10 +40,7 @@ public class PlayerClickAttack : MonoBehaviour
             float angle = Mathf.Atan2(attackDirection.y, attackDirection.x) * Mathf.Rad2Deg;
             proj.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
 
-            // Giả sử Prefab đạn có script xử lý bay, hoặc bạn gán tốc độ ở đây nếu cần.
+            // (Tùy chọn) Truyền sát thương hoặc hướng bay vào script của viên đạn nếu cần
         }
-
-        // TRƯỜNG HỢP B: Tấn công cận chiến dạng hình nón/tia (Raycast hoặc OverlapBox) theo hướng chuột
-        // Bạn có thể dùng Physics2D.Raycast hoặc Raycast theo hướng attackDirection ở đây.
     }
 }

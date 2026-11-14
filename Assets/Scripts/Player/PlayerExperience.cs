@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerExperience : MonoBehaviour
@@ -39,6 +40,23 @@ public class PlayerExperience : MonoBehaviour
         Debug.Log("🎉 CHÚ MỪNG! Player đã lên cấp " + currentLevel + "! Mốc EXP tiếp theo cần: " + GetExpNeededForNextLevel());
 
         // (Tùy chọn) Tăng chỉ số cho Player tại đây khi lên cấp
+        // 1. Dừng thời gian game lại
+        Time.timeScale = 0f;
+
+        // 2. Lấy 3 nâng cấp ngẫu nhiên từ UpgradeManager
+        if (UpgradeManager.Instance != null)
+        {
+            List<UpgradeData> choices = UpgradeManager.Instance.GetRandomUpgrades(3);
+
+            // 3. Hiển thị bảng chọn nâng cấp lên màn hình UI
+            // UIManager.Instance.ShowUpgradeSelectionPanel(choices);
+        }
+        else
+        {
+            Debug.LogError("⚠️ Lỗi: Không tìm thấy UpgradeManager trong Scene hiện tại! Hãy chắc chắn ngài đã tạo một GameObject chứa UpgradeManager.");
+        }
+        // 3. Hiển thị bảng chọn nâng cấp lên màn hình UI
+        // UIManager.Instance.ShowUpgradeSelectionPanel(choices);
     }
 
     // Các hàm getter để hỗ trợ hiển thị lên UI sau này

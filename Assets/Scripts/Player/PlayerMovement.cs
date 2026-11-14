@@ -2,8 +2,7 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField]
-    private float moveSpeed = 5f;
+    [SerializeField] private float moveSpeed = 5f;
 
     private Rigidbody2D rb;
     private Vector2 direction;
@@ -11,25 +10,30 @@ public class PlayerMovement : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        if (rb == null)
+        {
+            Debug.LogError("Thiếu Rigidbody2D trên Player!");
+        }
     }
 
     void Update()
     {
+        // 1. Nhận input từ bàn phím WASD / Mũi tên
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
 
-        Vector2 direction = new(horizontal, vertical);
-        Vector3 movement = new(direction.x, direction.y, 0f);
-
-        transform.position += moveSpeed * Time.deltaTime * movement;
+        // Chuẩn hóa vector hướng để đi chéo không bị nhanh hơn
+        direction = new Vector2(horizontal, vertical).normalized;
     }
 
     void FixedUpdate()
     {
-        Vector2 targetPosition =
-            rb.position + (moveSpeed * Time.fixedDeltaTime * direction);
-
-        rb.MovePosition(targetPosition);
+        // 2. Di chuyển vật lý bằng Rigidbody2D trong FixedUpdate để chống giật hình
+        if (rb != null)
+        {
+            Vector2 targetPosition = rb.position + (moveSpeed * Time.fixedDeltaTime * direction);
+            rb.MovePosition(targetPosition);
+        }
     }
-
 }
+    
