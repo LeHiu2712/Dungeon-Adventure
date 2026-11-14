@@ -12,7 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b76ab1631e8a5452bb261eacf26aeba1, type: 3}
   m_Name: Upgrade_MoveSpeed
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  upgradeID: UP1
+  upgradeID: UGMS1
   upgradeName: "\u0110\u1EA1p Gi\xF3"
-  upgradeIcon: {fileID: 0}
-  upgradeLevels: []
+  upgradeLevels:
+  - level: 1
+    levelIcon: {fileID: 571888161, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    description: "T\u0103ng t\u1ED1c \u0111\u1ED9 di chuy\u1EC3n th\xEAm 5%"
+    modifierValue: 5
+  - level: 2
+    levelIcon: {fileID: -153235859, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    description: "T\u0103ng t\u1ED1c \u0111\u1ED9 di chuy\u1EC3n th\xEAm 10%"
+    modifierValue: 10
+  - level: 3
+    levelIcon: {fileID: -2006005079, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    description: "T\u0103ng t\u1ED1c \u0111\u1ED9 di chuy\u1EC3n th\xEAm 15%"
+    modifierValue: 15
+  - level: 4
+    levelIcon: {fileID: -1536260945, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    description: "T\u0103ng t\u1ED1c \u0111\u1ED9 di chuy\u1EC3n th\xEAm 20%"
+    modifierValue: 20
+  - level: 5
+    levelIcon: {fileID: 1875427299, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    description: "T\u0103ng t\u1ED1c \u0111\u1ED9 di chuy\u1EC3n th\xEAm 25%"
+    modifierValue: 25

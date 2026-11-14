@@ -7,6 +7,9 @@ public class UpgradeLevel
     [Tooltip("Cấp độ của nâng cấp (1 đến 5).")]
     public int level;
 
+    [Tooltip("Icon riêng cho cấp độ này (Khung Đồng, Bạc, Vàng, Bạch Kim, Kim Cương).")]
+    public Sprite levelIcon;
+
     [Tooltip("Mô tả chi tiết hiệu ứng ở cấp độ này.")]
     [TextArea] public string description;
 
@@ -20,15 +23,12 @@ public class UpgradeData : ScriptableObject
     [Header("General Info")]
     [SerializeField] private string upgradeID;
     [SerializeField] private string upgradeName;
-    [SerializeField] private Sprite upgradeIcon;
 
     [Header("Levels Configuration (Max 5 Levels)")]
     [SerializeField] private List<UpgradeLevel> upgradeLevels = new List<UpgradeLevel>();
 
-    // Các thuộc tính (Properties) công khai viết hoa để các Manager truy xuất an toàn
     public string UpgradeID => upgradeID;
     public string UpgradeName => upgradeName;
-    public Sprite UpgradeIcon => upgradeIcon;
     public List<UpgradeLevel> UpgradeLevels => upgradeLevels;
 
     /// <summary>
@@ -44,5 +44,20 @@ public class UpgradeData : ScriptableObject
             }
         }
         return 0f;
+    }
+
+    /// <summary>
+    /// Lấy Sprite Icon tương ứng với cấp độ chỉ định
+    /// </summary>
+    public Sprite GetIconForLevel(int targetLevel)
+    {
+        foreach (var lvl in upgradeLevels)
+        {
+            if (lvl.level == targetLevel)
+            {
+                return lvl.levelIcon;
+            }
+        }
+        return null;
     }
 }
