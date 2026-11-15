@@ -6,6 +6,8 @@ public class CrosshairController : MonoBehaviour
     private RectTransform rectTransform;
     private Canvas canvas;
     private RectTransform canvasRectTransform;
+
+    private bool isPlaying = true; // Theo dõi trạng thái có đang hiển thị tâm ngắm hay không
     private Image crosshairImage;
 
     void Start()
@@ -24,30 +26,17 @@ public class CrosshairController : MonoBehaviour
         {
             canvasRectTransform = canvas.GetComponent<RectTransform>();
         }
+
+        UpdateCrosshairState();
     }
 
     void Update()
     {
-        // Kiểm tra xem game có đang tạm dừng (Time.timeScale == 0) hay không
-        bool isPaused = Time.timeScale == 0f;
+        // Nếu không ở trạng thái chơi (đang pause hoặc game over) thì không cập nhật vị trí tâm ngắm
+        if (!isPlaying || canvas == null) return;
 
-        if (isPaused)
-        {
-            // Khi mở UpgradePanel / Pause: Hiện chuột hệ thống, ẩn hình tâm ngắm
-            if (!Cursor.visible) Cursor.visible = true;
-            if (crosshairImage != null && crosshairImage.enabled) crosshairImage.enabled = false;
-            return;
-        }
-        else
-        {
-            // Khi đang chơi bình thường: Ẩn chuột hệ thống, hiện tâm ngắm
-            if (Cursor.visible) Cursor.visible = false;
-            if (crosshairImage != null && !crosshairImage.enabled) crosshairImage.enabled = true;
-        }
+        Vector2 localPoint;
 
-        if (canvas == null) return;
-
-        // Cập nhật vị trí tâm ngắm theo chuột
         if (canvas.renderMode == RenderMode.ScreenSpaceOverlay)
         {
             rectTransform.position = Input.mousePosition;
