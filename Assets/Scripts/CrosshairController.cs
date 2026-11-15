@@ -47,9 +47,34 @@ public class CrosshairController : MonoBehaviour
                 canvasRectTransform,
                 Input.mousePosition,
                 canvas.worldCamera,
-                out Vector2 localPoint
+                out localPoint
             );
             rectTransform.anchoredPosition = localPoint;
+        }
+    }
+
+    // Hàm nhận lệnh từ GameManager để bật/tắt tâm ngắm và con trỏ chuột
+    public void SetActiveCrosshair(bool active)
+    {
+        isPlaying = active;
+        UpdateCrosshairState();
+    }
+
+    private void UpdateCrosshairState()
+    {
+        // Ẩn/hiện hình ảnh tâm ngắm trên UI
+        if (gameObject != null)
+        {
+            gameObject.SetActive(isPlaying);
+        }
+
+        // Nếu đang chơi (isPlaying = true) -> Ẩn chuột hệ thống để dùng tâm ngắm riêng
+        // Nếu dừng chơi (isPlaying = false, tức Pause/Game Over) -> Hiện con trỏ chuột để bấm nút UI
+        Cursor.visible = !isPlaying;
+
+        if (!isPlaying)
+        {
+            Cursor.lockState = CursorLockMode.None; // Đảm bảo chuột không bị khóa
         }
     }
 }
