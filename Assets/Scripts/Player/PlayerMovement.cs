@@ -3,37 +3,61 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
-
+    [SerializeField] private Animator animator;
     private Rigidbody2D rb;
     private Vector2 direction;
-
-    void Awake()
+    private Vector2 lastDirection = Vector2.down;
+    private void UpdateAnimation()
     {
-        rb = GetComponent<Rigidbody2D>();
-        if (rb == null)
-        {
-            Debug.LogError("Thiếu Rigidbody2D trên Player!");
-        }
-    }
+        if (animator == null) return;
 
+        if (direction.sqrMagnitude > 0.01f)
+        {
+            if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+            {
+                lastDirection = direction.x > 0
+                ? Vector2.right
+                : Vector2.left;
+            }
+            else
+            {
+                lastDirection = direction.y > 0
+                ? Vector2.up
+                : Vector2.down;
+            }
+        }
+
+        animator.SetFloat("DirectionX", lastDirection.x);
+        animator.SetFloat("DirectionY", lastDirection.y);
+    }
     void Update()
     {
         // 1. Nhận input từ bàn phím WASD / Mũi tên
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
-
-        // Chuẩn hóa vector hướng để đi chéo không bị nhanh hơn
-        direction = new Vector2(horizontal, vertical).normalized;
+        direction = new(horizontal, vertical);
+        if (direction.sqrMagnitude > 1f)
+        {
+            direction.Normalize();
+        }
+        UpdateAnimation();
     }
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
 
+        if (animator == null)
+            animator = GetComponent<Animator>();
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+    }
     void FixedUpdate()
     {
-        // 2. Di chuyển vật lý bằng Rigidbody2D trong FixedUpdate để chống giật hình
-        if (rb != null)
-        {
-            Vector2 targetPosition = rb.position + (moveSpeed * Time.fixedDeltaTime * direction);
-            rb.MovePosition(targetPosition);
-        }
+        Vector2 targetPosition =
+        rb.position + (moveSpeed * Time.fixedDeltaTime * direction);
+
+        rb.MovePosition(targetPosition);
     }
 }
     

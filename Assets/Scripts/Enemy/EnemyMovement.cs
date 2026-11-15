@@ -7,11 +7,13 @@ public class EnemyMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private Transform playerTransform;
+    [SerializeField]
+    private Animator animator; // 1. Khai báo biến Animator
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-
+        animator = GetComponent<Animator>();
         GameObject playerObject =
             GameObject.FindGameObjectWithTag("Player");
 
@@ -36,5 +38,18 @@ public class EnemyMovement : MonoBehaviour
             direction * moveSpeed * Time.fixedDeltaTime;
 
         rb.MovePosition(targetPosition);
+
+        if (animator != null)
+        {
+            // Kiểm tra xem Enemy có đang thực sự di chuyển hay không dựa vào vận tốc hoặc khoảng cách
+            bool isMoving = direction.magnitude > 0.01f; 
+            
+            // Gửi trạng thái sang Animator Controller (với điều kiện bạn đã tạo Parameter "IsMoving" kiểu Bool)
+            animator.SetBool("IsMoving", isMoving);
+
+            // Nếu muốn làm hoạt ảnh 4 hướng (Lên/Xuống/Trái/Phải) giống Player thì truyền thêm:
+            animator.SetFloat("DirectionX", direction.x);
+            animator.SetFloat("DirectionY", direction.y);
+        }
     }
 }
