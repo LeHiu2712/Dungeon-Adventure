@@ -1,55 +1,88 @@
+using System;
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class EnemyMovement : MonoBehaviour
 {
-    [SerializeField]
-    private float moveSpeed = 2f;
+    [SerializeField] private float moveSpeed = 2f;
 
     private Rigidbody2D rb;
     private Transform playerTransform;
-    [SerializeField]
-    private Animator animator; // 1. Khai báo biến Animator
 
-    private void Awake()
+    [SerializeField] private Animator animator;
+
+    // Hướng di chuyển thực tế của Enemy
+    private Vector2 movementDirection;
+    private Vector2 lastDirection = Vector2.down;
+
+    void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
-        GameObject playerObject =
-            GameObject.FindGameObjectWithTag("Player");
 
+        if (animator == null)
+            animator = GetComponent<Animator>();
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+    }
+
+    void Start()
+    {
+        FindPlayer();
+    }
+
+    void Update()
+    {
+        // Cập nhật Animation dựa trên hướng di chuyển hiện tại của Enemy
+        UpdateAnimation();
+    }
+
+    void FixedUpdate()
+    {
+        // Nếu chưa tìm thấy player, thử tìm lại
+        if (playerTransform == null)
+        {
+            FindPlayer();
+            if (playerTransform == null) return;
+        }
+
+        // Tính toán hướng di chuyển hướng về phía Player
+        movementDirection = ((Vector2)playerTransform.position - rb.position).normalized;
+
+        // Di chuyển Rigidbody2D
+        Vector2 targetPosition = rb.position + movementDirection * moveSpeed * Time.fixedDeltaTime;
+        rb.MovePosition(targetPosition);
+    }
+
+    private void FindPlayer()
+    {
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
         if (playerObject != null)
         {
             playerTransform = playerObject.transform;
         }
     }
 
-    private void FixedUpdate()
+    private void UpdateAnimation()
     {
-        if (playerTransform == null)
+        if (animator == null) return;
+
+        // Nếu Enemy đang di chuyển (có hướng)
+        if (movementDirection.sqrMagnitude > 0.01f)
         {
-            return;
+            if (Mathf.Abs(movementDirection.x) > Mathf.Abs(movementDirection.y))
+            {
+                lastDirection = movementDirection.x > 0 ? Vector2.right : Vector2.left;
+            }
+            else
+            {
+                lastDirection = movementDirection.y > 0 ? Vector2.up : Vector2.down;
+            }
         }
 
-        Vector2 direction =
-            ((Vector2)playerTransform.position - rb.position).normalized;
-
-        Vector2 targetPosition =
-            rb.position +
-            direction * moveSpeed * Time.fixedDeltaTime;
-
-        rb.MovePosition(targetPosition);
-
-        if (animator != null)
-        {
-            // Kiểm tra xem Enemy có đang thực sự di chuyển hay không dựa vào vận tốc hoặc khoảng cách
-            bool isMoving = direction.magnitude > 0.01f; 
-            
-            // Gửi trạng thái sang Animator Controller (với điều kiện bạn đã tạo Parameter "IsMoving" kiểu Bool)
-            animator.SetBool("IsMoving", isMoving);
-
-            // Nếu muốn làm hoạt ảnh 4 hướng (Lên/Xuống/Trái/Phải) giống Player thì truyền thêm:
-            animator.SetFloat("DirectionX", direction.x);
-            animator.SetFloat("DirectionY", direction.y);
-        }
+        // Truyền tham số cho Animator Controller
+        animator.SetFloat("DirectionX", lastDirection.x);
+        animator.SetFloat("DirectionY", lastDirection.y);
+        animator.SetFloat("Speed", movementDirection.magnitude);
     }
 }
