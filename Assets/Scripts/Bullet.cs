@@ -4,7 +4,7 @@ public class Bullet : MonoBehaviour
 {
     [SerializeField] private float speed = 10f;
     [SerializeField] private int damage = 15;
-    [SerializeField] private float lifeTime = 3f; 
+    [SerializeField] private float lifeTime = 3f;
 
     private bool hasHit = false; // Biến cờ kiểm tra xem đạn đã va chạm chưa
 
@@ -18,6 +18,14 @@ public class Bullet : MonoBehaviour
         transform.Translate(Vector3.right * speed * Time.deltaTime);
     }
 
+    /// <summary>
+    /// Hàm nhận sát thương thực tế được truyền từ PlayerClickAttack khi bắn đạn
+    /// </summary>
+    public void SetDamage(int newDamage)
+    {
+        damage = newDamage;
+    }
+
     void OnTriggerEnter2D(Collider2D collision)
     {
         // Nếu đạn đã chạm vật thể trước đó rồi thì bỏ qua không xử lý nữa
@@ -26,32 +34,32 @@ public class Bullet : MonoBehaviour
         // 1. Nếu đạn trúng Wall (Tường) trước
         if (collision.CompareTag("Wall"))
         {
-            hasHit = true; 
+            hasHit = true;
             Debug.Log("Đạn đã chạm tường và bị hủy!");
-            Destroy(gameObject); 
+            Destroy(gameObject);
             return;
         }
 
         // 2. Nếu đạn trúng Enemy (Quái thường)
         if (collision.CompareTag("Enemy"))
         {
-            hasHit = true; 
-            
+            hasHit = true;
+
             EnemyHealth enemyHealth = collision.GetComponent<EnemyHealth>();
             if (enemyHealth != null)
             {
                 enemyHealth.TakeDamage(damage);
             }
-            
-            Destroy(gameObject); 
-            return; // Thêm return để kết thúc sự kiện va chạm ngay
+
+            Destroy(gameObject);
+            return;
         }
 
         // 3. Nếu đạn trúng Boss
         if (collision.CompareTag("Boss"))
         {
-            hasHit = true; 
-            
+            hasHit = true;
+
             BossHealth bossHealth = collision.GetComponent<BossHealth>();
             if (bossHealth != null)
             {
@@ -62,8 +70,8 @@ public class Bullet : MonoBehaviour
             {
                 Debug.LogWarning("Boss không có component BossHealth!");
             }
-            
-            Destroy(gameObject); 
+
+            Destroy(gameObject);
             return;
         }
     }

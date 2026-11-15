@@ -35,7 +35,7 @@ public class UpgradeManager : MonoBehaviour
         foreach (var upg in allUpgrades)
         {
             int nextLvl = GetNextLevel(upg.UpgradeID);
-            if (nextLvl <= 5) // Chỉ đưa vào danh sách quay nếu chưa max cấp 5
+            if (nextLvl <= 5)
             {
                 availableList.Add(upg);
             }
@@ -55,22 +55,46 @@ public class UpgradeManager : MonoBehaviour
     // Áp dụng nâng cấp khi người chơi bấm chọn thẻ
     public void ApplyUpgrade(UpgradeData upgrade, int newLevel)
     {
-        // Cập nhật cấp độ mới vào từ điển theo dõi
         currentUpgradeLevels[upgrade.UpgradeID] = newLevel;
 
-        // Lấy giá trị Modifier từ ScriptableObject
         float modifier = upgrade.GetValueForLevel(newLevel);
-        Debug.Log($"Đã chọn: {upgrade.UpgradeName} (Lv.{newLevel}) - Giá trị: {modifier}");
+        Debug.Log($"<color=cyan>[UPGRADE]</color> Đã chọn: {upgrade.UpgradeName} (Lv.{newLevel}) | +{modifier}%");
 
-        // Áp dụng vào từng Component tương ứng trên Player
-        if (upgrade.UpgradeID == "UGMS1") // Đạp Gió (Tốc độ di chuyển)
+        switch (upgrade.UpgradeID)
         {
-            PlayerMovement movement = FindFirstObjectByType<PlayerMovement>();
-            if (movement != null)
-            {
-                movement.ApplySpeedUpgrade(modifier);
-            }
+            case "UGMS1": // Đạp Gió (Tốc độ di chuyển)
+                PlayerMovement movement = FindFirstObjectByType<PlayerMovement>();
+                if (movement != null)
+                {
+                    movement.ApplySpeedUpgrade(modifier);
+                }
+                break;
+
+            case "UGMH1": // Cường Tráng (Tăng Máu Tối Đa)
+                PlayerHealth health = FindFirstObjectByType<PlayerHealth>();
+                if (health != null)
+                {
+                    health.ApplyMaxHealthUpgrade(modifier);
+                }
+                break;
+
+            case "UGAR1": // Mũi Tên Bạc (Tăng ATK cho cả ClickAttack và AreaAttack)
+                PlayerClickAttack clickAttack = FindFirstObjectByType<PlayerClickAttack>();
+                if (clickAttack != null)
+                {
+                    clickAttack.ApplyAttackUpgrade(modifier);
+                }
+
+                PlayerAreaAttack areaAttack = FindFirstObjectByType<PlayerAreaAttack>();
+                if (areaAttack != null)
+                {
+                    areaAttack.ApplyAttackUpgrade(modifier);
+                }
+                break;
+
+            default:
+                Debug.LogWarning($"Chưa cấu hình xử lý cho Upgrade ID: {upgrade.UpgradeID}");
+                break;
         }
-        // Ngài có thể thêm else if cho các UpgradeID khác (Máu, Sát thương, Aura...) tại đây
     }
 }

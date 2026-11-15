@@ -4,10 +4,16 @@ public class PlayerClickAttack : MonoBehaviour
 {
     [Header("Auto-Aim Attack Settings")]
     [SerializeField] private GameObject projectilePrefab; // Prefab đạn
-    [SerializeField] private float attackDamage = 15;
+    [SerializeField] private int attackDamage = 15;       // Sát thương gốc trên Inspector
     [SerializeField] private float attackCooldown = 0.5f;
-    
+
+    private int currentAttackDamage;
     private float lastAttackTime;
+
+    void Awake()
+    {
+        currentAttackDamage = attackDamage;
+    }
 
     void Update()
     {
@@ -35,12 +41,29 @@ public class PlayerClickAttack : MonoBehaviour
         if (projectilePrefab != null)
         {
             GameObject proj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
-            
+
             // Xoay viên đạn hướng về phía chuột
             float angle = Mathf.Atan2(attackDirection.y, attackDirection.x) * Mathf.Rad2Deg;
             proj.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
 
-            // (Tùy chọn) Truyền sát thương hoặc hướng bay vào script của viên đạn nếu cần
+            // Truyền sát thương đã nâng cấp sang script Bullet trên viên đạn
+            // Lưu ý: Mở script Bullet.cs của bạn và thêm hàm public void SetDamage(int dmg) { damage = dmg; } nếu chưa có
+            Bullet bulletScript = proj.GetComponent<Bullet>();
+            if (bulletScript != null)
+            {
+                bulletScript.SetDamage(currentAttackDamage);
+            }
         }
     }
+
+    /// <summary>
+    /// Hàm được UpgradeManager gọi khi chọn thẻ tăng ATK (UGAR1)
+    /// </summary>
+    public void ApplyAttackUpgrade(float percentBonus)
+    {
+        currentAttackDamage = Mathf.RoundToInt(attackDamage * (1f + percentBonus / 100f));
+        Debug.Log($"[ClickAttack] Đã nâng cấp ATK (+{percentBonus}%)! Sát thương đạn: {currentAttackDamage}");
+    }
+
+    public int GetCurrentDamage() => currentAttackDamage;
 }
