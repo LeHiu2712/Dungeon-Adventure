@@ -6420,10 +6420,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_239
+      name: Player_Run_Up_01
       rect:
         serializedVersion: 2
-        x: 19
+        x: 20
         y: 962
         width: 25
         height: 49
@@ -6442,7 +6442,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_240
+      name: Player_Run_Up_02
       rect:
         serializedVersion: 2
         x: 84
@@ -6464,7 +6464,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_241
+      name: Player_Run_Up_03
       rect:
         serializedVersion: 2
         x: 147
@@ -6486,7 +6486,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_242
+      name: Player_Run_Up_04
       rect:
         serializedVersion: 2
         x: 211
@@ -6508,7 +6508,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_243
+      name: Player_Run_Up_05
       rect:
         serializedVersion: 2
         x: 276
@@ -6530,7 +6530,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_244
+      name: Player_Run_Up_06
       rect:
         serializedVersion: 2
         x: 339
@@ -6552,7 +6552,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_245
+      name: Player_Run_Up_07
       rect:
         serializedVersion: 2
         x: 404
@@ -6574,7 +6574,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_246
+      name: Player_Run_Up_08
       rect:
         serializedVersion: 2
         x: 466
@@ -6596,7 +6596,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_247
+      name: Player_Run_Left_01
       rect:
         serializedVersion: 2
         x: 17
@@ -6618,7 +6618,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_248
+      name: Player_Run_Left_02
       rect:
         serializedVersion: 2
         x: 82
@@ -6640,7 +6640,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_249
+      name: Player_Run_Left_03
       rect:
         serializedVersion: 2
         x: 146
@@ -6662,7 +6662,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_250
+      name: Player_Run_Left_04
       rect:
         serializedVersion: 2
         x: 209
@@ -6684,7 +6684,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_251
+      name: Player_Run_Left_05
       rect:
         serializedVersion: 2
         x: 272
@@ -6706,7 +6706,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_252
+      name: Player_Run_Left_06
       rect:
         serializedVersion: 2
         x: 338
@@ -6728,7 +6728,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_253
+      name: Player_Run_Left_07
       rect:
         serializedVersion: 2
         x: 402
@@ -6750,7 +6750,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_254
+      name: Player_Run_Left_08
       rect:
         serializedVersion: 2
         x: 465
@@ -6772,7 +6772,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_255
+      name: Player_Run_Down_01
       rect:
         serializedVersion: 2
         x: 20
@@ -6794,7 +6794,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_256
+      name: Player_Run_Down_02
       rect:
         serializedVersion: 2
         x: 83
@@ -6816,7 +6816,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_257
+      name: Player_Run_Down_03
       rect:
         serializedVersion: 2
         x: 146
@@ -6838,7 +6838,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_258
+      name: Player_Run_Down_04
       rect:
         serializedVersion: 2
         x: 212
@@ -6860,7 +6860,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_259
+      name: Player_Run_Down_05
       rect:
         serializedVersion: 2
         x: 276
@@ -6882,7 +6882,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_260
+      name: Player_Run_Down_06
       rect:
         serializedVersion: 2
         x: 339
@@ -6904,7 +6904,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_261
+      name: Player_Run_Down_07
       rect:
         serializedVersion: 2
         x: 403
@@ -6926,7 +6926,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_262
+      name: Player_Run_Down_08
       rect:
         serializedVersion: 2
         x: 468
@@ -6948,7 +6948,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_263
+      name: Player_Run_Right_01
       rect:
         serializedVersion: 2
         x: 16
@@ -6970,7 +6970,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_264
+      name: Player_Run_Right_02
       rect:
         serializedVersion: 2
         x: 84
@@ -6992,11 +6992,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_265
+      name: Player_Run_Right_03
       rect:
         serializedVersion: 2
         x: 150
-        y: 768
+        y: 769
         width: 24
         height: 49
       alignment: 0
@@ -7014,11 +7014,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_266
+      name: Player_Run_Right_04
       rect:
         serializedVersion: 2
         x: 208
-        y: 772
+        y: 773
         width: 31
         height: 47
       alignment: 0
@@ -7036,7 +7036,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_267
+      name: Player_Run_Right_05
       rect:
         serializedVersion: 2
         x: 272
@@ -7058,7 +7058,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_268
+      name: Player_Run_Right_06
       rect:
         serializedVersion: 2
         x: 342
@@ -7080,7 +7080,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_269
+      name: Player_Run_Right_07
       rect:
         serializedVersion: 2
         x: 405
@@ -7102,7 +7102,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player_03_270
+      name: Player_Run_Right_08
       rect:
         serializedVersion: 2
         x: 464
@@ -8985,7 +8985,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      1: 6108617556271448839
+      1: 393016311011838883
       Player_03_0: 607851211015933881
       Player_03_1: 4792971709795354052
       Player_03_10: 7220938871792623044
@@ -9134,42 +9134,10 @@ TextureImporter:
       Player_03_236: -1714388948493423479
       Player_03_237: -1272784834957579345
       Player_03_238: -3507613705044603204
-      Player_03_239: 596948598148326896
       Player_03_24: 8732241357706830035
-      Player_03_240: 7574244267092766226
-      Player_03_241: -2135628665061470770
-      Player_03_242: -3188663118191197128
-      Player_03_243: -7443988595445082251
-      Player_03_244: -4416349478681439811
-      Player_03_245: 3528545333294311447
-      Player_03_246: 7622086093414235184
-      Player_03_247: -6220685379442803160
-      Player_03_248: 953402319717764326
-      Player_03_249: -5420028790999567646
       Player_03_25: 3889787743084258303
-      Player_03_250: -742454872315795944
-      Player_03_251: -564916969528045864
-      Player_03_252: -979340880946469923
-      Player_03_253: -7370298853091389724
-      Player_03_254: -2804824377539274476
-      Player_03_255: -2518443219574781709
-      Player_03_256: -7464097521787406427
-      Player_03_257: 5331225641365288340
-      Player_03_258: 8133982463961137993
-      Player_03_259: -2582247639813208535
       Player_03_26: 7516729983015581514
-      Player_03_260: -1878917928204521577
-      Player_03_261: -4113491847422718539
-      Player_03_262: -6519279371057678122
-      Player_03_263: 393016311011838883
-      Player_03_264: 1850671940315899044
-      Player_03_265: -6418797719712812069
-      Player_03_266: 763598691501419741
-      Player_03_267: 4349481967825683122
-      Player_03_268: -9022925113158086828
-      Player_03_269: -2982617612539860650
       Player_03_27: 3628995879357270730
-      Player_03_270: -3962754320591685550
       Player_03_271: 7066434601270521301
       Player_03_272: 6706753297046343157
       Player_03_273: -7398659007150293236
@@ -9341,6 +9309,39 @@ TextureImporter:
       Player_Idle_Right_02: 1547610919054499214
       Player_Idle_up_01: -7585350793316217406
       Player_Idle_up_02: 7084570538706978489
+      Player_Run_Down_01: -2518443219574781709
+      Player_Run_Down_02: -7464097521787406427
+      Player_Run_Down_03: 5331225641365288340
+      Player_Run_Down_04: 8133982463961137993
+      Player_Run_Down_05: -2582247639813208535
+      Player_Run_Down_06: -1878917928204521577
+      Player_Run_Down_07: -4113491847422718539
+      Player_Run_Down_08: -6519279371057678122
+      Player_Run_Left_01: -6220685379442803160
+      Player_Run_Left_02: 953402319717764326
+      Player_Run_Left_03: -5420028790999567646
+      Player_Run_Left_04: -742454872315795944
+      Player_Run_Left_05: -564916969528045864
+      Player_Run_Left_06: -979340880946469923
+      Player_Run_Left_07: -7370298853091389724
+      Player_Run_Left_08: -2804824377539274476
+      Player_Run_Left_0Player_Run_Left_0: 953402319717764326
+      Player_Run_Right_01: 393016311011838883
+      Player_Run_Right_02: 1850671940315899044
+      Player_Run_Right_03: -6418797719712812069
+      Player_Run_Right_04: 763598691501419741
+      Player_Run_Right_05: 4349481967825683122
+      Player_Run_Right_06: -9022925113158086828
+      Player_Run_Right_07: -2982617612539860650
+      Player_Run_Right_08: -3962754320591685550
+      Player_Run_Up_01: 596948598148326896
+      Player_Run_Up_02: 7574244267092766226
+      Player_Run_Up_03: -2135628665061470770
+      Player_Run_Up_04: -3188663118191197128
+      Player_Run_Up_05: -7443988595445082251
+      Player_Run_Up_06: -4416349478681439811
+      Player_Run_Up_07: 3528545333294311447
+      Player_Run_Up_08: 7622086093414235184
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
