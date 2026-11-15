@@ -105,7 +105,7 @@ GameObject:
   - component: {fileID: 4418351874207932752}
   - component: {fileID: 5705879874727876492}
   - component: {fileID: 7839943174060387567}
-  - component: {fileID: 6402026901395531244}
+  - component: {fileID: 4508146834037487611}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Enemy
@@ -229,6 +229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 50
+  expReward: 20
 --- !u!114 &7839943174060387567
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,7 +243,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   moveSpeed: 2
---- !u!114 &6402026901395531244
+--- !u!114 &4508146834037487611
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -251,7 +252,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7663716184975183466}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6980c5bf42be0e0439ee7fe5e2a31618, type: 3}
+  m_Script: {fileID: 11500000, guid: f7882b81693cbf8459ebdaad87d90666, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefab: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombat
+  attackDamage: 25

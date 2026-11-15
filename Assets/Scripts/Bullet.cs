@@ -26,16 +26,16 @@ public class Bullet : MonoBehaviour
         // 1. Nếu đạn trúng Wall (Tường) trước
         if (collision.CompareTag("Wall"))
         {
-            hasHit = true; // Đánh dấu là đã chạm
+            hasHit = true; 
             Debug.Log("Đạn đã chạm tường và bị hủy!");
-            Destroy(gameObject); // Hủy ngay lập tức
+            Destroy(gameObject); 
             return;
         }
 
-        // 2. Nếu đạn trúng Enemy
+        // 2. Nếu đạn trúng Enemy (Quái thường)
         if (collision.CompareTag("Enemy"))
         {
-            hasHit = true; // Đánh dấu là đã chạm để tránh gây damage lần 2
+            hasHit = true; 
             
             EnemyHealth enemyHealth = collision.GetComponent<EnemyHealth>();
             if (enemyHealth != null)
@@ -43,7 +43,28 @@ public class Bullet : MonoBehaviour
                 enemyHealth.TakeDamage(damage);
             }
             
-            Destroy(gameObject); // Hủy viên đạn
+            Destroy(gameObject); 
+            return; // Thêm return để kết thúc sự kiện va chạm ngay
+        }
+
+        // 3. Nếu đạn trúng Boss
+        if (collision.CompareTag("Boss"))
+        {
+            hasHit = true; 
+            
+            BossHealth bossHealth = collision.GetComponent<BossHealth>();
+            if (bossHealth != null)
+            {
+                bossHealth.TakeDamage(damage);
+                Debug.Log("Đạn đã trúng Boss và gây " + damage + " sát thương!");
+            }
+            else
+            {
+                Debug.LogWarning("Boss không có component BossHealth!");
+            }
+            
+            Destroy(gameObject); 
+            return;
         }
     }
 }

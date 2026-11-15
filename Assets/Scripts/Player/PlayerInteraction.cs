@@ -20,4 +20,13 @@ public class PlayerInteraction : MonoBehaviour
             }
         }
     }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Gem"))
+        {
+            Debug.Log("You received a gem !");
+            Destroy(collision.gameObject);
+        }
+    }
 }
