@@ -65,52 +65,44 @@ public class UpgradeUI : MonoBehaviour
     /// <summary>
     /// Hàm mở bảng nâng cấp và hiển thị danh sách 3 lựa chọn
     /// </summary>
-    public void ShowUpgradeOptions(List<UpgradeData> options)
+    public void ShowUpgradeOptions(List<UpgradeOffer> offers)
     {
-        if (upgradePanel == null || options == null || options.Count == 0) return;
+        if (upgradePanel == null || offers == null || offers.Count == 0) return;
 
         upgradePanel.SetActive(true);
 
         for (int i = 0; i < cards.Length; i++)
         {
-            if (i < options.Count)
+            if (i < offers.Count)
             {
                 cards[i].cardButton.gameObject.SetActive(true);
-                UpgradeData data = options[i];
+                UpgradeOffer currentOffer = offers[i];
+                UpgradeData data = currentOffer.upgradeData;
+                UpgradeRarity rarity = currentOffer.rarity;
 
-                // Lấy cấp độ tiếp theo của nâng cấp này từ UpgradeManager
-                int nextLevel = UpgradeManager.Instance.GetNextLevel(data.UpgradeID);
-
-                // Cập nhật UI cho từng thẻ
                 if (cards[i].nameText != null)
                     cards[i].nameText.text = data.UpgradeName;
 
                 if (cards[i].levelText != null)
-                    cards[i].levelText.text = $"Lv. {nextLevel}";
+                {
+                    cards[i].levelText.text = GetRarityDisplayName(rarity);
+                    cards[i].levelText.color = GetRarityColor(rarity);
+                }
 
                 if (cards[i].iconImage != null)
                 {
-                    cards[i].iconImage.sprite = data.GetIconForLevel(nextLevel);
+                    cards[i].iconImage.sprite = data.GetIconForRarity(rarity);
                     cards[i].iconImage.preserveAspect = true;
                 }
 
                 if (cards[i].descriptionText != null)
                 {
-                    string desc = "";
-                    foreach (var lvl in data.UpgradeLevels)
-                    {
-                        if (lvl.level == nextLevel)
-                        {
-                            desc = lvl.description;
-                            break;
-                        }
-                    }
-                    cards[i].descriptionText.text = desc;
+                    cards[i].descriptionText.text = data.GetFormattedDescription(rarity);
                 }
 
-                // Xóa sự kiện click cũ và gán sự kiện chọn thẻ mới
+
                 cards[i].cardButton.onClick.RemoveAllListeners();
-                cards[i].cardButton.onClick.AddListener(() => OnCardSelected(data, nextLevel));
+                cards[i].cardButton.onClick.AddListener(() => OnCardSelected(currentOffer));
             }
             else
             {
@@ -119,14 +111,11 @@ public class UpgradeUI : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Xử lý khi người chơi bấm chọn 1 trong 3 thẻ
-    /// </summary>
-    private void OnCardSelected(UpgradeData selectedUpgrade, int newLevel)
+    private void OnCardSelected(UpgradeOffer selectedOffer)
     {
         if (UpgradeManager.Instance != null)
         {
-            UpgradeManager.Instance.ApplyUpgrade(selectedUpgrade, newLevel);
+            UpgradeManager.Instance.ApplyUpgrade(selectedOffer);
         }
 
         if (upgradePanel != null)
@@ -136,4 +125,31 @@ public class UpgradeUI : MonoBehaviour
 
         Time.timeScale = 1f;
     }
+
+    private string GetRarityDisplayName(UpgradeRarity rarity)
+    {
+        switch (rarity)
+        {
+            case UpgradeRarity.Common: return "Thông Thường";
+            case UpgradeRarity.Rare: return "Cực Hiếm";
+            case UpgradeRarity.Epic: return "Sử Thi";
+            case UpgradeRarity.Legendary: return "Thần Thoại";
+            case UpgradeRarity.Heroic: return "Anh Hùng";
+            default: return "";
+        }
+    }
+
+    private Color GetRarityColor(UpgradeRarity rarity)
+    {
+        switch (rarity)
+        {
+            case UpgradeRarity.Common: return Color.white;                         // Trắng
+            case UpgradeRarity.Rare: return new Color(0.2f, 0.8f, 1f);         // Xanh lam sáng
+            case UpgradeRarity.Epic: return new Color(0.75f, 0.3f, 1f);        // Tím
+            case UpgradeRarity.Legendary: return new Color(1f, 0.8f, 0.1f);         // Vàng kim
+            case UpgradeRarity.Heroic: return new Color(1f, 0.3f, 0.3f);         // Đỏ rực
+            default: return Color.white;
+        }
+    }
+
 }

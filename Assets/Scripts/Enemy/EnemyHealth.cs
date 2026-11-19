@@ -39,7 +39,7 @@ public class EnemyHealth : MonoBehaviour
         enemySpawner = spawner;
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, int critTier = 0)
     {
         if (isDead || damage <= 0)
         {
@@ -48,19 +48,23 @@ public class EnemyHealth : MonoBehaviour
 
         currentHealth = Mathf.Max(currentHealth - damage, 0);
 
-        // Cập nhật thanh máu trên đầu quái
+        // Hiển thị con số sát thương nhảy lên tại vị trí của Enemy/Boss
+        if (DamagePopupManager.Instance != null)
+        {
+            DamagePopupManager.Instance.ShowDamage(damage, transform.position, critTier);
+        }
+
         if (healthBar != null)
         {
             healthBar.UpdateHealth(currentHealth);
         }
-
-        Debug.Log("Enemy Health: " + currentHealth);
 
         if (currentHealth == 0)
         {
             Die();
         }
     }
+
 
     private void Die()
     {

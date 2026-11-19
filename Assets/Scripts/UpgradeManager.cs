@@ -1,15 +1,26 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[System.Serializable]
+public class UpgradeOffer
+{
+    public UpgradeData upgradeData;
+    public UpgradeRarity rarity;
+}
+
 public class UpgradeManager : MonoBehaviour
 {
     public static UpgradeManager Instance;
 
-    [Header("Danh sách tất cả các nâng cấp trong game")]
+    [Header("Danh sách tất cả các loại nâng cấp")]
     [SerializeField] private List<UpgradeData> allUpgrades;
 
-    // Lưu trữ cấp độ hiện tại của từng nâng cấp trong lượt chơi (Key: UpgradeID, Value: CurrentLevel)
-    private Dictionary<string, int> currentUpgradeLevels = new Dictionary<string, int>();
+    [Header("Tỷ lệ rơi theo Độ Hiếm (Trọng số)")]
+    [SerializeField] private float commonWeight = 50f;    // Thông Thường (50%)
+    [SerializeField] private float rareWeight = 25f;      // Cực Hiếm (25%)
+    [SerializeField] private float epicWeight = 15f;      // Sử Thi (15%)
+    [SerializeField] private float legendaryWeight = 7f;  // Thần Thoại (7%)
+    [SerializeField] private float heroicWeight = 3f;     // Anh Hùng (3%)
 
     private void Awake()
     {
@@ -17,84 +28,112 @@ public class UpgradeManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    // Lấy cấp độ tiếp theo của một nâng cấp (nếu chưa có thì là 1)
-    public int GetNextLevel(string upgradeID)
+    /// <summary>
+    /// Quay ngẫu nhiên độ hiếm dựa trên trọng số
+    /// </summary>
+    private UpgradeRarity RollRandomRarity()
     {
-        if (currentUpgradeLevels.ContainsKey(upgradeID))
-        {
-            return currentUpgradeLevels[upgradeID] + 1;
-        }
-        return 1;
+        float totalWeight = commonWeight + rareWeight + epicWeight + legendaryWeight + heroicWeight;
+        float randomVal = Random.Range(0f, totalWeight);
+
+        if (randomVal < commonWeight) return UpgradeRarity.Common;
+        randomVal -= commonWeight;
+
+        if (randomVal < rareWeight) return UpgradeRarity.Rare;
+        randomVal -= rareWeight;
+
+        if (randomVal < epicWeight) return UpgradeRarity.Epic;
+        randomVal -= epicWeight;
+
+        if (randomVal < legendaryWeight) return UpgradeRarity.Legendary;
+
+        return UpgradeRarity.Heroic;
     }
 
-    // Lấy ra 3 nâng cấp ngẫu nhiên (chưa đạt cấp tối đa 5)
-    public List<UpgradeData> GetRandomUpgrades(int count = 3)
+    /// <summary>
+    /// Lấy ra 3 thẻ nâng cấp ĐỘC NHẤT về loại, nhưng NGẪU NHIÊN về độ hiếm
+    /// </summary>
+    public List<UpgradeOffer> GetRandomUpgradeOffers(int count = 3)
     {
-        List<UpgradeData> availableList = new List<UpgradeData>();
+        List<UpgradeData> availablePool = new List<UpgradeData>(allUpgrades);
+        List<UpgradeOffer> offers = new List<UpgradeOffer>();
 
-        foreach (var upg in allUpgrades)
+        for (int i = 0; i < count && availablePool.Count > 0; i++)
         {
-            int nextLvl = GetNextLevel(upg.UpgradeID);
-            if (nextLvl <= 5)
+            // 1. Chọn ngẫu nhiên 1 loại nâng cấp và xóa khỏi pool để không trùng loại
+            int randomIndex = Random.Range(0, availablePool.Count);
+            UpgradeData chosenData = availablePool[randomIndex];
+            availablePool.RemoveAt(randomIndex);
+
+            // 2. Quay ngẫu nhiên độ hiếm cho loại nâng cấp này
+            UpgradeRarity rolledRarity = RollRandomRarity();
+
+            offers.Add(new UpgradeOffer
             {
-                availableList.Add(upg);
-            }
+                upgradeData = chosenData,
+                rarity = rolledRarity
+            });
         }
 
-        List<UpgradeData> selectedList = new List<UpgradeData>();
-        for (int i = 0; i < count && availableList.Count > 0; i++)
-        {
-            int randomIndex = Random.Range(0, availableList.Count);
-            selectedList.Add(availableList[randomIndex]);
-            availableList.RemoveAt(randomIndex);
-        }
-
-        return selectedList;
+        return offers;
     }
 
-    // Áp dụng nâng cấp khi người chơi bấm chọn thẻ
-    public void ApplyUpgrade(UpgradeData upgrade, int newLevel)
+    /// <summary>
+    /// Áp dụng nâng cấp cộng dồn dựa trên loại nâng cấp và độ hiếm đã chọn
+    /// </summary>
+    public void ApplyUpgrade(UpgradeOffer offer)
     {
-        currentUpgradeLevels[upgrade.UpgradeID] = newLevel;
-
-        float modifier = upgrade.GetValueForLevel(newLevel);
-        Debug.Log($"<color=cyan>[UPGRADE]</color> Đã chọn: {upgrade.UpgradeName} (Lv.{newLevel}) | +{modifier}%");
+        UpgradeData upgrade = offer.upgradeData;
+        float modifier = upgrade.GetValueForRarity(offer.rarity);
 
         switch (upgrade.UpgradeID)
         {
-            case "UGMS1": // Đạp Gió (Tốc độ di chuyển)
+            case "UGMS1": // Windwalker (Movement Speed)
                 PlayerMovement movement = FindFirstObjectByType<PlayerMovement>();
-                if (movement != null)
-                {
-                    movement.ApplySpeedUpgrade(modifier);
-                }
+                if (movement != null) movement.ApplySpeedUpgrade(modifier);
                 break;
 
-            case "UGMH1": // Cường Tráng (Tăng Máu Tối Đa)
+            case "UGMH1": // Ironclad (Max HP)
                 PlayerHealth health = FindFirstObjectByType<PlayerHealth>();
-                if (health != null)
-                {
-                    health.ApplyMaxHealthUpgrade(modifier);
-                }
+                if (health != null) health.ApplyMaxHealthUpgrade(modifier);
                 break;
 
-            case "UGAR1": // Mũi Tên Bạc (Tăng ATK cho cả ClickAttack và AreaAttack)
-                PlayerClickAttack clickAttack = FindFirstObjectByType<PlayerClickAttack>();
-                if (clickAttack != null)
-                {
-                    clickAttack.ApplyAttackUpgrade(modifier);
-                }
+            case "UGAR1": // Lethal Force (Attack Damage)
+                PlayerClickAttack clickAtk = FindFirstObjectByType<PlayerClickAttack>();
+                if (clickAtk != null) clickAtk.ApplyAttackUpgrade(modifier);
 
-                PlayerAreaAttack areaAttack = FindFirstObjectByType<PlayerAreaAttack>();
-                if (areaAttack != null)
-                {
-                    areaAttack.ApplyAttackUpgrade(modifier);
-                }
+                PlayerAreaAttack areaAtk = FindFirstObjectByType<PlayerAreaAttack>();
+                if (areaAtk != null) areaAtk.ApplyAttackUpgrade(modifier);
+                break;
+
+            case "UGAS1": // Swift Hands (Attack Speed)
+                PlayerClickAttack clickSpd = FindFirstObjectByType<PlayerClickAttack>();
+                if (clickSpd != null) clickSpd.ApplyAttackSpeedUpgrade(modifier);
+
+                PlayerAreaAttack areaSpd = FindFirstObjectByType<PlayerAreaAttack>();
+                if (areaSpd != null) areaSpd.ApplyAttackSpeedUpgrade(modifier);
+                break;
+
+            case "UGCR1": // Deadly Precision (Crit Rate)
+                PlayerClickAttack clickCritR = FindFirstObjectByType<PlayerClickAttack>();
+                if (clickCritR != null) clickCritR.ApplyCritRateUpgrade(modifier);
+
+                PlayerAreaAttack areaCritR = FindFirstObjectByType<PlayerAreaAttack>();
+                if (areaCritR != null) areaCritR.ApplyCritRateUpgrade(modifier);
+                break;
+
+            case "UGCD1": // Brutal Impact (Crit Damage)
+                PlayerClickAttack clickCritD = FindFirstObjectByType<PlayerClickAttack>();
+                if (clickCritD != null) clickCritD.ApplyCritDamageUpgrade(modifier);
+
+                PlayerAreaAttack areaCritD = FindFirstObjectByType<PlayerAreaAttack>();
+                if (areaCritD != null) areaCritD.ApplyCritDamageUpgrade(modifier);
                 break;
 
             default:
-                Debug.LogWarning($"Chưa cấu hình xử lý cho Upgrade ID: {upgrade.UpgradeID}");
+                Debug.LogWarning($"No upgrade logic configured for ID: {upgrade.UpgradeID}");
                 break;
         }
     }
+
 }

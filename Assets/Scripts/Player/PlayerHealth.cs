@@ -2,9 +2,10 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
-    [SerializeField] private int maxHealth = 100; // Máu tối đa gốc trên Inspector
+    [SerializeField] private int maxHealth = 100;
     private int currentMaxHealth;
     private int currentHealth;
+    private float totalHealthBonusPercent = 0f; // Cộng dồn % máu tối đa
 
     [SerializeField] private HealthBarUI healthBarUI;
     [SerializeField] private GameManager gameManager;
@@ -49,22 +50,21 @@ public class PlayerHealth : MonoBehaviour
     public void ApplyMaxHealthUpgrade(float percentBonus)
     {
         int oldMaxHealth = currentMaxHealth;
+        totalHealthBonusPercent += percentBonus;
 
-        // Tính máu tối đa mới dựa trên máu gốc
-        currentMaxHealth = Mathf.RoundToInt(maxHealth * (1f + percentBonus / 100f));
+        currentMaxHealth = Mathf.RoundToInt(maxHealth * (1f + totalHealthBonusPercent / 100f));
 
-        // Cộng thêm phần máu tối đa vừa tăng vào lượng máu hiện tại
+        // Cộng phần máu tối đa vừa tăng thêm vào máu hiện tại
         int healthGained = currentMaxHealth - oldMaxHealth;
         currentHealth += healthGained;
 
-        // Cập nhật lại thanh máu trên giao diện
         if (healthBarUI != null)
         {
             healthBarUI.SetMaxHealth(currentMaxHealth);
             healthBarUI.SetHealth(currentHealth);
         }
 
-        Debug.Log($"[PlayerHealth] Đã nâng cấp Cường Tráng (+{percentBonus}%)! HP: {currentHealth}/{currentMaxHealth}");
+        Debug.Log($"[Cường Tráng] +{percentBonus}% (Tổng bonus: +{totalHealthBonusPercent}%) -> HP: {currentHealth}/{currentMaxHealth}");
     }
 
     public int GetMaxHealth() => currentMaxHealth;
