@@ -8,12 +8,14 @@ public class GameManager : MonoBehaviour
 
     private bool isGameOver;
     private bool isPaused;
-    
+    private float previousTimeScale = 1f; // Lưu lại timeScale trước khi bật Pause
+
     private CrosshairController crosshairController; // Tham chiếu tới script tâm ngắm
 
     private void Start()
     {
         Time.timeScale = 1f;
+        previousTimeScale = 1f;
         isGameOver = false;
         isPaused = false;
 
@@ -29,7 +31,7 @@ public class GameManager : MonoBehaviour
         {
             pausePanel.SetActive(false);
         }
-        
+
         // Bắt đầu game: hiện tâm ngắm, ẩn chuột hệ thống
         if (crosshairController != null)
         {
@@ -42,6 +44,9 @@ public class GameManager : MonoBehaviour
         if (isGameOver || isPaused) return;
 
         isPaused = true;
+
+        // 1. Lưu lại timeScale hiện tại (0f nếu đang mở UpgradePanel, 1f nếu đang chơi)
+        previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
 
         if (pausePanel != null) pausePanel.SetActive(true);
@@ -58,14 +63,18 @@ public class GameManager : MonoBehaviour
         if (isGameOver || !isPaused) return;
 
         isPaused = false;
-        Time.timeScale = 1f;
+
+        // 2. Khôi phục đúng timeScale trước đó
+        Time.timeScale = previousTimeScale;
 
         if (pausePanel != null) pausePanel.SetActive(false);
 
-        // KHI TIẾP TỤC GAME: HIỆN lại tâm ngắm, ẩn chuột hệ thống
+        // 3. Chỉ bật lại tâm ngắm nếu game thực sự tiếp tục chạy (previousTimeScale > 0)
+        // Nếu đang dở bảng chọn nâng cấp (previousTimeScale == 0), giữ nguyên chuột hệ thống để chọn thẻ
         if (crosshairController != null)
         {
-            crosshairController.SetActiveCrosshair(true);
+            bool isReturningToGameplay = previousTimeScale > 0f;
+            crosshairController.SetActiveCrosshair(isReturningToGameplay);
         }
     }
 

@@ -130,11 +130,11 @@ public class UpgradeUI : MonoBehaviour
     {
         switch (rarity)
         {
-            case UpgradeRarity.Common: return "Thông Thường";
-            case UpgradeRarity.Rare: return "Cực Hiếm";
-            case UpgradeRarity.Epic: return "Sử Thi";
-            case UpgradeRarity.Legendary: return "Thần Thoại";
-            case UpgradeRarity.Heroic: return "Anh Hùng";
+            case UpgradeRarity.Common: return "Common";
+            case UpgradeRarity.Rare: return "Rare";
+            case UpgradeRarity.Epic: return "Epic";
+            case UpgradeRarity.Legendary: return "Legendary";
+            case UpgradeRarity.Heroic: return "Heroic";
             default: return "";
         }
     }
