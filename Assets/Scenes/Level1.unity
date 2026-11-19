@@ -286,6 +286,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 50
   expReward: 20
+  healthBar: {fileID: 0}
 --- !u!114 &302123598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -434,7 +435,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1639298371
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5873860230860708176, guid: 79fcb949be3f2264e9f6b6f170f0798d, type: 3}
@@ -540,7 +541,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1639298371
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
@@ -37420,7 +37421,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1198258006}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17b030416d0cbe34693961e76e2d3ef8, type: 3}
   m_Name: 
@@ -37428,6 +37429,8 @@ MonoBehaviour:
   projectilePrefab: {fileID: 49807407660614469, guid: a4833c33f50d84742bd54b740d5fe04e, type: 3}
   attackDamage: 15
   attackCooldown: 0.5
+  baseCritRate: 5
+  baseCritDamage: 150
 --- !u!114 &1198258008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37435,7 +37438,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1198258006}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd6ee20d5c2a0d94e80fdf8137b0d54e, type: 3}
   m_Name: 
@@ -37446,6 +37449,8 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
+  baseCritRate: 5
+  baseCritDamage: 150
 --- !u!114 &1198258009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37459,6 +37464,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
   attackDamage: 10
+  expPerGem: 25
 --- !u!61 &1198258010
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -37544,7 +37550,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba79c5c0217058744be65a383bca4575, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 5
+  baseMoveSpeed: 5
   animator: {fileID: 1198258016}
 --- !u!114 &1198258013
 MonoBehaviour:
@@ -37620,7 +37626,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1639298371
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 234367100878646641, guid: 39832fca6170b4944a2da14068cfc6ef, type: 3}
