@@ -5,6 +5,7 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float speed = 10f;
     [SerializeField] private int damage = 15;
     [SerializeField] private float lifeTime = 3f;
+    private int critTier = 0;
 
     private bool hasHit = false; // Biến cờ kiểm tra xem đạn đã va chạm chưa
 
@@ -21,9 +22,11 @@ public class Bullet : MonoBehaviour
     /// <summary>
     /// Hàm nhận sát thương thực tế được truyền từ PlayerClickAttack khi bắn đạn
     /// </summary>
-    public void SetDamage(int newDamage)
+
+    public void SetDamage(int newDamage, int newCritTier = 0)
     {
         damage = newDamage;
+        critTier = newCritTier;
     }
 
     void OnTriggerEnter2D(Collider2D collision)
@@ -48,7 +51,7 @@ public class Bullet : MonoBehaviour
             EnemyHealth enemyHealth = collision.GetComponent<EnemyHealth>();
             if (enemyHealth != null)
             {
-                enemyHealth.TakeDamage(damage);
+                enemyHealth.TakeDamage(damage, critTier);
             }
 
             Destroy(gameObject);
@@ -63,7 +66,7 @@ public class Bullet : MonoBehaviour
             BossHealth bossHealth = collision.GetComponent<BossHealth>();
             if (bossHealth != null)
             {
-                bossHealth.TakeDamage(damage);
+                bossHealth.TakeDamage(damage, critTier);
                 Debug.Log("Đạn đã trúng Boss và gây " + damage + " sát thương!");
             }
             else

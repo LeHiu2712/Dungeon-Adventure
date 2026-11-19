@@ -41,7 +41,8 @@ public class PlayerExperience : MonoBehaviour
 
         if (UpgradeManager.Instance != null)
         {
-            List<UpgradeData> choices = UpgradeManager.Instance.GetRandomUpgrades(3);
+            List<UpgradeOffer> choices = UpgradeManager.Instance.GetRandomUpgradeOffers(3);
+
 
             // Nếu còn thẻ nâng cấp để chọn thì mới dừng game và hiện UI
             if (choices.Count > 0 && UpgradeUI.Instance != null)

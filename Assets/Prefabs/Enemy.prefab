@@ -547,7 +547,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 50
-  expReward: 20
+  expReward: 100
+  healthBar: {fileID: 0}
 --- !u!114 &7839943174060387567
 MonoBehaviour:
   m_ObjectHideFlags: 0

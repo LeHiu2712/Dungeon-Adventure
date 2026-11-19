@@ -13,25 +13,21 @@ MonoBehaviour:
   m_Name: Upgrade_MaxHP
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeID: UGMH1
-  upgradeName: "C\u01B0\u1EDDng Tr\xE1ng"
-  upgradeLevels:
-  - level: 1
-    levelIcon: {fileID: -1853091812240255975, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    description: "T\u0103ng M\xE1u T\u1ED1i \u0110a th\xEAm 5%"
-    modifierValue: 5
-  - level: 2
-    levelIcon: {fileID: -1031847064, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    description: "T\u0103ng M\xE1u T\u1ED1i \u0110a th\xEAm 10%"
+  upgradeName: Ironclad
+  descriptionTemplate: Increases Base Max HP by {value}%.
+  rarityTiers:
+  - rarity: 0
+    rarityIcon: {fileID: -1853091812240255975, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
     modifierValue: 10
-  - level: 3
-    levelIcon: {fileID: -1728431133, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    description: "T\u0103ng M\xE1u T\u1ED1i \u0110a th\xEAm 15%"
-    modifierValue: 15
-  - level: 4
-    levelIcon: {fileID: -795475366, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    description: "T\u0103ng M\xE1u T\u1ED1i \u0110a th\xEAm 20%"
+  - rarity: 1
+    rarityIcon: {fileID: -1031847064, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
     modifierValue: 20
-  - level: 5
-    levelIcon: {fileID: -1503631953, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    description: "T\u0103ng M\xE1u T\u1ED1i \u0110a th\xEAm 25%"
-    modifierValue: 25
+  - rarity: 2
+    rarityIcon: {fileID: -1728431133, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    modifierValue: 30
+  - rarity: 3
+    rarityIcon: {fileID: -795475366, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    modifierValue: 40
+  - rarity: 4
+    rarityIcon: {fileID: -1503631953, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    modifierValue: 50

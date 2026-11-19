@@ -1,19 +1,25 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-[System.Serializable]
-public class UpgradeLevel
+public enum UpgradeRarity
 {
-    [Tooltip("Cấp độ của nâng cấp (1 đến 5).")]
-    public int level;
+    Common = 0,
+    Rare = 1,
+    Epic = 2,
+    Legendary = 3,
+    Heroic = 4
+}
 
-    [Tooltip("Icon riêng cho cấp độ này (Khung Đồng, Bạc, Vàng, Bạch Kim, Kim Cương).")]
-    public Sprite levelIcon;
+[System.Serializable]
+public class UpgradeRarityTier
+{
+    [Tooltip("Độ hiếm của bậc nâng cấp này.")]
+    public UpgradeRarity rarity;
 
-    [Tooltip("Mô tả chi tiết hiệu ứng ở cấp độ này.")]
-    [TextArea] public string description;
+    [Tooltip("Icon riêng cho độ hiếm này.")]
+    public Sprite rarityIcon;
 
-    [Tooltip("Giá trị gia tăng hoặc biến số sửa đổi (Modifier value).")]
+    [Tooltip("Giá trị % cộng dồn (VD: 10, 20, 30...).")]
     public float modifierValue;
 }
 
@@ -24,40 +30,49 @@ public class UpgradeData : ScriptableObject
     [SerializeField] private string upgradeID;
     [SerializeField] private string upgradeName;
 
-    [Header("Levels Configuration (Max 5 Levels)")]
-    [SerializeField] private List<UpgradeLevel> upgradeLevels = new List<UpgradeLevel>();
+    [Tooltip("Mẫu mô tả dùng chung cho cả 5 độ hiếm. Dùng {value} để tự động chèn chỉ số Modifier Value.")]
+    [TextArea]
+    [SerializeField] private string descriptionTemplate = "Increases Base Stat by {value}%.";
+
+    [Header("Rarities Configuration (5 Độ Hiếm)")]
+    [SerializeField] private List<UpgradeRarityTier> rarityTiers = new List<UpgradeRarityTier>();
 
     public string UpgradeID => upgradeID;
     public string UpgradeName => upgradeName;
-    public List<UpgradeLevel> UpgradeLevels => upgradeLevels;
+    public List<UpgradeRarityTier> RarityTiers => rarityTiers;
 
-    /// <summary>
-    /// Lấy giá trị gia tăng theo cấp độ chỉ định
-    /// </summary>
-    public float GetValueForLevel(int targetLevel)
+    public UpgradeRarityTier GetTierData(UpgradeRarity targetRarity)
     {
-        foreach (var lvl in upgradeLevels)
+        foreach (var tier in rarityTiers)
         {
-            if (lvl.level == targetLevel)
+            if (tier.rarity == targetRarity)
             {
-                return lvl.modifierValue;
+                return tier;
             }
         }
-        return 0f;
+        return rarityTiers.Count > 0 ? rarityTiers[0] : null;
+    }
+
+    public float GetValueForRarity(UpgradeRarity targetRarity)
+    {
+        var tier = GetTierData(targetRarity);
+        return tier != null ? tier.modifierValue : 0f;
+    }
+
+    public Sprite GetIconForRarity(UpgradeRarity targetRarity)
+    {
+        var tier = GetTierData(targetRarity);
+        return tier != null ? tier.rarityIcon : null;
     }
 
     /// <summary>
-    /// Lấy Sprite Icon tương ứng với cấp độ chỉ định
+    /// Tự động thay thế {value} trong Description Template bằng Modifier Value của độ hiếm tương ứng
     /// </summary>
-    public Sprite GetIconForLevel(int targetLevel)
+    public string GetFormattedDescription(UpgradeRarity targetRarity)
     {
-        foreach (var lvl in upgradeLevels)
-        {
-            if (lvl.level == targetLevel)
-            {
-                return lvl.levelIcon;
-            }
-        }
-        return null;
+        if (string.IsNullOrEmpty(descriptionTemplate)) return "";
+
+        float val = GetValueForRarity(targetRarity);
+        return descriptionTemplate.Replace("{value}", val.ToString());
     }
 }

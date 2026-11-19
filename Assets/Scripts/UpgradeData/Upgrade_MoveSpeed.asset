@@ -13,25 +13,21 @@ MonoBehaviour:
   m_Name: Upgrade_MoveSpeed
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeID: UGMS1
-  upgradeName: "\u0110\u1EA1p Gi\xF3"
-  upgradeLevels:
-  - level: 1
-    levelIcon: {fileID: 571888161, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    description: "T\u0103ng t\u1ED1c \u0111\u1ED9 di chuy\u1EC3n th\xEAm 5%"
-    modifierValue: 5
-  - level: 2
-    levelIcon: {fileID: -153235859, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    description: "T\u0103ng t\u1ED1c \u0111\u1ED9 di chuy\u1EC3n th\xEAm 10%"
+  upgradeName: Windwalker
+  descriptionTemplate: Increases Base Attack Speed by {value}%.
+  rarityTiers:
+  - rarity: 0
+    rarityIcon: {fileID: 571888161, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
     modifierValue: 10
-  - level: 3
-    levelIcon: {fileID: -2006005079, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    description: "T\u0103ng t\u1ED1c \u0111\u1ED9 di chuy\u1EC3n th\xEAm 15%"
-    modifierValue: 15
-  - level: 4
-    levelIcon: {fileID: -1536260945, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    description: "T\u0103ng t\u1ED1c \u0111\u1ED9 di chuy\u1EC3n th\xEAm 20%"
+  - rarity: 1
+    rarityIcon: {fileID: -153235859, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
     modifierValue: 20
-  - level: 5
-    levelIcon: {fileID: 1875427299, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    description: "T\u0103ng t\u1ED1c \u0111\u1ED9 di chuy\u1EC3n th\xEAm 25%"
-    modifierValue: 25
+  - rarity: 2
+    rarityIcon: {fileID: -2006005079, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    modifierValue: 30
+  - rarity: 3
+    rarityIcon: {fileID: -1536260945, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    modifierValue: 40
+  - rarity: 4
+    rarityIcon: {fileID: 1875427299, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    modifierValue: 50

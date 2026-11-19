@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private float baseMoveSpeed = 5f; // Tốc độ gốc ban đầu
+    [SerializeField] private float baseMoveSpeed = 5f;
     private float currentMoveSpeed;
+    private float totalSpeedBonusPercent = 0f; // Cộng dồn % tốc độ
     [SerializeField] private Animator animator;
     private Rigidbody2D rb;
     private Vector2 direction;
@@ -60,11 +61,11 @@ public class PlayerMovement : MonoBehaviour
 
     public void ApplySpeedUpgrade(float percentBonus)
     {
-        // Công thức: Tốc độ mới = Tốc độ gốc * (1 + Phần trăm / 100)
-        // Ví dụ: base = 5, percentBonus = 10 -> 5 * (1 + 0.10) = 5.5
-        currentMoveSpeed = baseMoveSpeed * (1f + percentBonus / 100f);
+        totalSpeedBonusPercent += percentBonus;
+        // Công thức: 5 + (5 * (5 + 15) / 100) = 5 + 1 = 6
+        currentMoveSpeed = baseMoveSpeed * (1f + totalSpeedBonusPercent / 100f);
 
-        Debug.Log($"Đã nâng cấp Đạp Gió (+{percentBonus}%)! Tốc độ hiện tại: {currentMoveSpeed}");
+        Debug.Log($"[Đạp Gió] +{percentBonus}% (Tổng bonus: +{totalSpeedBonusPercent}%) -> Tốc độ hiện tại: {currentMoveSpeed}");
     }
     void FixedUpdate()
     {
