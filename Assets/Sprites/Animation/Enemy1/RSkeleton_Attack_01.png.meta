@@ -1,0 +1,1469 @@
+fileFormatVersion: 2
+guid: 61226b98984a2164492dd26d36338280
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7355069077025007654
+    second: RSkeleton_Attack_01_0
+  - first:
+      213: 1979751738834235242
+    second: RSkeleton_Attack_01_1
+  - first:
+      213: -1397806820745334744
+    second: RSkeleton_Attack_01_2
+  - first:
+      213: -2887961177442741962
+    second: RSkeleton_Attack_01_3
+  - first:
+      213: -1156511423977287881
+    second: RSkeleton_Attack_01_4
+  - first:
+      213: 7138444761870006079
+    second: RSkeleton_Attack_01_5
+  - first:
+      213: 9196490945714549414
+    second: RSkeleton_Attack_01_6
+  - first:
+      213: -1173185444536721253
+    second: RSkeleton_Attack_01_7
+  - first:
+      213: -6121352745998491264
+    second: RSkeleton_Attack_01_8
+  - first:
+      213: 5955045977071006355
+    second: RSkeleton_Attack_01_9
+  - first:
+      213: 5029377375937595326
+    second: RSkeleton_Attack_01_10
+  - first:
+      213: -5701235755846527767
+    second: RSkeleton_Attack_01_11
+  - first:
+      213: 7181819902356948771
+    second: RSkeleton_Attack_01_12
+  - first:
+      213: -6672152310004313778
+    second: RSkeleton_Attack_01_13
+  - first:
+      213: 5662541563697984279
+    second: RSkeleton_Attack_01_14
+  - first:
+      213: -7567021670853940287
+    second: RSkeleton_Attack_01_15
+  - first:
+      213: -4784957553144255045
+    second: RSkeleton_Attack_01_16
+  - first:
+      213: -5322081508930679803
+    second: RSkeleton_Attack_01_17
+  - first:
+      213: 7485877337929134978
+    second: RSkeleton_Attack_01_18
+  - first:
+      213: -674538776001983191
+    second: RSkeleton_Attack_01_19
+  - first:
+      213: 5534320508538502244
+    second: RSkeleton_Attack_01_20
+  - first:
+      213: 7514159106783553193
+    second: RSkeleton_Attack_01_21
+  - first:
+      213: 5578515690791634468
+    second: RSkeleton_Attack_01_22
+  - first:
+      213: 8660964202187055352
+    second: RSkeleton_Attack_01_23
+  - first:
+      213: -6658118113565493078
+    second: RSkeleton_Attack_01_24
+  - first:
+      213: -5281228148488796228
+    second: RSkeleton_Attack_01_25
+  - first:
+      213: -4354176897304527867
+    second: RSkeleton_Attack_01_26
+  - first:
+      213: -6108069098740580077
+    second: RSkeleton_Attack_01_27
+  - first:
+      213: -71882354157326930
+    second: RSkeleton_Attack_01_28
+  - first:
+      213: -1905264494494811622
+    second: RSkeleton_Attack_01_29
+  - first:
+      213: -4574542613694258542
+    second: RSkeleton_Attack_01_30
+  - first:
+      213: 8861287682327660000
+    second: RSkeleton_Attack_01_31
+  - first:
+      213: -6340913070792651704
+    second: RSkeleton_Attack_01_32
+  - first:
+      213: 3728087593983846538
+    second: RSkeleton_Attack_01_33
+  - first:
+      213: -7960857403692878116
+    second: RSkeleton_Attack_01_34
+  - first:
+      213: -2385215582052468073
+    second: RSkeleton_Attack_01_35
+  - first:
+      213: -2674941787518252425
+    second: RSkeleton_Attack_01_36
+  - first:
+      213: -2947530505482397400
+    second: RSkeleton_Attack_01_37
+  - first:
+      213: -2970858874075172133
+    second: RSkeleton_Attack_01_38
+  - first:
+      213: 3158944984569924255
+    second: RSkeleton_Attack_01_39
+  - first:
+      213: -2596202143569824190
+    second: RSkeleton_Attack_01_40
+  - first:
+      213: -6834794874922879562
+    second: RSkeleton_Attack_01_41
+  - first:
+      213: -4448214727123799432
+    second: RSkeleton_Attack_01_42
+  - first:
+      213: -1847147533142433211
+    second: RSkeleton_Attack_01_43
+  - first:
+      213: 4716047702989814215
+    second: RSkeleton_Attack_01_44
+  - first:
+      213: 7956278570036549266
+    second: RSkeleton_Attack_01_45
+  - first:
+      213: -656467471737144112
+    second: RSkeleton_Attack_01_46
+  - first:
+      213: 9167687992834260519
+    second: RSkeleton_Attack_01_47
+  - first:
+      213: -6098180587982477186
+    second: RSkeleton_Attack_01_48
+  - first:
+      213: -8320632957641724446
+    second: RSkeleton_Attack_01_49
+  - first:
+      213: 4544415537551614814
+    second: RSkeleton_Attack_01_50
+  - first:
+      213: 1011975383544228956
+    second: RSkeleton_Attack_01_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 202
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62829825b54721660800000000000000
+      internalID: 7355069077025007654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_1
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 200
+        width: 44
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6f2da0a7bd797b10800000000000000
+      internalID: 1979751738834235242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_2
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 200
+        width: 43
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8203bd83a1ef99ce0800000000000000
+      internalID: -1397806820745334744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_3
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 200
+        width: 24
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63118653c96ebe7d0800000000000000
+      internalID: -2887961177442741962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_4
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 200
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f0723ccfe33ffe0800000000000000
+      internalID: -1156511423977287881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_5
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 200
+        width: 27
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f37720890b9d01360800000000000000
+      internalID: 7138444761870006079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_6
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 200
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a2796f3acf70af70800000000000000
+      internalID: 9196490945714549414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_7
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 200
+        width: 27
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b90eab2dd0208bfe0800000000000000
+      internalID: -1173185444536721253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_8
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 200
+        width: 29
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 081e5ed1c169c0ba0800000000000000
+      internalID: -6121352745998491264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_9
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 200
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 392bf64d3c294a250800000000000000
+      internalID: 5955045977071006355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_10
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 200
+        width: 24
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb7852e9310fbc540800000000000000
+      internalID: 5029377375937595326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_11
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 200
+        width: 24
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e41308594421e0b0800000000000000
+      internalID: -5701235755846527767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_12
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 200
+        width: 24
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32701d87623faa360800000000000000
+      internalID: 7181819902356948771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 138
+        width: 53
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4114ea13d0c763a0800000000000000
+      internalID: -6672152310004313778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_14
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 138
+        width: 43
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7137a1efc83659e40800000000000000
+      internalID: 5662541563697984279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_15
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 138
+        width: 43
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb6115d1e98cf690800000000000000
+      internalID: -7567021670853940287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_16
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 138
+        width: 45
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbda38b057a689db0800000000000000
+      internalID: -4784957553144255045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_17
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 138
+        width: 46
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c0382b01b2426b0800000000000000
+      internalID: -5322081508930679803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_18
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 138
+        width: 47
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283b967e6cd23e760800000000000000
+      internalID: 7485877337929134978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 138
+        width: 48
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92dcc2d9e8e83a6f0800000000000000
+      internalID: -674538776001983191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_20
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 138
+        width: 48
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46cb8903e2bddcc40800000000000000
+      internalID: 5534320508538502244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_21
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 138
+        width: 47
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a6a99955e7a74860800000000000000
+      internalID: 7514159106783553193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_22
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 138
+        width: 38
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 426049be67eda6d40800000000000000
+      internalID: 5578515690791634468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_23
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 138
+        width: 36
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f0ebbbdd0de13870800000000000000
+      internalID: 8660964202187055352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_24
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 138
+        width: 33
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8b5581adc9993a0800000000000000
+      internalID: -6658118113565493078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_25
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 138
+        width: 41
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb70887eafe45b6b0800000000000000
+      internalID: -5281228148488796228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_26
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 74
+        width: 43
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c73fa6e2bd293c0800000000000000
+      internalID: -4354176897304527867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_27
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 75
+        width: 43
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31107024487cb3ba0800000000000000
+      internalID: -6108069098740580077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_28
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 75
+        width: 43
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead65d6316f900ff0800000000000000
+      internalID: -71882354157326930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_29
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 72
+        width: 26
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1af87a69042f85e0800000000000000
+      internalID: -1905264494494811622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_30
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 72
+        width: 25
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 292edd4dab5f380c0800000000000000
+      internalID: -4574542613694258542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_31
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 73
+        width: 25
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e54fada23e99fa70800000000000000
+      internalID: 8861287682327660000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_32
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 73
+        width: 25
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84cc5cf582d8008a0800000000000000
+      internalID: -6340913070792651704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_33
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 74
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a88a2fa1ae3dcb330800000000000000
+      internalID: 3728087593983846538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_34
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 74
+        width: 26
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6f859ae5a558190800000000000000
+      internalID: -7960857403692878116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_35
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 72
+        width: 25
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79a3907c01306eed0800000000000000
+      internalID: -2385215582052468073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_36
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 72
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a4020ed92b0ead0800000000000000
+      internalID: -2674941787518252425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_37
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 72
+        width: 23
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82918183f944817d0800000000000000
+      internalID: -2947530505482397400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_38
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 72
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2bee4289365c6d0800000000000000
+      internalID: -2970858874075172133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_39
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 10
+        width: 54
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9aca460ab3d6db20800000000000000
+      internalID: 3158944984569924255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_40
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 10
+        width: 43
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 246b96bd7ef68fbd0800000000000000
+      internalID: -2596202143569824190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_41
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 10
+        width: 43
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b5bf87064ee521a0800000000000000
+      internalID: -6834794874922879562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_42
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 10
+        width: 45
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 872ff19f544c442c0800000000000000
+      internalID: -4448214727123799432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_43
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 10
+        width: 46
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5426e4fea1d9d56e0800000000000000
+      internalID: -1847147533142433211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_44
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 10
+        width: 47
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c931803664c27140800000000000000
+      internalID: 4716047702989814215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_45
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 10
+        width: 48
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 296d41d84316a6e60800000000000000
+      internalID: 7956278570036549266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_46
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 10
+        width: 48
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dc32840052c3e6f0800000000000000
+      internalID: -656467471737144112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_47
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 10
+        width: 47
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72eff7038ab2a3f70800000000000000
+      internalID: 9167687992834260519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_48
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 10
+        width: 38
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e782f159019ee5ba0800000000000000
+      internalID: -6098180587982477186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_49
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 10
+        width: 36
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed6b5dd86c278c80800000000000000
+      internalID: -8320632957641724446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_50
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 10
+        width: 33
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e53a783aad1011f30800000000000000
+      internalID: 4544415537551614814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Attack_01_51
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 10
+        width: 41
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5ce799ef324b0e00800000000000000
+      internalID: 1011975383544228956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RSkeleton_Attack_01_0: 7355069077025007654
+      RSkeleton_Attack_01_1: 1979751738834235242
+      RSkeleton_Attack_01_10: 5029377375937595326
+      RSkeleton_Attack_01_11: -5701235755846527767
+      RSkeleton_Attack_01_12: 7181819902356948771
+      RSkeleton_Attack_01_13: -6672152310004313778
+      RSkeleton_Attack_01_14: 5662541563697984279
+      RSkeleton_Attack_01_15: -7567021670853940287
+      RSkeleton_Attack_01_16: -4784957553144255045
+      RSkeleton_Attack_01_17: -5322081508930679803
+      RSkeleton_Attack_01_18: 7485877337929134978
+      RSkeleton_Attack_01_19: -674538776001983191
+      RSkeleton_Attack_01_2: -1397806820745334744
+      RSkeleton_Attack_01_20: 5534320508538502244
+      RSkeleton_Attack_01_21: 7514159106783553193
+      RSkeleton_Attack_01_22: 5578515690791634468
+      RSkeleton_Attack_01_23: 8660964202187055352
+      RSkeleton_Attack_01_24: -6658118113565493078
+      RSkeleton_Attack_01_25: -5281228148488796228
+      RSkeleton_Attack_01_26: -4354176897304527867
+      RSkeleton_Attack_01_27: -6108069098740580077
+      RSkeleton_Attack_01_28: -71882354157326930
+      RSkeleton_Attack_01_29: -1905264494494811622
+      RSkeleton_Attack_01_3: -2887961177442741962
+      RSkeleton_Attack_01_30: -4574542613694258542
+      RSkeleton_Attack_01_31: 8861287682327660000
+      RSkeleton_Attack_01_32: -6340913070792651704
+      RSkeleton_Attack_01_33: 3728087593983846538
+      RSkeleton_Attack_01_34: -7960857403692878116
+      RSkeleton_Attack_01_35: -2385215582052468073
+      RSkeleton_Attack_01_36: -2674941787518252425
+      RSkeleton_Attack_01_37: -2947530505482397400
+      RSkeleton_Attack_01_38: -2970858874075172133
+      RSkeleton_Attack_01_39: 3158944984569924255
+      RSkeleton_Attack_01_4: -1156511423977287881
+      RSkeleton_Attack_01_40: -2596202143569824190
+      RSkeleton_Attack_01_41: -6834794874922879562
+      RSkeleton_Attack_01_42: -4448214727123799432
+      RSkeleton_Attack_01_43: -1847147533142433211
+      RSkeleton_Attack_01_44: 4716047702989814215
+      RSkeleton_Attack_01_45: 7956278570036549266
+      RSkeleton_Attack_01_46: -656467471737144112
+      RSkeleton_Attack_01_47: 9167687992834260519
+      RSkeleton_Attack_01_48: -6098180587982477186
+      RSkeleton_Attack_01_49: -8320632957641724446
+      RSkeleton_Attack_01_5: 7138444761870006079
+      RSkeleton_Attack_01_50: 4544415537551614814
+      RSkeleton_Attack_01_51: 1011975383544228956
+      RSkeleton_Attack_01_6: 9196490945714549414
+      RSkeleton_Attack_01_7: -1173185444536721253
+      RSkeleton_Attack_01_8: -6121352745998491264
+      RSkeleton_Attack_01_9: 5955045977071006355
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

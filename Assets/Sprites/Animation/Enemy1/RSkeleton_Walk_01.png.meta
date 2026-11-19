@@ -1,0 +1,1053 @@
+fileFormatVersion: 2
+guid: 79fcb949be3f2264e9f6b6f170f0798d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 617420953287031459
+    second: RSkeleton_Walk_01_0
+  - first:
+      213: -6207878452162824005
+    second: RSkeleton_Walk_01_1
+  - first:
+      213: -758421551154281567
+    second: RSkeleton_Walk_01_2
+  - first:
+      213: 3634556469772503399
+    second: RSkeleton_Walk_01_3
+  - first:
+      213: -1859108927526394499
+    second: RSkeleton_Walk_01_4
+  - first:
+      213: 7165891939044255021
+    second: RSkeleton_Walk_01_5
+  - first:
+      213: -3272178911199896738
+    second: RSkeleton_Walk_01_6
+  - first:
+      213: 316034280774085161
+    second: RSkeleton_Walk_01_7
+  - first:
+      213: 5827170242566482681
+    second: RSkeleton_Walk_01_8
+  - first:
+      213: -1826542030097850155
+    second: RSkeleton_Walk_01_9
+  - first:
+      213: 4103099767077450709
+    second: RSkeleton_Walk_01_10
+  - first:
+      213: 1259914124424365273
+    second: RSkeleton_Walk_01_11
+  - first:
+      213: 5629188967739897769
+    second: RSkeleton_Walk_01_12
+  - first:
+      213: 1553436234908746150
+    second: RSkeleton_Walk_01_13
+  - first:
+      213: -5903102430338532184
+    second: RSkeleton_Walk_01_14
+  - first:
+      213: 2228229210053393274
+    second: RSkeleton_Walk_01_15
+  - first:
+      213: 8892229090661693109
+    second: RSkeleton_Walk_01_16
+  - first:
+      213: -1363713409274730916
+    second: RSkeleton_Walk_01_17
+  - first:
+      213: 5873860230860708176
+    second: RSkeleton_Walk_01_18
+  - first:
+      213: 1895112181020255480
+    second: RSkeleton_Walk_01_19
+  - first:
+      213: -6192536201256598977
+    second: RSkeleton_Walk_01_20
+  - first:
+      213: 1586381329296005786
+    second: RSkeleton_Walk_01_21
+  - first:
+      213: 5041546953787037211
+    second: RSkeleton_Walk_01_22
+  - first:
+      213: -938065809807740082
+    second: RSkeleton_Walk_01_23
+  - first:
+      213: -4960503784468959487
+    second: RSkeleton_Walk_01_24
+  - first:
+      213: 8188054683327037390
+    second: RSkeleton_Walk_01_25
+  - first:
+      213: -6158189367714787373
+    second: RSkeleton_Walk_01_26
+  - first:
+      213: -2854177129748156212
+    second: RSkeleton_Walk_01_27
+  - first:
+      213: -4395209493440648456
+    second: RSkeleton_Walk_01_28
+  - first:
+      213: 8202104005767145993
+    second: RSkeleton_Walk_01_29
+  - first:
+      213: -3129057267289844192
+    second: RSkeleton_Walk_01_30
+  - first:
+      213: 705210246326651598
+    second: RSkeleton_Walk_01_31
+  - first:
+      213: 7882575364792637942
+    second: RSkeleton_Walk_01_32
+  - first:
+      213: 8740636765962253930
+    second: RSkeleton_Walk_01_33
+  - first:
+      213: -4436360890718457331
+    second: RSkeleton_Walk_01_34
+  - first:
+      213: -4104953699319024201
+    second: RSkeleton_Walk_01_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_0
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 418
+        width: 56
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aa7e85f515819800800000000000000
+      internalID: 617420953287031459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_1
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 419
+        width: 56
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb87802407f29d9a0800000000000000
+      internalID: -6207878452162824005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_2
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 418
+        width: 57
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a3c2751e9b8975f0800000000000000
+      internalID: -758421551154281567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_3
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 417
+        width: 56
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76943e04ad9807230800000000000000
+      internalID: 3634556469772503399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_4
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 418
+        width: 57
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d752808c74e1336e0800000000000000
+      internalID: -1859108927526394499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_5
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 419
+        width: 57
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d25619580cc527360800000000000000
+      internalID: 7165891939044255021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_6
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 418
+        width: 57
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5bd764fd92e692d0800000000000000
+      internalID: -3272178911199896738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_7
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 417
+        width: 56
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92aa2620187c26400800000000000000
+      internalID: 316034280774085161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_8
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 418
+        width: 57
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fae6e146744ed050800000000000000
+      internalID: 5827170242566482681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_9
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 289
+        width: 54
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d062b873b1d6a6e0800000000000000
+      internalID: -1826542030097850155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_10
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 290
+        width: 53
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d3b3aebf7321f830800000000000000
+      internalID: 4103099767077450709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_11
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 291
+        width: 55
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d4cfc9883d1c7110800000000000000
+      internalID: 1259914124424365273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_12
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 291
+        width: 54
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a73fab9a85ee1e40800000000000000
+      internalID: 5629188967739897769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_13
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 290
+        width: 49
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a1c4f2760aee8510800000000000000
+      internalID: 1553436234908746150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_14
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 290
+        width: 49
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ac3de69d97f31ea0800000000000000
+      internalID: -5903102430338532184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_15
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 290
+        width: 54
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7bb16f29a24cee10800000000000000
+      internalID: 2228229210053393274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_16
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 290
+        width: 55
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b6f842be3b876b70800000000000000
+      internalID: 8892229090661693109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_17
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 290
+        width: 54
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c562eb821ed131de0800000000000000
+      internalID: -1363713409274730916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_18
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 161
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0591fb842c4248150800000000000000
+      internalID: 5873860230860708176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_19
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 162
+        width: 49
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f46a37ec7acc4a10800000000000000
+      internalID: 1895112181020255480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_20
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 161
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f328a596221bf0aa0800000000000000
+      internalID: -6192536201256598977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_21
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 161
+        width: 50
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9a100bf965f30610800000000000000
+      internalID: 1586381329296005786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_22
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 161
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b16dde24e3c27f540800000000000000
+      internalID: 5041546953787037211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_23
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 162
+        width: 50
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e437876bd125bf2f0800000000000000
+      internalID: -938065809807740082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_24
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 161
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10f2fb30710c82bb0800000000000000
+      internalID: -4960503784468959487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_25
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 161
+        width: 50
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf7e213a50d1a170800000000000000
+      internalID: 8188054683327037390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_26
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 161
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dfc5c5c567b98aa0800000000000000
+      internalID: -6158189367714787373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_27
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 33
+        width: 54
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc03157c50de368d0800000000000000
+      internalID: -2854177129748156212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_28
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 34
+        width: 53
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8faab06a0441103c0800000000000000
+      internalID: -4395209493440648456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_29
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 35
+        width: 55
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a2f8af22ab3d170800000000000000
+      internalID: 8202104005767145993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_30
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 35
+        width: 54
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 026955d6efa5394d0800000000000000
+      internalID: -3129057267289844192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_31
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 34
+        width: 49
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca04409bf869c900800000000000000
+      internalID: 705210246326651598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_32
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 34
+        width: 49
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9d5b5d788846d60800000000000000
+      internalID: 7882575364792637942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_33
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 34
+        width: 54
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6636e924dafc4970800000000000000
+      internalID: 8740636765962253930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_34
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 34
+        width: 55
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d027a455641ee62c0800000000000000
+      internalID: -4436360890718457331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RSkeleton_Walk_01_35
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 34
+        width: 54
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b5f9a40c564807c0800000000000000
+      internalID: -4104953699319024201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RSkeleton_Walk_01_0: 617420953287031459
+      RSkeleton_Walk_01_1: -6207878452162824005
+      RSkeleton_Walk_01_10: 4103099767077450709
+      RSkeleton_Walk_01_11: 1259914124424365273
+      RSkeleton_Walk_01_12: 5629188967739897769
+      RSkeleton_Walk_01_13: 1553436234908746150
+      RSkeleton_Walk_01_14: -5903102430338532184
+      RSkeleton_Walk_01_15: 2228229210053393274
+      RSkeleton_Walk_01_16: 8892229090661693109
+      RSkeleton_Walk_01_17: -1363713409274730916
+      RSkeleton_Walk_01_18: 5873860230860708176
+      RSkeleton_Walk_01_19: 1895112181020255480
+      RSkeleton_Walk_01_2: -758421551154281567
+      RSkeleton_Walk_01_20: -6192536201256598977
+      RSkeleton_Walk_01_21: 1586381329296005786
+      RSkeleton_Walk_01_22: 5041546953787037211
+      RSkeleton_Walk_01_23: -938065809807740082
+      RSkeleton_Walk_01_24: -4960503784468959487
+      RSkeleton_Walk_01_25: 8188054683327037390
+      RSkeleton_Walk_01_26: -6158189367714787373
+      RSkeleton_Walk_01_27: -2854177129748156212
+      RSkeleton_Walk_01_28: -4395209493440648456
+      RSkeleton_Walk_01_29: 8202104005767145993
+      RSkeleton_Walk_01_3: 3634556469772503399
+      RSkeleton_Walk_01_30: -3129057267289844192
+      RSkeleton_Walk_01_31: 705210246326651598
+      RSkeleton_Walk_01_32: 7882575364792637942
+      RSkeleton_Walk_01_33: 8740636765962253930
+      RSkeleton_Walk_01_34: -4436360890718457331
+      RSkeleton_Walk_01_35: -4104953699319024201
+      RSkeleton_Walk_01_4: -1859108927526394499
+      RSkeleton_Walk_01_5: 7165891939044255021
+      RSkeleton_Walk_01_6: -3272178911199896738
+      RSkeleton_Walk_01_7: 316034280774085161
+      RSkeleton_Walk_01_8: 5827170242566482681
+      RSkeleton_Walk_01_9: -1826542030097850155
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -30,6 +30,7 @@ public class PlayerMovement : MonoBehaviour
 
         animator.SetFloat("DirectionX", lastDirection.x);
         animator.SetFloat("DirectionY", lastDirection.y);
+        animator.SetFloat("Speed", direction.magnitude);
     }
     void Update()
     {

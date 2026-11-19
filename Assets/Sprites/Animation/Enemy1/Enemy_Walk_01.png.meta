@@ -1,0 +1,1053 @@
+fileFormatVersion: 2
+guid: 78f0837f4ad596a4599ffe3356d3a719
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -169199963302936033
+    second: Enemy_Walk_01_0
+  - first:
+      213: -6695248598826883691
+    second: Enemy_Walk_01_1
+  - first:
+      213: -109645435849503443
+    second: Enemy_Walk_01_2
+  - first:
+      213: -9002543139633889916
+    second: Enemy_Walk_01_3
+  - first:
+      213: -7660567542218707430
+    second: Enemy_Walk_01_4
+  - first:
+      213: 7297675026906175455
+    second: Enemy_Walk_01_5
+  - first:
+      213: 1232686857916750941
+    second: Enemy_Walk_01_6
+  - first:
+      213: 1361576319266490459
+    second: Enemy_Walk_01_7
+  - first:
+      213: 7888864398282831597
+    second: Enemy_Walk_01_8
+  - first:
+      213: -115492843553204469
+    second: Enemy_Walk_01_9
+  - first:
+      213: 6478732769811405028
+    second: Enemy_Walk_01_10
+  - first:
+      213: 4153971799561275855
+    second: Enemy_Walk_01_11
+  - first:
+      213: -4547789714144154011
+    second: Enemy_Walk_01_12
+  - first:
+      213: 3067264292257048661
+    second: Enemy_Walk_01_13
+  - first:
+      213: 6835151517892858410
+    second: Enemy_Walk_01_14
+  - first:
+      213: -1614890336550623633
+    second: Enemy_Walk_01_15
+  - first:
+      213: -3927645099014037491
+    second: Enemy_Walk_01_16
+  - first:
+      213: 2775201514050006462
+    second: Enemy_Walk_01_17
+  - first:
+      213: 363367972952105463
+    second: Enemy_Walk_01_18
+  - first:
+      213: 3107516157402917290
+    second: Enemy_Walk_01_19
+  - first:
+      213: 4997311857225423592
+    second: Enemy_Walk_01_20
+  - first:
+      213: -8087728315100579323
+    second: Enemy_Walk_01_21
+  - first:
+      213: 7360656427843017030
+    second: Enemy_Walk_01_22
+  - first:
+      213: 6221610793799786057
+    second: Enemy_Walk_01_23
+  - first:
+      213: 6146599309031527703
+    second: Enemy_Walk_01_24
+  - first:
+      213: -5852365601576164552
+    second: Enemy_Walk_01_25
+  - first:
+      213: -5040845365451330887
+    second: Enemy_Walk_01_26
+  - first:
+      213: -2156379360626081961
+    second: Enemy_Walk_01_27
+  - first:
+      213: -7308230459689961126
+    second: Enemy_Walk_01_28
+  - first:
+      213: -2815326991213361291
+    second: Enemy_Walk_01_29
+  - first:
+      213: 8074200529761318993
+    second: Enemy_Walk_01_30
+  - first:
+      213: 1463892856435333718
+    second: Enemy_Walk_01_31
+  - first:
+      213: 5611689989310957796
+    second: Enemy_Walk_01_32
+  - first:
+      213: 4116204648437677545
+    second: Enemy_Walk_01_33
+  - first:
+      213: -8316882019940111541
+    second: Enemy_Walk_01_34
+  - first:
+      213: -7090334216824596642
+    second: Enemy_Walk_01_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Enemy_Walk_01_0
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 206
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f12c153a781e6adf0800000000000000
+      internalID: -169199963302936033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_1
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 206
+        width: 38
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 595edff4fd2b513a0800000000000000
+      internalID: -6695248598826883691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_2
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 205
+        width: 38
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d82f89e067a7ef0800000000000000
+      internalID: -109645435849503443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_3
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 204
+        width: 35
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48dfdf646ba801380800000000000000
+      internalID: -9002543139633889916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_4
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 205
+        width: 39
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1eaa24686230b590800000000000000
+      internalID: -7660567542218707430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_5
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 206
+        width: 40
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd75bf0b5cc864560800000000000000
+      internalID: 7297675026906175455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_6
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 205
+        width: 40
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c9b6d8a226b1110800000000000000
+      internalID: 1232686857916750941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_7
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 204
+        width: 39
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b58867cc27a45e210800000000000000
+      internalID: 1361576319266490459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_8
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 205
+        width: 40
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de6bfdc8f50ea7d60800000000000000
+      internalID: 7888864398282831597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_9
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 140
+        width: 38
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0759e5eedfa56ef0800000000000000
+      internalID: -115492843553204469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_10
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 141
+        width: 46
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e89a4bd02519e950800000000000000
+      internalID: 6478732769811405028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_11
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 142
+        width: 45
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc907dfc75fd5a930800000000000000
+      internalID: 4153971799561275855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_12
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 142
+        width: 47
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e2347a95103e0c0800000000000000
+      internalID: -4547789714144154011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_13
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 141
+        width: 43
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 558a83c6f9c119a20800000000000000
+      internalID: 3067264292257048661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_14
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 141
+        width: 37
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a22d9f167165bde50800000000000000
+      internalID: 6835151517892858410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_15
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 141
+        width: 41
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6660b28bc1c699e0800000000000000
+      internalID: -1614890336550623633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_16
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 141
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d00e67d87933e79c0800000000000000
+      internalID: -3927645099014037491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_17
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 141
+        width: 47
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebda319c21f738620800000000000000
+      internalID: 2775201514050006462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_18
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 75
+        width: 37
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f160960f31fa0500800000000000000
+      internalID: 363367972952105463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_19
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 75
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa9a9c71b7d102b20800000000000000
+      internalID: 3107516157402917290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_20
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 76
+        width: 33
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ead4c148a40a5540800000000000000
+      internalID: 4997311857225423592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_21
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 75
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50abf82b2fd92cf80800000000000000
+      internalID: -8087728315100579323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_22
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 75
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 649574fc50e462660800000000000000
+      internalID: 7360656427843017030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_23
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 75
+        width: 35
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e1c2fad0a975650800000000000000
+      internalID: 6221610793799786057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_24
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 76
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7155c77618b1d4550800000000000000
+      internalID: 6146599309031527703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_25
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 76
+        width: 33
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83366561e7838cea0800000000000000
+      internalID: -5852365601576164552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_26
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 75
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba699009d15b0ab0800000000000000
+      internalID: -5040845365451330887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_27
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 12
+        width: 38
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ff5e085600312e0800000000000000
+      internalID: -2156379360626081961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_28
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 13
+        width: 46
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a597d791e13f39a90800000000000000
+      internalID: -7308230459689961126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_29
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 14
+        width: 45
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 577882a8403fde8d0800000000000000
+      internalID: -2815326991213361291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_30
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 14
+        width: 47
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 158b1b55a925d0070800000000000000
+      internalID: 8074200529761318993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_31
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 13
+        width: 43
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a5f010ccac05410800000000000000
+      internalID: 1463892856435333718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_32
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 13
+        width: 37
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e8ce72305ab0ed40800000000000000
+      internalID: 5611689989310957796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_33
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 13
+        width: 41
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ed70f4b152bf1930800000000000000
+      internalID: 4116204648437677545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_34
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 13
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4be2aa1edf749c80800000000000000
+      internalID: -8316882019940111541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Walk_01_35
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 13
+        width: 47
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e575f5398921a9d90800000000000000
+      internalID: -7090334216824596642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Enemy_Walk_01_0: -169199963302936033
+      Enemy_Walk_01_1: -6695248598826883691
+      Enemy_Walk_01_10: 6478732769811405028
+      Enemy_Walk_01_11: 4153971799561275855
+      Enemy_Walk_01_12: -4547789714144154011
+      Enemy_Walk_01_13: 3067264292257048661
+      Enemy_Walk_01_14: 6835151517892858410
+      Enemy_Walk_01_15: -1614890336550623633
+      Enemy_Walk_01_16: -3927645099014037491
+      Enemy_Walk_01_17: 2775201514050006462
+      Enemy_Walk_01_18: 363367972952105463
+      Enemy_Walk_01_19: 3107516157402917290
+      Enemy_Walk_01_2: -109645435849503443
+      Enemy_Walk_01_20: 4997311857225423592
+      Enemy_Walk_01_21: -8087728315100579323
+      Enemy_Walk_01_22: 7360656427843017030
+      Enemy_Walk_01_23: 6221610793799786057
+      Enemy_Walk_01_24: 6146599309031527703
+      Enemy_Walk_01_25: -5852365601576164552
+      Enemy_Walk_01_26: -5040845365451330887
+      Enemy_Walk_01_27: -2156379360626081961
+      Enemy_Walk_01_28: -7308230459689961126
+      Enemy_Walk_01_29: -2815326991213361291
+      Enemy_Walk_01_3: -9002543139633889916
+      Enemy_Walk_01_30: 8074200529761318993
+      Enemy_Walk_01_31: 1463892856435333718
+      Enemy_Walk_01_32: 5611689989310957796
+      Enemy_Walk_01_33: 4116204648437677545
+      Enemy_Walk_01_34: -8316882019940111541
+      Enemy_Walk_01_35: -7090334216824596642
+      Enemy_Walk_01_4: -7660567542218707430
+      Enemy_Walk_01_5: 7297675026906175455
+      Enemy_Walk_01_6: 1232686857916750941
+      Enemy_Walk_01_7: 1361576319266490459
+      Enemy_Walk_01_8: 7888864398282831597
+      Enemy_Walk_01_9: -115492843553204469
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
