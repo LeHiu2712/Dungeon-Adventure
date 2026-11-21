@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b76ab1631e8a5452bb261eacf26aeba1, type: 3}
+  m_Name: Upgrade_CritRate
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  upgradeID: UGCR1
+  upgradeName: Deadly Precision
+  descriptionTemplate: Increases Crit Rate by {value}%.
+  rarityTiers:
+  - rarity: 0
+    rarityIcon: {fileID: 1150945287, guid: 1455848baae8349029cdc3ddd6339e97, type: 3}
+    modifierValue: 5
+  - rarity: 1
+    rarityIcon: {fileID: -315441145, guid: 1455848baae8349029cdc3ddd6339e97, type: 3}
+    modifierValue: 10
+  - rarity: 2
+    rarityIcon: {fileID: 789949963, guid: 1455848baae8349029cdc3ddd6339e97, type: 3}
+    modifierValue: 15
+  - rarity: 3
+    rarityIcon: {fileID: 1236307240, guid: 1455848baae8349029cdc3ddd6339e97, type: 3}
+    modifierValue: 20
+  - rarity: 4
+    rarityIcon: {fileID: -446717548, guid: 1455848baae8349029cdc3ddd6339e97, type: 3}
+    modifierValue: 25

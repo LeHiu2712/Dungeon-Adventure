@@ -8,6 +8,9 @@ public class EnemyHealth : MonoBehaviour
     [Header("EXP Reward Settings")]
     [SerializeField] private int expReward = 20; // Số EXP nhận được khi tiêu diệt quái này (Boss có thể chỉnh số lớn hơn)
 
+    [Header("UI Settings")]
+    [SerializeField] private EnemyHealthBar healthBar; // Kéo HealthBarCanvas vào đây
+
     private int currentHealth;
     private bool isDead = false;
     private EnemySpawner enemySpawner;
@@ -17,6 +20,18 @@ public class EnemyHealth : MonoBehaviour
     {
         currentHealth = maxHealth;
         enemySpawner = FindFirstObjectByType<EnemySpawner>();
+
+        // Tự động tìm EnemyHealthBar ở đối tượng con nếu quên kéo thả trên Inspector
+        if (healthBar == null)
+        {
+            healthBar = GetComponentInChildren<EnemyHealthBar>();
+        }
+
+        // Khởi tạo giá trị tối đa cho thanh máu
+        if (healthBar != null)
+        {
+            healthBar.SetMaxHealth(maxHealth);
+        }
     }
 
     public void SetSpawner(EnemySpawner spawner)
@@ -24,7 +39,7 @@ public class EnemyHealth : MonoBehaviour
         enemySpawner = spawner;
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, int critTier = 0)
     {
         if (isDead || damage <= 0)
         {
@@ -33,13 +48,23 @@ public class EnemyHealth : MonoBehaviour
 
         currentHealth = Mathf.Max(currentHealth - damage, 0);
 
-        Debug.Log("Enemy Health: " + currentHealth);
+        // Hiển thị con số sát thương nhảy lên tại vị trí của Enemy/Boss
+        if (DamagePopupManager.Instance != null)
+        {
+            DamagePopupManager.Instance.ShowDamage(damage, transform.position, critTier);
+        }
+
+        if (healthBar != null)
+        {
+            healthBar.UpdateHealth(currentHealth);
+        }
 
         if (currentHealth == 0)
         {
             Die();
         }
     }
+
 
     private void Die()
     {

@@ -2,51 +2,127 @@ using UnityEngine;
 
 public class PlayerClickAttack : MonoBehaviour
 {
-    [Header("Click Attack Settings")]
-    [SerializeField] private GameObject projectilePrefab; // Prefab đạn hoặc hiệu ứng chém (nếu có)
-    [SerializeField] private float attackDamage = 15;
-    [SerializeField] private float attackCooldown = 0.5f;
-    
+    [Header("Auto-Aim Attack Settings")]
+    [SerializeField] private GameObject projectilePrefab; // Prefab đạn
+    [SerializeField] private int attackDamage = 15;       // Sát thương gốc
+    [SerializeField] private float attackCooldown = 0.5f; // Thời gian hồi chiêu gốc
+
+    [Header("Critical Hit Settings")]
+    [SerializeField] private float baseCritRate = 5f;     // Tỉ lệ chí mạng gốc (5%)
+    [SerializeField] private float baseCritDamage = 150f; // Sát thương chí mạng gốc (150%)
+
+    // Các chỉ số thực tế sau khi cộng dồn nâng cấp
+    private int currentAttackDamage;
+    private float currentAttackCooldown;
+    private float currentCritRate;
+    private float currentCritDamage;
+
+    // Tổng phần trăm cộng dồn từ các thẻ nâng cấp
+    private float totalDamageBonusPercent = 0f;
+    private float totalAttackSpeedBonusPercent = 0f;
+    private float totalCritRateBonus = 0f;
+    private float totalCritDamageBonus = 0f;
+
     private float lastAttackTime;
+
+    void Awake()
+    {
+        currentAttackDamage = attackDamage;
+        currentAttackCooldown = attackCooldown;
+        currentCritRate = baseCritRate;
+        currentCritDamage = baseCritDamage;
+    }
 
     void Update()
     {
-        // Kiểm tra khi click chuột trái (0)
-
-            if (Time.time >= lastAttackTime + attackCooldown)
-            {
-                PerformDirectionalAttack();
-                lastAttackTime = Time.time;
-            }
+        if (Time.time >= lastAttackTime + currentAttackCooldown)
+        {
+            PerformDirectionalAttack();
+            lastAttackTime = Time.time;
+        }
     }
 
     void PerformDirectionalAttack()
     {
-        // 1. Lấy vị trí chuột trong thế giới game (2D)
+        if (Camera.main == null) return;
+
         Vector3 mouseScreenPosition = Input.mousePosition;
         Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(mouseScreenPosition);
-        mouseWorldPosition.z = 0f; // Đảm bảo z bằng 0 trong game 2D
+        mouseWorldPosition.z = 0f;
 
-        // 2. Tính hướng từ Player đến vị trí chuột
         Vector2 attackDirection = (mouseWorldPosition - transform.position).normalized;
 
-        Debug.Log("Tấn công theo hướng: " + attackDirection);
-
-        // 3. Xử lý tấn công tùy theo cơ chế game của bạn:
-        
-        // TRƯỜNG HỢP A: Bắn đạn/phép thuật theo hướng chuột
         if (projectilePrefab != null)
         {
             GameObject proj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
-            
-            // Xoay viên đạn hướng về phía chuột
+
             float angle = Mathf.Atan2(attackDirection.y, attackDirection.x) * Mathf.Rad2Deg;
             proj.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
 
-            // Giả sử Prefab đạn có script xử lý bay, hoặc bạn gán tốc độ ở đây nếu cần.
+            // Tính sát thương cuối cùng theo bậc chí mạng
+            int finalDamage = CalculateDamageWithCrit(out int critTier);
+
+            Bullet bulletScript = proj.GetComponent<Bullet>();
+            if (bulletScript != null)
+            {
+                bulletScript.SetDamage(finalDamage, critTier);
+            }
+
+            if (critTier > 0)
+            {
+                Debug.Log($"<color=orange>[CRIT TIER {critTier}! - ClickAttack]</color> Damage: {finalDamage}");
+            }
+        }
+    }
+
+    /// <summary>
+    /// Tính toán sát thương hỗ trợ Crit Rate vượt 100% (1CD, 2CD, 3CD...)
+    /// </summary>
+    private int CalculateDamageWithCrit(out int critTier)
+    {
+        int guaranteedTiers = Mathf.FloorToInt(currentCritRate / 100f);
+        float remainingChance = currentCritRate % 100f;
+
+        int bonusTier = (Random.Range(0f, 100f) < remainingChance) ? 1 : 0;
+        critTier = guaranteedTiers + bonusTier;
+
+        if (critTier <= 0)
+        {
+            return currentAttackDamage;
         }
 
-        // TRƯỜNG HỢP B: Tấn công cận chiến dạng hình nón/tia (Raycast hoặc OverlapBox) theo hướng chuột
-        // Bạn có thể dùng Physics2D.Raycast hoặc Raycast theo hướng attackDirection ở đây.
+        float totalCritMultiplier = critTier * (currentCritDamage / 100f);
+        return Mathf.RoundToInt(currentAttackDamage * totalCritMultiplier);
+    }
+
+    // --- CÁC HÀM NHẬN NÂNG CẤP TỪ UPGRADE MANAGER ---
+
+    public void ApplyAttackUpgrade(float percentBonus)
+    {
+        totalDamageBonusPercent += percentBonus;
+        currentAttackDamage = Mathf.RoundToInt(attackDamage * (1f + totalDamageBonusPercent / 100f));
+        Debug.Log($"[ClickAttack] ATK +{percentBonus}% (Total: +{totalDamageBonusPercent}%) -> {currentAttackDamage}");
+    }
+
+    public void ApplyAttackSpeedUpgrade(float percentBonus)
+    {
+        totalAttackSpeedBonusPercent += percentBonus;
+        currentAttackCooldown = attackCooldown / (1f + totalAttackSpeedBonusPercent / 100f);
+        Debug.Log($"[ClickAttack] Attack Speed +{percentBonus}% (Total: +{totalAttackSpeedBonusPercent}%) -> Cooldown: {currentAttackCooldown:F3}s");
+    }
+
+    public void ApplyCritRateUpgrade(float flatPercentBonus)
+    {
+        totalCritRateBonus += flatPercentBonus;
+        // Không giới hạn trần 100% nữa để cho phép kích hoạt 2CD, 3CD...
+        currentCritRate = Mathf.Max(0f, baseCritRate + totalCritRateBonus);
+        Debug.Log($"[ClickAttack] Crit Rate +{flatPercentBonus}% -> Current: {currentCritRate}%");
+    }
+
+    public void ApplyCritDamageUpgrade(float percentBonus)
+    {
+        totalCritDamageBonus += percentBonus;
+        currentCritDamage = baseCritDamage + totalCritDamageBonus;
+        Debug.Log($"[ClickAttack] Crit Damage +{percentBonus}% -> Current: {currentCritDamage}%");
     }
 }

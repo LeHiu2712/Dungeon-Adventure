@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b76ab1631e8a5452bb261eacf26aeba1, type: 3}
+  m_Name: Upgrade_MaxHP
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  upgradeID: UGMH1
+  upgradeName: Ironclad
+  descriptionTemplate: Increases Base Max HP by {value}%.
+  rarityTiers:
+  - rarity: 0
+    rarityIcon: {fileID: -1853091812240255975, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    modifierValue: 10
+  - rarity: 1
+    rarityIcon: {fileID: -1031847064, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    modifierValue: 20
+  - rarity: 2
+    rarityIcon: {fileID: -1728431133, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    modifierValue: 30
+  - rarity: 3
+    rarityIcon: {fileID: -795475366, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    modifierValue: 40
+  - rarity: 4
+    rarityIcon: {fileID: -1503631953, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
+    modifierValue: 50

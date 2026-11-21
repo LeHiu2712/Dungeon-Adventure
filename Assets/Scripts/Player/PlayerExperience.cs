@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerExperience : MonoBehaviour
@@ -6,6 +7,9 @@ public class PlayerExperience : MonoBehaviour
     [SerializeField] private int currentLevel = 1;
     [SerializeField] private int currentExp = 0;
     [SerializeField] private int baseExpPerLevel = 100; // Số EXP cơ bản cho mỗi mốc cấp (Cấp 1 = 1 * 100 = 100 EXP)
+
+    [Header("Debug Settings")]
+    [SerializeField] private bool enableDebugHotkeys = true;
 
     // Hàm nhận kinh nghiệm (gọi khi nhặt Gem hoặc tiêu diệt Enemy/Boss)
     public void GainExperience(int amount)
@@ -36,12 +40,41 @@ public class PlayerExperience : MonoBehaviour
     void LevelUp()
     {
         currentLevel++;
-        Debug.Log("🎉 CHÚ MỪNG! Player đã lên cấp " + currentLevel + "! Mốc EXP tiếp theo cần: " + GetExpNeededForNextLevel());
+        Debug.Log("🎉 CHÚC MỪNG! Player đã lên cấp " + currentLevel + "! Mốc EXP tiếp theo cần: " + GetExpNeededForNextLevel());
 
-        // (Tùy chọn) Tăng chỉ số cho Player tại đây khi lên cấp
+        if (UpgradeManager.Instance != null)
+        {
+            List<UpgradeOffer> choices = UpgradeManager.Instance.GetRandomUpgradeOffers(3);
+
+
+            // Nếu còn thẻ nâng cấp để chọn thì mới dừng game và hiện UI
+            if (choices.Count > 0 && UpgradeUI.Instance != null)
+            {
+                Time.timeScale = 0f;
+                UpgradeUI.Instance.ShowUpgradeOptions(choices);
+            }
+        }
     }
+
 
     // Các hàm getter để hỗ trợ hiển thị lên UI sau này
     public int GetCurrentLevel() { return currentLevel; }
     public int GetCurrentExp() { return currentExp; }
+    private void Update()
+    {
+#if UNITY_EDITOR
+        if (enableDebugHotkeys && Input.GetKeyDown(KeyCode.L))
+        {
+            int maxExp = GetExpNeededForNextLevel();
+            // Tính đúng số EXP còn thiếu để làm đầy thanh kinh nghiệm hiện tại
+            // (Lưu ý: Đổi tên biến maxExp / expToNextLevel và currentExp cho khớp với biến trong file của bạn)
+            int expNeeded = maxExp - currentExp;
+            if (expNeeded > 0)
+            {
+                Debug.Log($"<color=yellow>[DEBUG]</color> Bơm đầy {expNeeded} EXP để lên cấp!");
+                GainExperience(expNeeded);
+            }
+        }
+#endif
+    }
 }

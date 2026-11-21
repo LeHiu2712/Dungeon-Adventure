@@ -30,7 +30,7 @@ public class EnemyCombat : MonoBehaviour
         TryAttackPlayer(collision);
     }
 
-    private void TryAttackPlayer(Collision2D collision)
+    public void TryAttackPlayer(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
