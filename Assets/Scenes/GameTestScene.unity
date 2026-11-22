@@ -1488,6 +1488,8 @@ MonoBehaviour:
   respawnDelay: 1
   bossPrefab: {fileID: 1336627841916072374, guid: 0ffbf720bee95504d907f49fcee89913, type: 3}
   bossSpawnPoint: {fileID: 1015125962}
+  loopWavesAfterBoss: 1
+  extraEnemiesPerWave: 2
 --- !u!4 &299919240
 Transform:
   m_ObjectHideFlags: 0
@@ -2817,6 +2819,8 @@ MonoBehaviour:
   projectilePrefab: {fileID: 49807407660614469, guid: a4833c33f50d84742bd54b740d5fe04e, type: 3}
   attackDamage: 15
   attackCooldown: 0.2
+  baseCritRate: 5
+  baseCritDamage: 150
 --- !u!114 &735537189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2835,6 +2839,8 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
+  baseCritRate: 5
+  baseCritDamage: 150
 --- !u!114 &735537190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2865,6 +2871,7 @@ MonoBehaviour:
   currentLevel: 1
   currentExp: 0
   baseExpPerLevel: 100
+  enableDebugHotkeys: 1
 --- !u!1 &736492042
 GameObject:
   m_ObjectHideFlags: 0
@@ -3299,6 +3306,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e76c577215afd479dbcf67807bd46deb, type: 2}
   - {fileID: 11400000, guid: 339a6dbc1d9d74e3dbce5b342192fc32, type: 2}
   - {fileID: 11400000, guid: 7d4f400eb4ffd474d84286d03534d211, type: 2}
+  commonWeight: 50
+  rareWeight: 25
+  epicWeight: 15
+  legendaryWeight: 7
+  heroicWeight: 3
 --- !u!114 &838414316
 MonoBehaviour:
   m_ObjectHideFlags: 0
