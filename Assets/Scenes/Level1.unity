@@ -39291,6 +39291,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2711108a2eab0428faaa14d28c35fc9b, type: 2}
   - {fileID: 11400000, guid: 9063f60a3876b40eeb68fa4f81c7f757, type: 2}
   - {fileID: 11400000, guid: 0d1ca83e5e3284f379668353aa1077af, type: 2}
+  playerUpgradeState: {fileID: 695853030}
   commonWeight: 50
   rareWeight: 25
   epicWeight: 15

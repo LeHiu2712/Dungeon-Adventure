@@ -5,21 +5,18 @@ public class PlayerUpgradeState : MonoBehaviour
 {
     [SerializeField] private List<UpgradeData> upgradeCatalog = new List<UpgradeData>();
 
-    // Lưu các lần đã nhận để xuất ra JSON khi Save
     private readonly List<UpgradeSaveData> acquiredList = new List<UpgradeSaveData>();
 
-    // Gọi hàm này mỗi khi Player chọn 1 nâng cấp trong game
-    public void AddUpgrade(UpgradeData data, UpgradeRarity rarity)
+    // Được gọi từ UpgradeManager.ApplyUpgrade khi người chơi chọn nâng cấp
+    public void RecordUpgradeForSave(UpgradeData data, UpgradeRarity rarity)
     {
         if (data == null) return;
 
-        // Tìm xem đã từng có cùng upgradeID và rarity chưa để gộp count
         foreach (var item in acquiredList)
         {
             if (item.upgradeID == data.UpgradeID && item.rarity == (int)rarity)
             {
                 item.count += 1;
-                ApplyUpgradeToPlayer(data, rarity);
                 return;
             }
         }
@@ -30,25 +27,26 @@ public class PlayerUpgradeState : MonoBehaviour
             rarity = (int)rarity,
             count = 1
         });
-
-        ApplyUpgradeToPlayer(data, rarity);
     }
 
-    // 1. Hàm LẤY dữ liệu để đưa vào SaveData
+    // Xuất dữ liệu ra SaveData khi bấm Save
     public UpgradeSaveData[] ExportUpgrades()
     {
         return acquiredList.ToArray();
     }
 
-    // 2. Hàm ĐẶT lại dữ liệu khi LoadGame
+    // Khôi phục lại nâng cấp khi Load Game
     public void ImportUpgrades(UpgradeSaveData[] savedUpgrades)
     {
-        // Xóa dữ liệu cũ trước khi nạp state đã lưu để tránh trùng lặp
         acquiredList.Clear();
 
-        // Nếu có UI hiển thị nâng cấp đã nhận, hãy xóa các slot cũ trên UI trước khi tạo lại
+        if (ActiveUpgradesHUD.Instance != null)
+        {
+            ActiveUpgradesHUD.Instance.ClearHUD();
+        }
 
-        if (savedUpgrades == null || savedUpgrades.Length == 0) return;
+        if (savedUpgrades == null || savedUpgrades.Length == 0 || UpgradeManager.Instance == null)
+            return;
 
         foreach (var saved in savedUpgrades)
         {
@@ -60,16 +58,15 @@ public class PlayerUpgradeState : MonoBehaviour
             UpgradeRarity rarity = (UpgradeRarity)Mathf.Clamp(saved.rarity, 0, 4);
             int repeatCount = Mathf.Max(1, saved.count);
 
-            acquiredList.Add(new UpgradeSaveData
+            UpgradeOffer offer = new UpgradeOffer
             {
-                upgradeID = data.UpgradeID,
-                rarity = (int)rarity,
-                count = repeatCount
-            });
+                upgradeData = data,
+                rarity = rarity
+            };
 
             for (int i = 0; i < repeatCount; i++)
             {
-                ApplyUpgradeToPlayer(data, rarity);
+                UpgradeManager.Instance.ApplyUpgrade(offer);
             }
         }
     }
@@ -84,18 +81,5 @@ public class PlayerUpgradeState : MonoBehaviour
             }
         }
         return null;
-    }
-
-    private void ApplyUpgradeToPlayer(UpgradeData data, UpgradeRarity rarity)
-    {
-        float modifierValue = data.GetValueForRarity(rarity);
-
-        // Áp dụng chỉ số theo upgradeID (VD: UGAR1, UGAS1, UGCD1, UGCR1, UGXP1, UGMH1, UGMS1)
-        // Ví dụ:
-        // switch (data.UpgradeID)
-        // {
-        //     case "UGMH1": playerHealth.IncreaseMaxHealthByPercent(modifierValue); break;
-        //     case "UGAR1": playerCombat.IncreaseDamageByPercent(modifierValue); break;
-        // }
     }
 }

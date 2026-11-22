@@ -15,6 +15,9 @@ public class UpgradeManager : MonoBehaviour
     [Header("Danh sách tất cả các loại nâng cấp")]
     [SerializeField] private List<UpgradeData> allUpgrades;
 
+    [Header("Save System Link")]
+    [SerializeField] private PlayerUpgradeState playerUpgradeState;
+
     [Header("Tỷ lệ rơi theo Độ Hiếm (Trọng số)")]
     [SerializeField] private float commonWeight = 50f;    // Thông Thường (50%)
     [SerializeField] private float rareWeight = 25f;      // Cực Hiếm (25%)
@@ -85,6 +88,16 @@ public class UpgradeManager : MonoBehaviour
     {
         UpgradeData upgrade = offer.upgradeData;
         float modifier = upgrade.GetValueForRarity(offer.rarity);
+
+        // Ghi nhận nâng cấp vào PlayerUpgradeState để lưu ra JSON
+        if (playerUpgradeState == null)
+        {
+            playerUpgradeState = FindFirstObjectByType<PlayerUpgradeState>();
+        }
+        if (playerUpgradeState != null)
+        {
+            playerUpgradeState.RecordUpgradeForSave(upgrade, offer.rarity);
+        }
 
         // Cập nhật hiển thị lên HUD góc dưới bên trái
         if (ActiveUpgradesHUD.Instance != null)
