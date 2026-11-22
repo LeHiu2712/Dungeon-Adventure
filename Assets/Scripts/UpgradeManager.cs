@@ -86,6 +86,12 @@ public class UpgradeManager : MonoBehaviour
         UpgradeData upgrade = offer.upgradeData;
         float modifier = upgrade.GetValueForRarity(offer.rarity);
 
+        // Cập nhật hiển thị lên HUD góc dưới bên trái
+        if (ActiveUpgradesHUD.Instance != null)
+        {
+            ActiveUpgradesHUD.Instance.RecordUpgrade(upgrade, modifier);
+        }
+
         switch (upgrade.UpgradeID)
         {
             case "UGMS1": // Windwalker (Movement Speed)
