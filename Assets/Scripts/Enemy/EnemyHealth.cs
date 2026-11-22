@@ -96,6 +96,10 @@ public class EnemyHealth : MonoBehaviour
         {
             Debug.LogWarning("EnemyHealth không tìm thấy EnemySpawner!");
         }
+        if (ExpOrbSpawner.Instance != null)
+        {
+            ExpOrbSpawner.Instance.SpawnOrbs(expReward, transform.position);
+        }
 
         // 3. Hủy đối tượng hiện tại
         Destroy(gameObject);

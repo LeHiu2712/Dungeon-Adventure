@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeID: UGAS1
   upgradeName: Swift Hands
-  descriptionTemplate: Increases Base Attack Speed by {value}%.
+  descriptionTemplate: 'Increases Base Attack Speed by <color=#FFD700>{value}%</color>.
+
+'
   rarityTiers:
   - rarity: 0
     rarityIcon: {fileID: 2548400027263277462, guid: 1455848baae8349029cdc3ddd6339e97, type: 3}

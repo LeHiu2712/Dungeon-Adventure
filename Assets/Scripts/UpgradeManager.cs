@@ -130,6 +130,14 @@ public class UpgradeManager : MonoBehaviour
                 if (areaCritD != null) areaCritD.ApplyCritDamageUpgrade(modifier);
                 break;
 
+            case "UGXP1": // Scholar's Wisdom (Tăng EXP Multiplier & Pickup Range)
+                PlayerExperience playerExp = FindFirstObjectByType<PlayerExperience>();
+                if (playerExp != null) playerExp.ApplyExpMultiplierUpgrade(modifier);
+
+                PlayerInteraction playerInteraction = FindFirstObjectByType<PlayerInteraction>();
+                if (playerInteraction != null) playerInteraction.ApplyPickupRangeUpgrade(modifier);
+                break;
+
             default:
                 Debug.LogWarning($"No upgrade logic configured for ID: {upgrade.UpgradeID}");
                 break;

@@ -39217,6 +39217,7 @@ GameObject:
   - component: {fileID: 735287788}
   - component: {fileID: 735287787}
   - component: {fileID: 735287786}
+  - component: {fileID: 735287790}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -39301,6 +39302,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0dc6389d2c5b344519986d75669eb000, type: 2}
   - {fileID: 11400000, guid: 2711108a2eab0428faaa14d28c35fc9b, type: 2}
   - {fileID: 11400000, guid: 9063f60a3876b40eeb68fa4f81c7f757, type: 2}
+  - {fileID: 11400000, guid: 0d1ca83e5e3284f379668353aa1077af, type: 2}
   commonWeight: 50
   rareWeight: 25
   epicWeight: 15
@@ -39320,6 +39322,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameOverPanel: {fileID: 35247645}
   pausePanel: {fileID: 1125950031}
+--- !u!114 &735287790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735287784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 584be089515054641a4098b2c1ff8412, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExpOrbSpawner
+  expOrbPrefab: {fileID: -7906739210188509863, guid: dd5fd4a98c77a4676997a795fb889da4, type: 3}
+  orbsPerEnemy: 5
 --- !u!1 &735788448
 GameObject:
   m_ObjectHideFlags: 0
@@ -40984,6 +41000,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
   attackDamage: 10
   expPerGem: 25
+  basePickupRange: 1
+  orbMagnetSpeed: 10
 --- !u!61 &1198258010
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -41294,7 +41312,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 735287789}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
         m_MethodName: RestartGame
         m_Mode: 1
@@ -48810,7 +48828,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 735287789}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
         m_MethodName: ReturnToMainMenu
         m_Mode: 1
