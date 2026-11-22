@@ -71,6 +71,19 @@ public class PlayerExperience : MonoBehaviour
     // Các hàm getter để hỗ trợ hiển thị lên UI sau này
     public int GetCurrentLevel() { return currentLevel; }
     public int GetCurrentExp() { return currentExp; }
+
+    public int CurrentExp => currentExp;
+    public int CurrentLevel => currentLevel;
+
+    public void SetExpData(int exp, int level)
+    {
+        currentLevel = Mathf.Max(1, level);
+        currentExp = Mathf.Max(0, exp);
+
+        // Gọi hàm cập nhật giao diện EXP / Level của bạn tại đây, ví dụ:
+        // UpdateExpUI();
+    }
+
     private void Update()
     {
 #if UNITY_EDITOR

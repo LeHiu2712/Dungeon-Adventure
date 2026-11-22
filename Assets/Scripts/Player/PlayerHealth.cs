@@ -70,6 +70,23 @@ public class PlayerHealth : MonoBehaviour
     public int GetMaxHealth() => currentMaxHealth;
     public int GetCurrentHealth() => currentHealth;
 
+    public int CurrentHealth => currentHealth;
+
+    public void SetHealth(int health)
+    {
+        currentHealth = Mathf.Clamp(health, 0, maxHealth);
+
+        if (healthBarUI != null)
+        {
+            healthBarUI.SetHealth(currentHealth);
+        }
+
+        if (currentHealth == 0 && gameObject.activeSelf)
+        {
+            Die();
+        }
+    }
+
     private void Die()
     {
         Debug.Log("Player đã chết!");
