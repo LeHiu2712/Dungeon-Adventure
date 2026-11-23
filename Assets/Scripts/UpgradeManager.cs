@@ -15,8 +15,8 @@ public class UpgradeManager : MonoBehaviour
     [Header("Danh sách tất cả các loại nâng cấp")]
     [SerializeField] private List<UpgradeData> allUpgrades;
 
-    [Header("Save System Link")]
-    [SerializeField] private PlayerUpgradeState playerUpgradeState;
+    [Header("Player Stats Link")]
+    [SerializeField] private PlayerStats playerStats;
 
     [Header("Tỷ lệ rơi theo Độ Hiếm (Trọng số)")]
     [SerializeField] private float commonWeight = 50f;    // Thông Thường (50%)
@@ -82,22 +82,14 @@ public class UpgradeManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Áp dụng nâng cấp cộng dồn dựa trên loại nâng cấp và độ hiếm đã chọn
+    /// Áp dụng nâng cấp cộng dồn vào PlayerStats dựa trên loại nâng cấp và độ hiếm đã chọn
     /// </summary>
     public void ApplyUpgrade(UpgradeOffer offer)
     {
+        if (offer == null || offer.upgradeData == null) return;
+
         UpgradeData upgrade = offer.upgradeData;
         float modifier = upgrade.GetValueForRarity(offer.rarity);
-
-        // Ghi nhận nâng cấp vào PlayerUpgradeState để lưu ra JSON
-        if (playerUpgradeState == null)
-        {
-            playerUpgradeState = FindFirstObjectByType<PlayerUpgradeState>();
-        }
-        if (playerUpgradeState != null)
-        {
-            playerUpgradeState.RecordUpgradeForSave(upgrade, offer.rarity);
-        }
 
         // Cập nhật hiển thị lên HUD góc dưới bên trái
         if (ActiveUpgradesHUD.Instance != null)
@@ -105,68 +97,62 @@ public class UpgradeManager : MonoBehaviour
             ActiveUpgradesHUD.Instance.RecordUpgrade(upgrade, modifier);
         }
 
+        // Tự động tìm PlayerStats nếu chưa được gán sẵn trên Inspector
+        if (playerStats == null)
+        {
+            playerStats = FindFirstObjectByType<PlayerStats>();
+        }
+
+        if (playerStats == null)
+        {
+            Debug.LogWarning("Không tìm thấy component PlayerStats trên Player!");
+            return;
+        }
+
         switch (upgrade.UpgradeID)
         {
             case "UGMS1": // Windwalker (Movement Speed)
-                PlayerMovement movement = FindFirstObjectByType<PlayerMovement>();
-                if (movement != null) movement.ApplySpeedUpgrade(modifier);
+                playerStats.AddInRunMoveSpeedPercent(modifier);
                 break;
 
             case "UGMH1": // Ironclad (Max HP)
-                PlayerHealth health = FindFirstObjectByType<PlayerHealth>();
-                if (health != null) health.ApplyMaxHealthUpgrade(modifier);
+                playerStats.AddInRunMaxHealthPercent(modifier);
                 break;
 
-            case "UGAR1": // Lethal Force (Attack Damage)
-                PlayerClickAttack clickAtk = FindFirstObjectByType<PlayerClickAttack>();
-                if (clickAtk != null) clickAtk.ApplyAttackUpgrade(modifier);
-
-                PlayerAreaAttack areaAtk = FindFirstObjectByType<PlayerAreaAttack>();
-                if (areaAtk != null) areaAtk.ApplyAttackUpgrade(modifier);
+            case "UGAR1": // Lethal Force (Attack Damage - áp dụng chung cho Click & Area)
+                playerStats.AddInRunDamagePercent(modifier);
                 break;
 
-            case "UGAS1": // Swift Hands (Attack Speed)
-                PlayerClickAttack clickSpd = FindFirstObjectByType<PlayerClickAttack>();
-                if (clickSpd != null) clickSpd.ApplyAttackSpeedUpgrade(modifier);
-
-                PlayerAreaAttack areaSpd = FindFirstObjectByType<PlayerAreaAttack>();
-                if (areaSpd != null) areaSpd.ApplyAttackSpeedUpgrade(modifier);
+            case "UGAS1": // Swift Hands (Attack Speed - áp dụng chung cho Click & Area)
+                playerStats.AddInRunAttackSpeedPercent(modifier);
                 break;
 
             case "UGCR1": // Deadly Precision (Crit Rate)
-                PlayerClickAttack clickCritR = FindFirstObjectByType<PlayerClickAttack>();
-                if (clickCritR != null) clickCritR.ApplyCritRateUpgrade(modifier);
-
-                PlayerAreaAttack areaCritR = FindFirstObjectByType<PlayerAreaAttack>();
-                if (areaCritR != null) areaCritR.ApplyCritRateUpgrade(modifier);
+                playerStats.AddInRunCritRate(modifier);
                 break;
 
             case "UGCD1": // Brutal Impact (Crit Damage)
-                PlayerClickAttack clickCritD = FindFirstObjectByType<PlayerClickAttack>();
-                if (clickCritD != null) clickCritD.ApplyCritDamageUpgrade(modifier);
-
-                PlayerAreaAttack areaCritD = FindFirstObjectByType<PlayerAreaAttack>();
-                if (areaCritD != null) areaCritD.ApplyCritDamageUpgrade(modifier);
+                playerStats.AddInRunCritDamagePercent(modifier);
                 break;
 
-            case "UGXP1": // Scholar's Wisdom (Tăng EXP Multiplier & Pickup Range)
-                PlayerExperience playerExp = FindFirstObjectByType<PlayerExperience>();
-                if (playerExp != null) playerExp.ApplyExpMultiplierUpgrade(modifier);
-
-                PlayerInteraction playerInteraction = FindFirstObjectByType<PlayerInteraction>();
-                if (playerInteraction != null) playerInteraction.ApplyPickupRangeUpgrade(modifier);
+            case "UGXP1": // Scholar's Wisdom (EXP Multiplier & Pickup Range)
+                playerStats.AddInRunExpGainPercent(modifier);
+                playerStats.AddInRunPickupRangePercent(modifier);
                 break;
 
             case "UGPC1": // Multishot (Projectile Count)
-                PlayerClickAttack clickProj = FindFirstObjectByType<PlayerClickAttack>();
-                if (clickProj != null) clickProj.ApplyProjectileCountUpgrade(modifier);
+                playerStats.AddInRunProjectileCount(Mathf.RoundToInt(modifier));
                 break;
 
+            // Khi nào bạn tạo thẻ mở khóa / tăng tầm Area Attack, chỉ cần mở comment và điền đúng UpgradeID:
+            // case "UGAA1":
+            //     playerStats.UnlockAreaAttack();
+            //     playerStats.AddInRunAreaRangePercent(modifier);
+            //     break;
 
             default:
                 Debug.LogWarning($"No upgrade logic configured for ID: {upgrade.UpgradeID}");
                 break;
         }
     }
-
 }
