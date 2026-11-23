@@ -267,7 +267,7 @@ AnimatorStateMachine:
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []
   m_AnyStatePosition: {x: 460, y: 110, z: 0}
-  m_EntryPosition: {x: 450, y: -270, z: 0}
+  m_EntryPosition: {x: -110, y: 130, z: 0}
   m_ExitPosition: {x: 640, y: -270, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: 4290203441854333452}
