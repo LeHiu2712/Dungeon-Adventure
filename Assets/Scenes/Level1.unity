@@ -39291,6 +39291,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2711108a2eab0428faaa14d28c35fc9b, type: 2}
   - {fileID: 11400000, guid: 9063f60a3876b40eeb68fa4f81c7f757, type: 2}
   - {fileID: 11400000, guid: 0d1ca83e5e3284f379668353aa1077af, type: 2}
+  - {fileID: 11400000, guid: ecd0cc80bfc304a079349740554e0d39, type: 2}
   playerUpgradeState: {fileID: 695853030}
   commonWeight: 50
   rareWeight: 25
@@ -40979,6 +40980,10 @@ MonoBehaviour:
   projectilePrefab: {fileID: 49807407660614469, guid: a4833c33f50d84742bd54b740d5fe04e, type: 3}
   attackDamage: 15
   attackCooldown: 0.5
+  baseProjectileCount: 1
+  evenCenterHalfAngle: 1.5
+  outerSpreadStep: 7
+  bulletSpeedScaling: 0.5
   baseCritRate: 5
   baseCritDamage: 150
 --- !u!114 &1198258008

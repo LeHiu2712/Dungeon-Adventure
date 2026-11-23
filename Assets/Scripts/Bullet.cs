@@ -5,9 +5,15 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float speed = 10f;
     [SerializeField] private int damage = 15;
     [SerializeField] private float lifeTime = 3f;
-    private int critTier = 0;
 
-    private bool hasHit = false; // Biến cờ kiểm tra xem đạn đã va chạm chưa
+    private float currentSpeed;
+    private int critTier = 0;
+    private bool hasHit = false;
+
+    void Awake()
+    {
+        currentSpeed = speed;
+    }
 
     void Start()
     {
@@ -16,13 +22,20 @@ public class Bullet : MonoBehaviour
 
     void Update()
     {
-        transform.Translate(Vector3.right * speed * Time.deltaTime);
+        transform.Translate(Vector3.right * currentSpeed * Time.deltaTime);
     }
 
     /// <summary>
-    /// Hàm nhận sát thương thực tế được truyền từ PlayerClickAttack khi bắn đạn
+    /// Khởi tạo sát thương, bậc chí mạng và hệ số tốc độ bay từ PlayerClickAttack
     /// </summary>
+    public void Initialize(int newDamage, int newCritTier = 0, float speedMultiplier = 1f)
+    {
+        damage = newDamage;
+        critTier = newCritTier;
+        currentSpeed = speed * speedMultiplier;
+    }
 
+    // Giữ lại hàm cũ để tương thích nếu có script khác gọi tới
     public void SetDamage(int newDamage, int newCritTier = 0)
     {
         damage = newDamage;
@@ -31,19 +44,17 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        // Nếu đạn đã chạm vật thể trước đó rồi thì bỏ qua không xử lý nữa
         if (hasHit) return;
 
-        // 1. Nếu đạn trúng Wall (Tường) trước
+        // 1. Va chạm Wall
         if (collision.CompareTag("Wall"))
         {
             hasHit = true;
-            Debug.Log("Đạn đã chạm tường và bị hủy!");
             Destroy(gameObject);
             return;
         }
 
-        // 2. Nếu đạn trúng Enemy (Quái thường)
+        // 2. Va chạm Enemy
         if (collision.CompareTag("Enemy"))
         {
             hasHit = true;
@@ -58,7 +69,7 @@ public class Bullet : MonoBehaviour
             return;
         }
 
-        // 3. Nếu đạn trúng Boss
+        // 3. Va chạm Boss
         if (collision.CompareTag("Boss"))
         {
             hasHit = true;
@@ -67,11 +78,6 @@ public class Bullet : MonoBehaviour
             if (bossHealth != null)
             {
                 bossHealth.TakeDamage(damage, critTier);
-                Debug.Log("Đạn đã trúng Boss và gây " + damage + " sát thương!");
-            }
-            else
-            {
-                Debug.LogWarning("Boss không có component BossHealth!");
             }
 
             Destroy(gameObject);

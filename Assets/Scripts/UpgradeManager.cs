@@ -157,6 +157,12 @@ public class UpgradeManager : MonoBehaviour
                 if (playerInteraction != null) playerInteraction.ApplyPickupRangeUpgrade(modifier);
                 break;
 
+            case "UGPC1": // Multishot (Projectile Count)
+                PlayerClickAttack clickProj = FindFirstObjectByType<PlayerClickAttack>();
+                if (clickProj != null) clickProj.ApplyProjectileCountUpgrade(modifier);
+                break;
+
+
             default:
                 Debug.LogWarning($"No upgrade logic configured for ID: {upgrade.UpgradeID}");
                 break;
