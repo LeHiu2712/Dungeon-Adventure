@@ -24,6 +24,10 @@ public class PlayerClickAttack : MonoBehaviour
     private float totalCritDamageBonus = 0f;
 
     private float lastAttackTime;
+    [Header("Audio Settings")]
+    private GunController gunController;
+    [SerializeField] private AudioSource sfxSource;       // Loa AudioSource
+    [SerializeField] private AudioClip[] shootClips;      // Danh sách âm thanh bắn
 
     void Awake()
     {
@@ -31,6 +35,11 @@ public class PlayerClickAttack : MonoBehaviour
         currentAttackCooldown = attackCooldown;
         currentCritRate = baseCritRate;
         currentCritDamage = baseCritDamage;
+
+        if (gunController == null)
+        {
+            gunController = GetComponentInChildren<GunController>();
+        }
     }
 
     void Update()
@@ -55,6 +64,10 @@ public class PlayerClickAttack : MonoBehaviour
         if (projectilePrefab != null)
         {
             GameObject proj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+            if (gunController != null)
+            {
+                gunController.Shoot();
+            }
 
             float angle = Mathf.Atan2(attackDirection.y, attackDirection.x) * Mathf.Rad2Deg;
             proj.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
