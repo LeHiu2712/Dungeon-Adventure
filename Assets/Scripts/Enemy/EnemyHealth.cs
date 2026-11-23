@@ -14,6 +14,7 @@ public class EnemyHealth : MonoBehaviour
     private int currentHealth;
     private bool isDead = false;
     private EnemySpawner enemySpawner;
+    private HitFlashEffect hitFlash;
 
     [System.Obsolete]
     private void Awake()
@@ -32,6 +33,7 @@ public class EnemyHealth : MonoBehaviour
         {
             healthBar.SetMaxHealth(maxHealth);
         }
+        hitFlash = GetComponent<HitFlashEffect>();
     }
 
     public void SetSpawner(EnemySpawner spawner)
@@ -47,6 +49,11 @@ public class EnemyHealth : MonoBehaviour
         }
 
         currentHealth = Mathf.Max(currentHealth - damage, 0);
+        // Kích hoạt hiệu ứng chớp sáng khi trúng đòn
+        if (hitFlash != null)
+        {
+            hitFlash.TriggerFlash();
+        }
 
         // Hiển thị con số sát thương nhảy lên tại vị trí của Enemy/Boss
         if (DamagePopupManager.Instance != null)
@@ -95,6 +102,10 @@ public class EnemyHealth : MonoBehaviour
         else
         {
             Debug.LogWarning("EnemyHealth không tìm thấy EnemySpawner!");
+        }
+        if (ExpOrbSpawner.Instance != null)
+        {
+            ExpOrbSpawner.Instance.SpawnOrbs(expReward, transform.position);
         }
 
         // 3. Hủy đối tượng hiện tại

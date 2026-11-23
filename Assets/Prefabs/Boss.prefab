@@ -52,6 +52,7 @@ GameObject:
   - component: {fileID: 1423285605671649829}
   - component: {fileID: 5436935941907004182}
   - component: {fileID: 5515057837185557820}
+  - component: {fileID: -8333276807189646183}
   m_Layer: 10
   m_Name: Boss
   m_TagString: Boss
@@ -220,6 +221,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &-8333276807189646183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1336627841916072374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 629863b8c4c284b48b70e9f2f2b304da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlashEffect
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.1
 --- !u!1 &1402208142873379460
 GameObject:
   m_ObjectHideFlags: 0
@@ -532,7 +547,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 074c5640ceea3428da547a08e7f17909, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

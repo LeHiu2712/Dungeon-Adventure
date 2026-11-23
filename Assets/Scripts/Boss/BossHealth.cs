@@ -86,6 +86,10 @@ public class BossHealth : MonoBehaviour
         {
             enemySpawner.OnBossKilled();
         }
+        if (ExpOrbSpawner.Instance != null)
+        {
+            ExpOrbSpawner.Instance.SpawnOrbs(expReward, transform.position);
+        }
 
         // 3. Hủy đối tượng Boss
         Destroy(gameObject);

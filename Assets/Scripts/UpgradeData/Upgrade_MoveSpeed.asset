@@ -14,20 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeID: UGMS1
   upgradeName: Windwalker
-  descriptionTemplate: Increases Base Attack Speed by {value}%.
+  descriptionTemplate: 'Increases Base Movement Speed by <color=#FFD700>{value}%</color>.
+
+'
   rarityTiers:
   - rarity: 0
     rarityIcon: {fileID: 571888161, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    modifierValue: 10
+    modifierValue: 5
   - rarity: 1
     rarityIcon: {fileID: -153235859, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    modifierValue: 20
+    modifierValue: 10
   - rarity: 2
     rarityIcon: {fileID: -2006005079, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    modifierValue: 30
+    modifierValue: 15
   - rarity: 3
     rarityIcon: {fileID: -1536260945, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    modifierValue: 40
+    modifierValue: 20
   - rarity: 4
     rarityIcon: {fileID: 1875427299, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}
-    modifierValue: 50
+    modifierValue: 25

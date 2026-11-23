@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeID: UGAR1
   upgradeName: Lethal Force
-  descriptionTemplate: Increases Base Attack Damage by {value}%.
+  descriptionTemplate: 'Increases Base Attack Damage by <color=#FFD700>{value}%</color>.
+
+'
   rarityTiers:
   - rarity: 0
     rarityIcon: {fileID: 1178647113, guid: ef2c2a91ccd5b4687b1eb04345d6e5a2, type: 3}

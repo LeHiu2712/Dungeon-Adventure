@@ -12,20 +12,31 @@ public class PlayerExperience : MonoBehaviour
     [SerializeField] private bool enableDebugHotkeys = true;
 
     // Hàm nhận kinh nghiệm (gọi khi nhặt Gem hoặc tiêu diệt Enemy/Boss)
-    public void GainExperience(int amount)
+    [Header("EXP Multiplier Settings")]
+    private float totalExpBonusPercent = 0f; // Tổng % EXP cộng thêm từ nâng cấp
+
+    // Hàm nhận kinh nghiệm từ ExpOrb (tự động nhân với hệ số EXP Multiplier)
+    public void GainExperience(int baseAmount)
     {
-        if (amount <= 0) return;
+        if (baseAmount <= 0) return;
 
-        currentExp += amount;
-        Debug.Log("Nhận được " + amount + " EXP. Tổng EXP: " + currentExp + " / Cần để lên cấp: " + GetExpNeededForNextLevel());
+        int finalAmount = Mathf.RoundToInt(baseAmount * (1f + totalExpBonusPercent / 100f));
+        currentExp += finalAmount;
 
-        // Kiểm tra xem đủ điều kiện lên cấp chưa (dùng vòng lặp while để phòng hỏa nhận lượng EXP quá lớn lên thẳng nhiều cấp)
+        Debug.Log($"Nhận {finalAmount} EXP (Gốc: {baseAmount}, Bonus: +{totalExpBonusPercent}%). Tổng: {currentExp}/{GetExpNeededForNextLevel()}");
+
         while (currentExp >= GetExpNeededForNextLevel())
         {
-            // Trừ đi số EXP vừa đủ để hoàn thành cấp hiện tại, giữ lại phần dư cho cấp tiếp theo
             currentExp -= GetExpNeededForNextLevel();
             LevelUp();
         }
+    }
+
+    // Hàm nhận nâng cấp từ UpgradeManager
+    public void ApplyExpMultiplierUpgrade(float percentBonus)
+    {
+        totalExpBonusPercent += percentBonus;
+        Debug.Log($"[Scholar's Wisdom] EXP Gain +{percentBonus}% (Total Bonus: +{totalExpBonusPercent}%)");
     }
 
     // Tính toán lượng EXP cần thiết dựa vào cấp độ hiện tại
@@ -60,6 +71,19 @@ public class PlayerExperience : MonoBehaviour
     // Các hàm getter để hỗ trợ hiển thị lên UI sau này
     public int GetCurrentLevel() { return currentLevel; }
     public int GetCurrentExp() { return currentExp; }
+
+    public int CurrentExp => currentExp;
+    public int CurrentLevel => currentLevel;
+
+    public void SetExpData(int exp, int level)
+    {
+        currentLevel = Mathf.Max(1, level);
+        currentExp = Mathf.Max(0, exp);
+
+        // Gọi hàm cập nhật giao diện EXP / Level của bạn tại đây, ví dụ:
+        // UpdateExpUI();
+    }
+
     private void Update()
     {
 #if UNITY_EDITOR
