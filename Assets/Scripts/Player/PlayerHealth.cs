@@ -1,35 +1,57 @@
 using UnityEngine;
 
+[RequireComponent(typeof(PlayerStats))]
 public class PlayerHealth : MonoBehaviour
 {
-    [SerializeField] private int maxHealth = 100;
-    private int currentMaxHealth;
-    private int currentHealth;
-    private float totalHealthBonusPercent = 0f; // Cộng dồn % máu tối đa
-
     [SerializeField] private HealthBarUI healthBarUI;
     [SerializeField] private GameManager gameManager;
 
-    void Awake()
+    private PlayerStats stats;
+    private int currentHealth;
+
+    private void Awake()
     {
-        currentMaxHealth = maxHealth;
-        currentHealth = currentMaxHealth;
+        stats = GetComponent<PlayerStats>();
+    }
+
+    private void OnEnable()
+    {
+        if (stats != null)
+            stats.OnMaxHealthChanged += HandleMaxHealthChanged;
+    }
+
+    private void OnDisable()
+    {
+        if (stats != null)
+            stats.OnMaxHealthChanged -= HandleMaxHealthChanged;
     }
 
     private void Start()
     {
+        currentHealth = stats.CurrentMaxHealth;
+
         if (healthBarUI != null)
         {
-            healthBarUI.SetMaxHealth(currentMaxHealth);
+            healthBarUI.SetMaxHealth(stats.CurrentMaxHealth);
+            healthBarUI.SetHealth(currentHealth);
+        }
+    }
+
+    private void HandleMaxHealthChanged(int oldMaxHealth, int newMaxHealth)
+    {
+        int healthGained = Mathf.Max(0, newMaxHealth - oldMaxHealth);
+        currentHealth = Mathf.Clamp(currentHealth + healthGained, 0, newMaxHealth);
+
+        if (healthBarUI != null)
+        {
+            healthBarUI.SetMaxHealth(newMaxHealth);
+            healthBarUI.SetHealth(currentHealth);
         }
     }
 
     public void TakeDamage(int damage)
     {
-        if (damage <= 0 || currentHealth == 0)
-        {
-            return;
-        }
+        if (damage <= 0 || currentHealth == 0) return;
 
         currentHealth = Mathf.Max(currentHealth - damage, 0);
 
@@ -44,31 +66,25 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public int GetMaxHealth() => stats.CurrentMaxHealth;
+    public int GetCurrentHealth() => currentHealth;
+    public int CurrentHealth => currentHealth;
+
     /// <summary>
-    /// Hàm được UpgradeManager gọi khi chọn thẻ Cường Tráng (UGMH1)
+    /// Đồng bộ lại máu đầy theo CurrentMaxHealth mới (gọi sau khi nạp nâng cấp vĩnh viễn đầu trận)
     /// </summary>
-    public void ApplyMaxHealthUpgrade(float percentBonus)
+    public void SyncFullHealthWithStats()
     {
-        int oldMaxHealth = currentMaxHealth;
-        totalHealthBonusPercent += percentBonus;
+        if (stats == null) stats = GetComponent<PlayerStats>();
 
-        currentMaxHealth = Mathf.RoundToInt(maxHealth * (1f + totalHealthBonusPercent / 100f));
-
-        // Cộng phần máu tối đa vừa tăng thêm vào máu hiện tại
-        int healthGained = currentMaxHealth - oldMaxHealth;
-        currentHealth += healthGained;
+        currentHealth = stats.CurrentMaxHealth;
 
         if (healthBarUI != null)
         {
-            healthBarUI.SetMaxHealth(currentMaxHealth);
+            healthBarUI.SetMaxHealth(stats.CurrentMaxHealth);
             healthBarUI.SetHealth(currentHealth);
         }
-
-        Debug.Log($"[Cường Tráng] +{percentBonus}% (Tổng bonus: +{totalHealthBonusPercent}%) -> HP: {currentHealth}/{currentMaxHealth}");
     }
-
-    public int GetMaxHealth() => currentMaxHealth;
-    public int GetCurrentHealth() => currentHealth;
 
     private void Die()
     {

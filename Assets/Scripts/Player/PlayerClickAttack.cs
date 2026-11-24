@@ -1,62 +1,47 @@
 using UnityEngine;
 
+[RequireComponent(typeof(PlayerStats))]
 public class PlayerClickAttack : MonoBehaviour
 {
-    [Header("Auto-Aim Attack Settings")]
-    [SerializeField] private GameObject projectilePrefab; // Prefab đạn
-    [SerializeField] private int attackDamage = 15;       // Sát thương gốc
-    [SerializeField] private float attackCooldown = 0.5f; // Thời gian hồi chiêu gốc
+    [Header("Projectile Settings")]
+    [SerializeField] private GameObject projectilePrefab;
+    [Tooltip("Khoảng cách dịch điểm bắn ra phía trước tâm Player để tránh đạn chạm trúng quái đứng sau lưng.")]
+    [SerializeField] private float spawnOffset = 0.6f;
 
-    [Header("Critical Hit Settings")]
-    [SerializeField] private float baseCritRate = 5f;     // Tỉ lệ chí mạng gốc (5%)
-    [SerializeField] private float baseCritDamage = 150f; // Sát thương chí mạng gốc (150%)
+    [Header("Multishot Spread Settings")]
+    [SerializeField] private float evenCenterHalfAngle = 1.5f;
+    [SerializeField] private float outerSpreadStep = 7f;
+    [SerializeField] private float bulletSpeedScaling = 0.5f;
 
-    // Các chỉ số thực tế sau khi cộng dồn nâng cấp
-    private int currentAttackDamage;
-    private float currentAttackCooldown;
-    private float currentCritRate;
-    private float currentCritDamage;
-
-    // Tổng phần trăm cộng dồn từ các thẻ nâng cấp
-    private float totalDamageBonusPercent = 0f;
-    private float totalAttackSpeedBonusPercent = 0f;
-    private float totalCritRateBonus = 0f;
-    private float totalCritDamageBonus = 0f;
-
+    private PlayerStats stats;
     private float lastAttackTime;
     [Header("Audio Settings")]
     private GunController gunController;
     [SerializeField] private AudioSource sfxSource;       // Loa AudioSource
     [SerializeField] private AudioClip[] shootClips;      // Danh sách âm thanh bắn
 
-    void Awake()
+    private void Awake()
     {
         currentAttackDamage = attackDamage;
         currentAttackCooldown = attackCooldown;
         currentCritRate = baseCritRate;
         currentCritDamage = baseCritDamage;
-
-        if (gunController == null)
-        {
-            gunController = GetComponentInChildren<GunController>();
-        }
     }
 
-    void Update()
+    private void Update()
     {
-        if (Time.time >= lastAttackTime + currentAttackCooldown)
+        if (Time.time >= lastAttackTime + stats.CurrentClickCooldown)
         {
             PerformDirectionalAttack();
             lastAttackTime = Time.time;
         }
     }
 
-    void PerformDirectionalAttack()
+    private void PerformDirectionalAttack()
     {
-        if (Camera.main == null) return;
+        if (Camera.main == null || projectilePrefab == null) return;
 
-        Vector3 mouseScreenPosition = Input.mousePosition;
-        Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(mouseScreenPosition);
+        Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mouseWorldPosition.z = 0f;
 
         Vector2 attackDirection = (mouseWorldPosition - transform.position).normalized;
@@ -64,10 +49,6 @@ public class PlayerClickAttack : MonoBehaviour
         if (projectilePrefab != null)
         {
             GameObject proj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
-            if (gunController != null)
-            {
-                gunController.Shoot();
-            }
 
             float angle = Mathf.Atan2(attackDirection.y, attackDirection.x) * Mathf.Rad2Deg;
             proj.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
@@ -78,64 +59,39 @@ public class PlayerClickAttack : MonoBehaviour
             Bullet bulletScript = proj.GetComponent<Bullet>();
             if (bulletScript != null)
             {
-                bulletScript.SetDamage(finalDamage, critTier);
-            }
-
-            if (critTier > 0)
-            {
-                Debug.Log($"<color=orange>[CRIT TIER {critTier}! - ClickAttack]</color> Damage: {finalDamage}");
+                float angleOffset = i * outerSpreadStep;
+                SpawnSingleBullet(baseAngle + angleOffset, speedMultiplier);
             }
         }
-    }
-
-    /// <summary>
-    /// Tính toán sát thương hỗ trợ Crit Rate vượt 100% (1CD, 2CD, 3CD...)
-    /// </summary>
-    private int CalculateDamageWithCrit(out int critTier)
-    {
-        int guaranteedTiers = Mathf.FloorToInt(currentCritRate / 100f);
-        float remainingChance = currentCritRate % 100f;
-
-        int bonusTier = (Random.Range(0f, 100f) < remainingChance) ? 1 : 0;
-        critTier = guaranteedTiers + bonusTier;
-
-        if (critTier <= 0)
+        else
         {
-            return currentAttackDamage;
+            int halfCount = projectileCount / 2;
+            for (int i = 0; i < halfCount; i++)
+            {
+                float angleOffset = evenCenterHalfAngle + (i * outerSpreadStep);
+                SpawnSingleBullet(baseAngle - angleOffset, speedMultiplier);
+                SpawnSingleBullet(baseAngle + angleOffset, speedMultiplier);
+            }
         }
-
-        float totalCritMultiplier = critTier * (currentCritDamage / 100f);
-        return Mathf.RoundToInt(currentAttackDamage * totalCritMultiplier);
     }
 
-    // --- CÁC HÀM NHẬN NÂNG CẤP TỪ UPGRADE MANAGER ---
-
-    public void ApplyAttackUpgrade(float percentBonus)
+    private void SpawnSingleBullet(float finalAngle, float speedMultiplier)
     {
-        totalDamageBonusPercent += percentBonus;
-        currentAttackDamage = Mathf.RoundToInt(attackDamage * (1f + totalDamageBonusPercent / 100f));
-        Debug.Log($"[ClickAttack] ATK +{percentBonus}% (Total: +{totalDamageBonusPercent}%) -> {currentAttackDamage}");
-    }
+        Quaternion rotation = Quaternion.Euler(0f, 0f, finalAngle);
 
-    public void ApplyAttackSpeedUpgrade(float percentBonus)
-    {
-        totalAttackSpeedBonusPercent += percentBonus;
-        currentAttackCooldown = attackCooldown / (1f + totalAttackSpeedBonusPercent / 100f);
-        Debug.Log($"[ClickAttack] Attack Speed +{percentBonus}% (Total: +{totalAttackSpeedBonusPercent}%) -> Cooldown: {currentAttackCooldown:F3}s");
-    }
+        // Tính hướng bay của tia đạn hiện tại và đẩy điểm sinh đạn ra trước mặt Player
+        float rad = finalAngle * Mathf.Deg2Rad;
+        Vector3 bulletDir = new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0f);
+        Vector3 spawnPos = transform.position + bulletDir * spawnOffset;
 
-    public void ApplyCritRateUpgrade(float flatPercentBonus)
-    {
-        totalCritRateBonus += flatPercentBonus;
-        // Không giới hạn trần 100% nữa để cho phép kích hoạt 2CD, 3CD...
-        currentCritRate = Mathf.Max(0f, baseCritRate + totalCritRateBonus);
-        Debug.Log($"[ClickAttack] Crit Rate +{flatPercentBonus}% -> Current: {currentCritRate}%");
-    }
+        GameObject proj = Instantiate(projectilePrefab, spawnPos, rotation);
 
-    public void ApplyCritDamageUpgrade(float percentBonus)
-    {
-        totalCritDamageBonus += percentBonus;
-        currentCritDamage = baseCritDamage + totalCritDamageBonus;
-        Debug.Log($"[ClickAttack] Crit Damage +{percentBonus}% -> Current: {currentCritDamage}%");
+        int finalDamage = stats.CalculateClickDamageWithCrit(out int critTier);
+
+        Bullet bulletScript = proj.GetComponent<Bullet>();
+        if (bulletScript != null)
+        {
+            bulletScript.Initialize(finalDamage, critTier, speedMultiplier);
+        }
     }
 }

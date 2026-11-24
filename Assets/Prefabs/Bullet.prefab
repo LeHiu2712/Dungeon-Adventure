@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6170562985826196124}
   - component: {fileID: 609806419853524059}
   - component: {fileID: 8722325863883183214}
+  - component: {fileID: 563141350209749745}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Untagged
@@ -81,7 +82,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1639298371
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7463160763731574178, guid: 6830c3642eaf9994b8ae2276b8e49d1e, type: 3}
@@ -155,8 +156,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
+  m_Offset: {x: 0.24, y: 0}
+  m_Radius: 0.18
 --- !u!114 &8722325863883183214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,6 +170,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62969e337105f134b810da31c88f2584, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
-  speed: 10
+  speed: 8
   damage: 15
   lifeTime: 3
+--- !u!95 &563141350209749745
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49807407660614469}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: dc0c760aafa3741ffa0e3139228cfb10, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

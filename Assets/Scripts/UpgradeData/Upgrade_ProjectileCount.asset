@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b76ab1631e8a5452bb261eacf26aeba1, type: 3}
+  m_Name: Upgrade_ProjectileCount
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  upgradeID: UGPC1
+  upgradeName: Multishot
+  descriptionTemplate: Increases Projectile Count by <color=#FFD700>{value}</color>.
+  rarityTiers:
+  - rarity: 1
+    rarityIcon: {fileID: 1997420011, guid: 990ed075e2e5d443781b4377fe049281, type: 3}
+    modifierValue: 1
+  - rarity: 2
+    rarityIcon: {fileID: -93284145, guid: 990ed075e2e5d443781b4377fe049281, type: 3}
+    modifierValue: 2
+  - rarity: 3
+    rarityIcon: {fileID: 486775100, guid: 990ed075e2e5d443781b4377fe049281, type: 3}
+    modifierValue: 3

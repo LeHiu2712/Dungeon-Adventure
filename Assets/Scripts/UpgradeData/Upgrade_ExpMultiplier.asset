@@ -17,17 +17,17 @@ MonoBehaviour:
   descriptionTemplate: Increases EXP gained from orbs by <color=#FFD700>{value}%</color>.
   rarityTiers:
   - rarity: 0
-    rarityIcon: {fileID: 0}
+    rarityIcon: {fileID: 1982275120221475202, guid: 990ed075e2e5d443781b4377fe049281, type: 3}
     modifierValue: 10
   - rarity: 1
-    rarityIcon: {fileID: 0}
+    rarityIcon: {fileID: 1586444187, guid: 990ed075e2e5d443781b4377fe049281, type: 3}
     modifierValue: 20
   - rarity: 2
-    rarityIcon: {fileID: 0}
+    rarityIcon: {fileID: 1474180900, guid: 990ed075e2e5d443781b4377fe049281, type: 3}
     modifierValue: 30
   - rarity: 3
-    rarityIcon: {fileID: 0}
+    rarityIcon: {fileID: 1632624867, guid: 990ed075e2e5d443781b4377fe049281, type: 3}
     modifierValue: 40
   - rarity: 4
-    rarityIcon: {fileID: 0}
+    rarityIcon: {fileID: -897651924, guid: 990ed075e2e5d443781b4377fe049281, type: 3}
     modifierValue: 50
