@@ -41270,6 +41270,7 @@ GameObject:
   - component: {fileID: 1198258010}
   - component: {fileID: 1198258016}
   - component: {fileID: 1198258015}
+  - component: {fileID: 1198258020}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -41463,7 +41464,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 074c5640ceea3428da547a08e7f17909, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -41573,6 +41574,20 @@ MonoBehaviour:
   defaultAreaDamage: 10
   defaultAreaInterval: 1.5
   defaultAreaRange: 3
+--- !u!114 &1198258020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198258006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 629863b8c4c284b48b70e9f2f2b304da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlashEffect
+  flashColor: {r: 1, g: 0.4669811, b: 0.4669811, a: 1}
+  flashDuration: 0.12
 --- !u!1 &1219218167
 GameObject:
   m_ObjectHideFlags: 0
