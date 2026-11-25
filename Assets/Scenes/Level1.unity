@@ -41466,6 +41466,7 @@ GameObject:
   - component: {fileID: 1198258016}
   - component: {fileID: 1198258015}
   - component: {fileID: 1198258020}
+  - component: {fileID: 1198258021}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -41791,6 +41792,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitFlashEffect
   flashColor: {r: 1, g: 0.4669811, b: 0.4669811, a: 1}
   flashDuration: 0.12
+--- !u!114 &1198258021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198258006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04dc853bfc0ee42e382511d3e7f639ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropShadow2D
+  customShadowSprite: {fileID: 0}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.45}
+  autoFitToSprite: 1
+  widthMultiplier: 0.85
+  heightMultiplier: 0.32
+  positionOffset: {x: 0, y: 0.04}
+  shadowSortingLayer: Characters
+  shadowOrderInLayer: -5
 --- !u!1 &1219218167
 GameObject:
   m_ObjectHideFlags: 0
