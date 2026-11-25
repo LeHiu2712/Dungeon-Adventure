@@ -1,47 +1,55 @@
 using UnityEngine;
 
+[RequireComponent(typeof(PlayerStats))]
 public class PlayerInteraction : MonoBehaviour
 {
-    [Header("Combat Collision")]
-    [SerializeField] private int attackDamage = 10;
-
     [Header("EXP & Pickup Settings")]
-    [SerializeField] private int expPerGem = 25; // Giá trị dự phòng nếu vật phẩm không gắn script ExpOrb
-    [SerializeField] private float basePickupRange = 1f; // Bán kính hút EXP gốc
-    [SerializeField] private float orbMagnetSpeed = 10f;   // Tốc độ hút orb về phía Player
+    [SerializeField] private int expPerGem = 25;
+    [SerializeField] private float orbMagnetSpeed = 10f;
 
-    private float currentPickupRange;
-    private float totalPickupRangeBonusPercent = 0f;
-
+    private PlayerStats stats;
     private PlayerExperience playerExp;
 
-    void Awake()
+    private void Awake()
     {
-        currentPickupRange = basePickupRange;
-
+        stats = GetComponent<PlayerStats>();
         playerExp = GetComponent<PlayerExperience>();
+
         if (playerExp == null)
         {
             Debug.LogWarning("Không tìm thấy component PlayerExperience trên Player!");
         }
     }
 
-    void Update()
+    private void Update()
     {
         AttractNearbyOrbs();
     }
 
-    // Quét và hút các ExpOrb / Gem trong bán kính currentPickupRange
     private void AttractNearbyOrbs()
     {
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, currentPickupRange);
+        float pickupRange = stats.CurrentPickupRange;
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, pickupRange);
+
         for (int i = 0; i < hits.Length; i++)
         {
+            // 1. Hút EXP Orb
             if (hits[i].CompareTag("Gem"))
             {
                 ExpOrb orb = hits[i].GetComponent<ExpOrb>();
-                // Chỉ hút khi hạt đã hoàn thành hiệu ứng nảy văng ra (toss)
                 if (orb != null && !orb.CanBePickedUp) continue;
+
+                hits[i].transform.position = Vector3.MoveTowards(
+                    hits[i].transform.position,
+                    transform.position,
+                    orbMagnetSpeed * Time.deltaTime
+                );
+            }
+            // 2. Hút Gold Coin
+            else if (hits[i].CompareTag("Gold"))
+            {
+                GoldCoin coin = hits[i].GetComponent<GoldCoin>();
+                if (coin != null && !coin.CanBePickedUp) continue;
 
                 hits[i].transform.position = Vector3.MoveTowards(
                     hits[i].transform.position,
@@ -52,44 +60,16 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
-    // Hàm nhận nâng cấp tăng Pickup Range (cộng dồn % từ chỉ số gốc)
-    public void ApplyPickupRangeUpgrade(float percentBonus)
-    {
-        totalPickupRangeBonusPercent += percentBonus;
-        currentPickupRange = basePickupRange * (1f + totalPickupRangeBonusPercent / 100f);
-        Debug.Log($"[Scholar's Wisdom] Pickup Range +{percentBonus}% (Total: +{totalPickupRangeBonusPercent}%) -> Range: {currentPickupRange:F2}");
-    }
+    public float GetCurrentPickupRange() => stats.CurrentPickupRange;
 
-    public float GetCurrentPickupRange() => currentPickupRange;
-
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.CompareTag("Wall"))
-        {
-            Debug.Log("Hit: " + collision.gameObject.name);
-        }
-        else if (collision.gameObject.CompareTag("Enemy"))
-        {
-            EnemyHealth enemyHealth = collision.gameObject.GetComponent<EnemyHealth>();
-            if (enemyHealth != null)
-            {
-                enemyHealth.TakeDamage(attackDamage);
-            }
-        }
-    }
-
-    void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Gem"))
         {
             ExpOrb orb = collision.GetComponent<ExpOrb>();
-
-            // Nếu hạt đang trong hiệu ứng nảy (toss) thì chưa cho nhặt ngay
             if (orb != null && !orb.CanBePickedUp) return;
 
-            // Lấy lượng EXP động từ ExpOrb, nếu không có thì dùng giá trị mặc định expPerGem
             int gainedExp = (orb != null) ? orb.ExpValue : expPerGem;
-
             if (playerExp != null)
             {
                 playerExp.GainExperience(gainedExp);
@@ -97,13 +77,25 @@ public class PlayerInteraction : MonoBehaviour
 
             Destroy(collision.gameObject);
         }
+        else if (collision.CompareTag("Gold"))
+        {
+            GoldCoin coin = collision.GetComponent<GoldCoin>();
+            if (coin != null && !coin.CanBePickedUp) return;
+
+            int gainedGold = (coin != null) ? coin.GoldValue : 1;
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.AddRunGold(gainedGold);
+            }
+
+            Destroy(collision.gameObject);
+        }
     }
 
-    // Vẽ vòng tròn tầm nhặt trong Scene View để dễ căn chỉnh thông số
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
-        float displayRange = Application.isPlaying ? currentPickupRange : basePickupRange;
+        float displayRange = (Application.isPlaying && stats != null) ? stats.CurrentPickupRange : 1f;
         Gizmos.DrawWireSphere(transform.position, displayRange);
     }
 }

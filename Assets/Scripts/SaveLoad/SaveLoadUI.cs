@@ -1,96 +1,139 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class SaveLoadUI : MonoBehaviour
 {
+    [Header("System References")]
     [SerializeField] private SaveSystem saveSystem;
+    [SerializeField] private PlayerStats playerStats;
     [SerializeField] private PlayerHealth playerHealth;
-    [SerializeField] private PlayerExperience playerExperience;
     [SerializeField] private PlayerUpgradeState playerUpgradeState;
-    [SerializeField] private GameManager gameManager;
 
-    private static SaveData pendingLoad;
+    private SaveData cachedSaveData;
 
-    public void SaveGame()
+    private void Awake()
     {
-        if (saveSystem == null || playerHealth == null || playerExperience == null)
-        {
-            Debug.LogWarning("Missing Save references");
-            return;
-        }
-
-        SaveData data = new SaveData
-        {
-            health = playerHealth.CurrentHealth,
-            currentExp = playerExperience.CurrentExp,
-            level = playerExperience.CurrentLevel,
-            sceneName = SceneManager.GetActiveScene().name,
-            acquiredUpgrades = playerUpgradeState != null
-                ? playerUpgradeState.ExportUpgrades()
-                : new UpgradeSaveData[0]
-        };
-
-        saveSystem.SaveGame(data);
+        if (saveSystem == null) saveSystem = FindFirstObjectByType<SaveSystem>();
+        if (playerStats == null) playerStats = FindFirstObjectByType<PlayerStats>();
+        if (playerHealth == null) playerHealth = FindFirstObjectByType<PlayerHealth>();
+        if (playerUpgradeState == null) playerUpgradeState = FindFirstObjectByType<PlayerUpgradeState>();
     }
 
-    public void LoadGame()
+    private void Start()
+    {
+        // Tự động nạp dữ liệu của Save Slot đang chọn và áp vào PlayerStats đầu trận
+        LoadAndApplyToCurrentRun();
+    }
+
+    public void LoadAndApplyToCurrentRun()
     {
         if (saveSystem == null)
         {
-            Debug.LogWarning("Missing SaveSystem reference");
+            Debug.LogWarning("[SaveLoadUI] Thiếu tham chiếu SaveSystem!");
             return;
         }
 
-        SaveData data = saveSystem.LoadGame();
-        if (data == null)
+        cachedSaveData = saveSystem.LoadGame();
+        if (cachedSaveData == null)
         {
-            Debug.LogWarning("No save file found");
-            return;
+            cachedSaveData = new SaveData
+            {
+                playerName = $"Adventurer {SaveSystem.ActiveSlotIndex + 1}"
+            };
         }
 
-        if (string.IsNullOrEmpty(data.sceneName))
-        {
-            Debug.LogWarning("Missing saved scene name");
-            return;
-        }
-
-        pendingLoad = data;
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(data.sceneName);
-    }
-
-    private IEnumerator Start()
-    {
-        if (pendingLoad == null) yield break;
-
-        // Chờ 1 frame để các Start() khác chạy xong rồi mới khôi phục
-        yield return null;
-
-        SaveData data = pendingLoad;
-
-        // Khôi phục nâng cấp trước để Max HP (nếu có) được cập nhật trước khi SetHealth
         if (playerUpgradeState != null)
         {
-            playerUpgradeState.ImportUpgrades(data.acquiredUpgrades);
+            playerUpgradeState.ApplySavedDataToPlayer(cachedSaveData, playerStats);
+        }
+        else if (playerStats != null)
+        {
+            PermanentStatSaveData perm = cachedSaveData.permanentStats;
+            playerStats.ApplyPermanentUpgrades(
+                perm.healthPercent,
+                perm.moveSpeedPercent,
+                perm.pickupRangePercent,
+                perm.expGainPercent,
+                perm.damagePercent,
+                perm.attackSpeedPercent,
+                perm.critRateFlat,
+                perm.critDamagePercent,
+                perm.projectileCountFlat,
+                perm.areaRangePercent
+            );
+            playerStats.ResetInRunUpgrades();
         }
 
         if (playerHealth != null)
         {
-            playerHealth.SetHealth(data.health);
+            playerHealth.SyncFullHealthWithStats();
         }
 
-        if (playerExperience != null)
+        Debug.Log($"[SaveLoadUI] Đã nạp Slot {SaveSystem.ActiveSlotIndex + 1} ({cachedSaveData.playerName}) | Runs: {cachedSaveData.totalRuns} | Playtime: {cachedSaveData.totalPlayTimeSeconds / 3600f:F2}h");
+    }
+
+    /// <summary>
+    /// Ghi đè toàn bộ tiến trình hiện tại xuống đúng Save Slot đang kích hoạt
+    /// </summary>
+    public void SaveGame()
+    {
+        if (saveSystem == null)
         {
-            playerExperience.SetExpData(data.currentExp, data.level);
+            Debug.LogWarning("[SaveLoadUI] Thiếu tham chiếu SaveSystem!");
+            return;
         }
 
-        if (data.health > 0 && gameManager != null)
+        if (cachedSaveData == null)
         {
-            gameManager.ResumeGame();
+            cachedSaveData = saveSystem.LoadGame() ?? new SaveData();
         }
 
-        pendingLoad = null;
-        Debug.Log("Game loaded successfully");
+        if (playerUpgradeState != null)
+        {
+            cachedSaveData.permanentStats = playerUpgradeState.PermanentStats;
+            cachedSaveData.unlockedPermanentUpgrades = playerUpgradeState.ExportPermanentUpgrades();
+        }
+
+        // SaveSystem.SaveGame sẽ tự động cập nhật lastSaveTime = DateTime.Now
+        saveSystem.SaveGame(cachedSaveData);
+    }
+
+    public void LoadGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("SaveSlotScene");
+    }
+
+
+    /// <summary>
+    /// Chốt sổ và tự động lưu dữ liệu sau khi kết thúc một lượt Run
+    /// </summary>
+    public void RecordRunCompleted(int runScore, int earnedGold, float runDurationSeconds)
+    {
+        if (cachedSaveData == null)
+        {
+            cachedSaveData = (saveSystem != null ? saveSystem.LoadGame() : null) ?? new SaveData();
+        }
+
+        cachedSaveData.totalRuns += 1;
+        cachedSaveData.totalPlayTimeSeconds += Mathf.Max(0f, runDurationSeconds);
+        cachedSaveData.gold += Mathf.Max(0, earnedGold);
+
+        if (runScore > cachedSaveData.highestScore)
+        {
+            cachedSaveData.highestScore = runScore;
+        }
+
+        SaveGame();
+        Debug.Log($"<color=green>[Auto-Save]</color> Slot {SaveSystem.ActiveSlotIndex + 1}: Runs={cachedSaveData.totalRuns}, Score={runScore} (Best={cachedSaveData.highestScore}), +{earnedGold} Gold, +{runDurationSeconds:F1}s");
+    }
+
+    public SaveData GetCurrentSaveData()
+    {
+        if (cachedSaveData == null && saveSystem != null)
+        {
+            cachedSaveData = saveSystem.LoadGame() ?? new SaveData();
+        }
+        return cachedSaveData;
     }
 }
