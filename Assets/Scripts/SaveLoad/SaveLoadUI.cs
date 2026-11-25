@@ -8,7 +8,10 @@ public class SaveLoadUI : MonoBehaviour
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private PlayerUpgradeState playerUpgradeState;
-
+    [Header("Debug / Test Hotkey")]
+    [SerializeField] private bool enableAddGoldHotkey = true;
+    [SerializeField] private KeyCode addGoldKey = KeyCode.G;
+    [SerializeField] private int debugGoldAmount = 100;
     private SaveData cachedSaveData;
 
     private void Awake()
@@ -140,5 +143,38 @@ public class SaveLoadUI : MonoBehaviour
             cachedSaveData = saveSystem.LoadGame() ?? new SaveData();
         }
         return cachedSaveData;
+    }
+    private void Update()
+    {
+        if (!enableAddGoldHotkey) return;
+
+        if (Input.GetKeyDown(addGoldKey))
+        {
+            AddDebugGold(debugGoldAmount);
+        }
+    }
+    public void AddDebugGold(int amount)
+    {
+        if (amount <= 0) return;
+
+        if (cachedSaveData == null)
+        {
+            cachedSaveData = (saveSystem != null ? saveSystem.LoadGame() : null) ?? new SaveData
+            {
+                playerName = $"Adventurer {SaveSystem.ActiveSlotIndex + 1}"
+            };
+        }
+
+        cachedSaveData.gold += amount;
+        SaveGame();
+
+        // Nếu Shop đang mở thì cập nhật lại UI ngay
+        PermanentUpgradeShopUI shopUI = FindFirstObjectByType<PermanentUpgradeShopUI>();
+        if (shopUI != null && shopUI.gameObject.activeInHierarchy)
+        {
+            shopUI.RefreshUI();
+        }
+
+        Debug.Log($"<color=yellow>[+Gold]</color> Đã cộng +{amount} Gold. Tổng Gold hiện tại: {cachedSaveData.gold:N0}");
     }
 }
