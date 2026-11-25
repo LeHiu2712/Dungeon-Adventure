@@ -39329,6 +39329,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9063f60a3876b40eeb68fa4f81c7f757, type: 2}
   - {fileID: 11400000, guid: 0d1ca83e5e3284f379668353aa1077af, type: 2}
   - {fileID: 11400000, guid: ecd0cc80bfc304a079349740554e0d39, type: 2}
+  - {fileID: 11400000, guid: 110920e1848784b3c97c697d9402fc54, type: 2}
   playerStats: {fileID: 0}
   commonWeight: 50
   rareWeight: 25

@@ -144,6 +144,10 @@ public class UpgradeManager : MonoBehaviour
                 playerStats.AddInRunProjectileCount(Mathf.RoundToInt(modifier));
                 break;
 
+            case "UGHL1": // Vital Spring (Healing Multiplier)
+                playerStats.AddInRunHealingPercent(modifier);
+                break;
+
             // Khi nào bạn tạo thẻ mở khóa / tăng tầm Area Attack, chỉ cần mở comment và điền đúng UpgradeID:
             // case "UGAA1":
             //     playerStats.UnlockAreaAttack();
