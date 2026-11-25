@@ -64,6 +64,9 @@ TagManager:
   - name: Characters
     uniqueID: 1639298371
     locked: 0
+  - name: Wall
+    uniqueID: 3453286873
+    locked: 0
   - name: Foreground
     uniqueID: 1232442507
     locked: 0

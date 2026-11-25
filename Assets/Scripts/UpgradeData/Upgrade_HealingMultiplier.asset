@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b76ab1631e8a5452bb261eacf26aeba1, type: 3}
+  m_Name: Upgrade_HealingMultiplier
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  upgradeID: UGHL1
+  upgradeName: Vital Spring
+  descriptionTemplate: 'Increases Healing Effectiveness by <color=#FFD700>{value}%</color>.
+
+'
+  rarityTiers:
+  - rarity: 0
+    rarityIcon: {fileID: -6034080671973382518, guid: 96fc0340220b9466594fa3499c3e9de1, type: 3}
+    modifierValue: 15
+  - rarity: 1
+    rarityIcon: {fileID: -192110606, guid: 96fc0340220b9466594fa3499c3e9de1, type: 3}
+    modifierValue: 25
+  - rarity: 2
+    rarityIcon: {fileID: 1901588346, guid: 96fc0340220b9466594fa3499c3e9de1, type: 3}
+    modifierValue: 35
+  - rarity: 3
+    rarityIcon: {fileID: -610597082, guid: 96fc0340220b9466594fa3499c3e9de1, type: 3}
+    modifierValue: 50
+  - rarity: 4
+    rarityIcon: {fileID: 732645972, guid: 96fc0340220b9466594fa3499c3e9de1, type: 3}
+    modifierValue: 75
