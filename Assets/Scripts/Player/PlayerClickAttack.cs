@@ -13,17 +13,27 @@ public class PlayerClickAttack : MonoBehaviour
     [SerializeField] private float outerSpreadStep = 7f;
     [SerializeField] private float bulletSpeedScaling = 0.5f;
 
+    [Header("Audio Settings")]
+    [SerializeField] private GunController gunController;
+
     private PlayerStats stats;
     private float lastAttackTime;
 
     private void Awake()
     {
         stats = GetComponent<PlayerStats>();
+
+        if (gunController == null)
+        {
+            gunController = GetComponentInChildren<GunController>();
+        }
     }
 
     private void Update()
     {
-        if (Time.time >= lastAttackTime + stats.CurrentClickCooldown)
+        float cooldown = stats != null ? stats.CurrentClickCooldown : 0.5f;
+
+        if (Time.time >= lastAttackTime + cooldown)
         {
             PerformDirectionalAttack();
             lastAttackTime = Time.time;
@@ -32,7 +42,7 @@ public class PlayerClickAttack : MonoBehaviour
 
     private void PerformDirectionalAttack()
     {
-        if (Camera.main == null || projectilePrefab == null) return;
+        if (Camera.main == null || projectilePrefab == null || stats == null) return;
 
         Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mouseWorldPosition.z = 0f;
@@ -61,6 +71,11 @@ public class PlayerClickAttack : MonoBehaviour
                 SpawnSingleBullet(baseAngle - angleOffset, speedMultiplier);
                 SpawnSingleBullet(baseAngle + angleOffset, speedMultiplier);
             }
+        }
+
+        if (gunController != null)
+        {
+            gunController.Shoot();
         }
     }
 

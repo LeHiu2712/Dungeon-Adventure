@@ -2,57 +2,43 @@ using UnityEngine;
 
 public class RangeEnemy : MonoBehaviour
 {
-   [Header("Combat Settings")]
+    [Header("Combat Settings")]
     [SerializeField] private int attackDamage = 25;
     [SerializeField] private float attackCooldown = 1.5f;
-    [SerializeField] private float attackRange = 5f; // Tầm đánh / Tầm phát hiện để bắn
+    [SerializeField] private float attackRange = 6f;
 
     [Header("Projectile Settings")]
-    [SerializeField] private GameObject projectilePrefab; // Prefab của viên đạn
-    [SerializeField] private Transform firePoint;         // Vị trí xuất phát của đạn (nếu null sẽ lấy vị trí Enemy)
-
-    [Header("References")]
-    [SerializeField] private Animator animator;
+    [SerializeField] private GameObject projectilePrefab;
+    [SerializeField] private Transform firePoint;
     [SerializeField] private float projectileSpeed = 10f;
-    
-    private float lastAttackTime = 0f;
+    [SerializeField] private float spawnOffset = 0.5f;
+
+    [Header("References & Animation")]
+    [SerializeField] private Animator animator;
+    [Tooltip("Bật để bắn ngay khi gọi Attack(). Tắt nếu đã gắn Animation Event gọi ShootProjectile().")]
+    [SerializeField] private bool shootImmediately = true;
+
+    private float lastAttackTime = -999f;
     private Transform playerTransform;
 
     void Awake()
     {
-        if (animator == null)
-            animator = GetComponent<Animator>();
-
-        if (animator == null)
-            animator = GetComponentInChildren<Animator>();
-
-        // Nếu chưa gán firePoint, mặc định lấy vị trí của Enemy
-        if (firePoint == null)
-            firePoint = transform;
+        if (animator == null) animator = GetComponent<Animator>();
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+        if (firePoint == null) firePoint = transform;
 
         FindPlayer();
     }
 
     void Update()
     {
-        // Liên tục kiểm tra nếu Player mất tham chiếu thì tìm lại
-        if (playerTransform == null)
-        {
-            FindPlayer();
-            return;
-        }
+        if (playerTransform == null) return;
 
-        // Kiểm tra khoảng cách tới Player mỗiFrame
-        float distanceToPlayer = Vector2.Distance(transform.position, playerTransform.position);
-
-        if (distanceToPlayer <= attackRange)
+        float sqrDist = ((Vector2)playerTransform.position - (Vector2)transform.position).sqrMagnitude;
+        if (sqrDist <= attackRange * attackRange && Time.time >= lastAttackTime + attackCooldown)
         {
-            // Kiểm tra cooldown để tấn công / bắn đạn
-            if (Time.time >= lastAttackTime + attackCooldown)
-            {
-                lastAttackTime = Time.time;
-                Attack();
-            }
+            lastAttackTime = Time.time;
+            Attack();
         }
     }
 
@@ -65,71 +51,54 @@ public class RangeEnemy : MonoBehaviour
         }
     }
 
-    // Vẫn giữ lại nếu bạn muốn enemy vừa bắn vừa có thể gây sát thương khi va chạm trực tiếp (cận chiến)
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            if (Time.time >= lastAttackTime + attackCooldown)
-            {
-                lastAttackTime = Time.time;
-                Attack();
-
-                PlayerHealth playerHealth = collision.gameObject.GetComponent<PlayerHealth>();
-                if (playerHealth != null)
-                {
-                    playerHealth.TakeDamage(attackDamage);
-                    Debug.Log("Enemy đã tấn công cận chiến và gây " + attackDamage + " sát thương!");
-                }
-            }
-        }
-    }
-
     private void Attack()
     {
-        if (animator == null) return;
-
-        if (playerTransform != null)
+        if (animator != null)
         {
-            // Tính vector hướng từ Enemy tới Player
-            Vector2 direction = (playerTransform.position - transform.position).normalized;
+            if (playerTransform != null)
+            {
+                Vector2 direction = ((Vector2)playerTransform.position - (Vector2)transform.position).normalized;
+                if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+                {
+                    animator.SetFloat("DirectionX", direction.x > 0 ? 1f : -1f);
+                    animator.SetFloat("DirectionY", 0f);
+                }
+                else
+                {
+                    animator.SetFloat("DirectionX", 0f);
+                    animator.SetFloat("DirectionY", direction.y > 0 ? 1f : -1f);
+                }
+            }
 
-            // Xác định trục chiếm ưu thế (Ngang hay Dọc) để gán hướng cho Animator
-            if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
-            {
-                animator.SetFloat("DirectionX", direction.x > 0 ? 1f : -1f);
-                animator.SetFloat("DirectionY", 0f);
-            }
-            else
-            {
-                animator.SetFloat("DirectionX", 0f);
-                animator.SetFloat("DirectionY", direction.y > 0 ? 1f : -1f);
-            }
+            animator.SetBool("IsAttacking", true);
+            animator.SetTrigger("Attack");
         }
 
-        // Kích hoạt animation tấn công
-        animator.SetBool("IsAttacking", true);
-        animator.SetTrigger("Attack");
-
-        // Gọi hàm bắn đạn (có thể gọi trực tiếp hoặc gắn vào Animation Event ở khung hình enemy vung tay/bắn)
-        ShootProjectile();
+        if (shootImmediately)
+        {
+            ShootProjectile();
+        }
     }
 
-    private void ShootProjectile()
+    public void ShootProjectile()
     {
         if (projectilePrefab == null || playerTransform == null) return;
 
-        // 1. Tạo viên đạn tại vị trí firePoint
-        GameObject projectileGO = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
+        Vector2 shootDirection = ((Vector2)playerTransform.position - (Vector2)firePoint.position).normalized;
+        float angle = Mathf.Atan2(shootDirection.y, shootDirection.x) * Mathf.Rad2Deg;
 
-        // 2. Tính hướng bay từ vị trí bắn đến Player
-        Vector2 shootDirection = (playerTransform.position - firePoint.position).normalized;
+        Vector3 spawnPos = firePoint.position + (Vector3)(shootDirection * spawnOffset);
+        GameObject projectileGO = Instantiate(projectilePrefab, spawnPos, Quaternion.Euler(0f, 0f, angle));
 
-        // 3. Truyền vận tốc cho viên đạn (Giả định đạn có Rigidbody2D)
-        Rigidbody2D rb = projectileGO.GetComponent<Rigidbody2D>();
-        if (rb != null)
+        // Ưu tiên truyền sát thương & tốc độ qua EnemyArrow (đồng bộ với cách Bullet.cs đang dùng)
+        if (projectileGO.TryGetComponent<EnemyArrow>(out var arrow))
         {
-            rb.linearVelocity = shootDirection * projectileSpeed; // Sử dụng velocity nếu Unity cũ hơn
+            arrow.Initialize(attackDamage, projectileSpeed);
+        }
+        else if (projectileGO.TryGetComponent<Rigidbody2D>(out var rb))
+        {
+            // Dự phòng nếu Prefab đạn của đồng đội dùng script khác chạy bằng Rigidbody2D
+            rb.linearVelocity = shootDirection * projectileSpeed;
         }
     }
 
@@ -139,5 +108,11 @@ public class RangeEnemy : MonoBehaviour
         {
             animator.SetBool("IsAttacking", false);
         }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(transform.position, attackRange);
     }
 }
