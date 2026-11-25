@@ -41707,6 +41707,7 @@ MonoBehaviour:
   currentLevel: 1
   currentExp: 0
   baseExpPerLevel: 100
+  levelUpHealPercent: 10
   enableDebugHotkeys: 1
 --- !u!114 &1198258018
 MonoBehaviour:
@@ -41735,6 +41736,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   defaultMaxHealth: 100
+  defaultHealingMultiplier: 1
   defaultMoveSpeed: 5
   defaultPickupRange: 1
   defaultExpMultiplier: 1
@@ -51232,7 +51234,7 @@ MonoBehaviour:
   baseSpawnInterval: 3
   minSpawnInterval: 1
   maxActiveEnemies: 60
-  escalationInterval: 5
+  escalationInterval: 20
   extraEnemiesPerTier: 1
   intervalReductionPerTier: 0.15
   enableTimedBoss: 0
