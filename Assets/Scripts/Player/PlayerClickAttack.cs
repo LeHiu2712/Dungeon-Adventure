@@ -13,41 +13,20 @@ public class PlayerClickAttack : MonoBehaviour
     [SerializeField] private float outerSpreadStep = 7f;
     [SerializeField] private float bulletSpeedScaling = 0.5f;
 
-    private PlayerStats stats;
-    
-    private float lastAttackTime;
-    [Header("Attack & Crit Fallback")]
-    [SerializeField] private float attackDamage = 10f;
-    [SerializeField] private float attackCooldown = 0.5f;
-    [SerializeField] private float baseCritRate = 0.1f;
-    [SerializeField] private float baseCritDamage = 1.5f;
-    [SerializeField] private int projectileCount = 1;
-    [SerializeField] private float speedMultiplier = 1f;
-
-    private float currentAttackDamage;
-    private float currentAttackCooldown;
-    private float currentCritRate;
-    private float currentCritDamage;
-    
     [Header("Audio Settings")]
-    private GunController gunController;
-    [SerializeField] private AudioSource sfxSource;       // Loa AudioSource
-    [SerializeField] private AudioClip[] shootClips;      // Danh sách âm thanh bắn
+    [SerializeField] private GunController gunController;
 
+    private PlayerStats stats;
+    private float lastAttackTime;
 
     private void Awake()
     {
-        currentAttackDamage = attackDamage;
-        currentAttackCooldown = attackCooldown;
-        currentCritRate = baseCritRate;
-        currentCritDamage = baseCritDamage;
+        stats = GetComponent<PlayerStats>();
+
         if (gunController == null)
-    {
-        gunController = GetComponentInChildren<GunController>();
-    }
-
-    stats = GetComponent<PlayerStats>();
-
+        {
+            gunController = GetComponentInChildren<GunController>();
+        }
     }
 
     private void Update()
@@ -63,11 +42,7 @@ public class PlayerClickAttack : MonoBehaviour
 
     private void PerformDirectionalAttack()
     {
-        
-
-
-
-        if (Camera.main == null || projectilePrefab == null) return;
+        if (Camera.main == null || projectilePrefab == null || stats == null) return;
 
         Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mouseWorldPosition.z = 0f;
@@ -97,6 +72,7 @@ public class PlayerClickAttack : MonoBehaviour
                 SpawnSingleBullet(baseAngle + angleOffset, speedMultiplier);
             }
         }
+
         if (gunController != null)
         {
             gunController.Shoot();
@@ -106,7 +82,8 @@ public class PlayerClickAttack : MonoBehaviour
     private void SpawnSingleBullet(float finalAngle, float speedMultiplier)
     {
         Quaternion rotation = Quaternion.Euler(0f, 0f, finalAngle);
-         // Tính hướng bay của tia đạn hiện tại và đẩy điểm sinh đạn ra trước mặt Player
+
+        // Tính hướng bay của tia đạn hiện tại và đẩy điểm sinh đạn ra trước mặt Player
         float rad = finalAngle * Mathf.Deg2Rad;
         Vector3 bulletDir = new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0f);
         Vector3 spawnPos = transform.position + bulletDir * spawnOffset;
@@ -114,11 +91,11 @@ public class PlayerClickAttack : MonoBehaviour
         GameObject proj = Instantiate(projectilePrefab, spawnPos, rotation);
 
         int finalDamage = stats.CalculateClickDamageWithCrit(out int critTier);
-        // Nếu PlayerStats của bạn có thuộc tính sát thương (ví dụ CurrentClickDamage / attackDamage),
-        // bạn có thể gán vào Bullet tại đây (tùy theo tên biến/hàm trong Bullet.cs và PlayerStats.cs).
+
         Bullet bulletScript = proj.GetComponent<Bullet>();
         if (bulletScript != null)
         {
-            // Ví dụ: bulletScript.SetDirection(attackDirection); hoặc bulletScript.damage = ...
+            bulletScript.Initialize(finalDamage, critTier, speedMultiplier);
         }
-    }}
+    }
+}
