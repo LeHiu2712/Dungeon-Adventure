@@ -17,10 +17,14 @@ public class SaveSlotMenuController : MonoBehaviour
     [SerializeField] private TMP_InputField nameInputField;
 
     private int pendingCreateSlotIndex = -1;
+    private readonly SaveData[] loadedSlots = new SaveData[SaveSystem.MAX_SLOTS];
 
     private void Start()
     {
-        if (saveSystem == null) saveSystem = FindFirstObjectByType<SaveSystem>();
+        // Ưu tiên lấy Singleton đang sống để tránh trỏ vào bản sao bị hủy
+        if (SaveSystem.Instance != null) saveSystem = SaveSystem.Instance;
+        else if (saveSystem == null) saveSystem = FindFirstObjectByType<SaveSystem>();
+
         if (newSlotPopup != null) newSlotPopup.SetActive(false);
 
         RefreshAllSlots();
@@ -31,24 +35,42 @@ public class SaveSlotMenuController : MonoBehaviour
         for (int i = 0; i < slotUIs.Length; i++)
         {
             if (slotUIs[i] == null) continue;
-            SaveData data = saveSystem != null ? saveSystem.LoadSlot(i) : null;
-            slotUIs[i].Bind(i, data, OnSlotClicked, OnDeleteSlotClicked);
+
+            int index = i; // Biến cục bộ bắt buộc để tránh lỗi closure trong callback
+            if (saveSystem != null)
+            {
+                saveSystem.LoadSlotFromServer(index, data =>
+                {
+                    loadedSlots[index] = data;
+                    if (slotUIs[index] != null)
+                    {
+                        slotUIs[index].Bind(index, data, OnSlotClicked, OnDeleteSlotClicked);
+                    }
+                });
+            }
+            else
+            {
+                loadedSlots[index] = null;
+                slotUIs[index].Bind(index, null, OnSlotClicked, OnDeleteSlotClicked);
+            }
         }
     }
 
     private void OnSlotClicked(int slotIndex)
     {
-        SaveData existingData = saveSystem.LoadSlot(slotIndex);
+        if (saveSystem == null) return;
+
+        SaveData existingData = loadedSlots[slotIndex];
+        Debug.Log($"[SaveSlotMenu] Clicked slotIndex={slotIndex} | hasData={existingData != null} | Gold={(existingData != null ? existingData.gold : 0)}");
 
         if (existingData != null)
         {
-            // Slot đã có dữ liệu -> Chọn slot và vào game ngay
-            saveSystem.SelectSlot(slotIndex);
+            // Nạp thẳng dữ liệu MySQL của slot vừa bấm vào RAM của SaveSystem rồi vào game
+            saveSystem.SelectSlotWithData(slotIndex, existingData);
             SceneManager.LoadScene(gameplaySceneName);
         }
         else
         {
-            // Slot trống -> Mở popup nhập tên (nếu có) hoặc tạo nhanh và vào game
             if (newSlotPopup != null && nameInputField != null)
             {
                 pendingCreateSlotIndex = slotIndex;
@@ -62,7 +84,6 @@ public class SaveSlotMenuController : MonoBehaviour
         }
     }
 
-    // Gắn hàm này vào nút "Confirm / Start" trên NewSlotPopup
     public void ConfirmCreateNewSlot()
     {
         if (pendingCreateSlotIndex < 0) return;
@@ -84,21 +105,32 @@ public class SaveSlotMenuController : MonoBehaviour
     {
         SaveData newData = new SaveData
         {
-            playerName = playerName
+            playerName = playerName,
+            gold = 0,
+            highestScore = 0,
+            totalRuns = 0,
+            totalPlayTimeSeconds = 0f
         };
 
-        saveSystem.SelectSlot(slotIndex);
-        saveSystem.SaveSlot(slotIndex, newData);
-        SceneManager.LoadScene(gameplaySceneName);
+        // Chốt cứng Slot mới (Gold = 0) vào RAM ngay lập tức
+        saveSystem.SelectSlotWithData(slotIndex, newData);
+
+        saveSystem.SaveSlot(slotIndex, newData, _ =>
+        {
+            SceneManager.LoadScene(gameplaySceneName);
+        });
     }
 
     private void OnDeleteSlotClicked(int slotIndex)
     {
-        saveSystem.DeleteSlot(slotIndex);
-        RefreshAllSlots();
+        if (saveSystem == null) return;
+
+        saveSystem.DeleteSlot(slotIndex, _ =>
+        {
+            RefreshAllSlots();
+        });
     }
 
-    // Gắn vào nút BACK
     public void BackToMainMenu()
     {
         SceneManager.LoadScene(mainMenuSceneName);
