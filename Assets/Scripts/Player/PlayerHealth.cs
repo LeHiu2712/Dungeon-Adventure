@@ -7,6 +7,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private GameManager gameManager;
 
     private PlayerStats stats;
+    private PlayerMovement playerMovement;
     private HitFlashEffect hitFlash;
     private int currentHealth;
 
@@ -14,6 +15,7 @@ public class PlayerHealth : MonoBehaviour
     {
         stats = GetComponent<PlayerStats>();
         hitFlash = GetComponent<HitFlashEffect>();
+        playerMovement = GetComponent<PlayerMovement>();
     }
 
     private void OnEnable()
@@ -53,6 +55,8 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (playerMovement != null && playerMovement.IsDashing) return;
+        
         if (damage <= 0 || currentHealth == 0) return;
 
         currentHealth = Mathf.Max(currentHealth - damage, 0);
