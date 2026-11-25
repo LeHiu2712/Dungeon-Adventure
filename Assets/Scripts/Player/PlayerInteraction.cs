@@ -33,10 +33,23 @@ public class PlayerInteraction : MonoBehaviour
 
         for (int i = 0; i < hits.Length; i++)
         {
+            // 1. Hút EXP Orb
             if (hits[i].CompareTag("Gem"))
             {
                 ExpOrb orb = hits[i].GetComponent<ExpOrb>();
                 if (orb != null && !orb.CanBePickedUp) continue;
+
+                hits[i].transform.position = Vector3.MoveTowards(
+                    hits[i].transform.position,
+                    transform.position,
+                    orbMagnetSpeed * Time.deltaTime
+                );
+            }
+            // 2. Hút Gold Coin
+            else if (hits[i].CompareTag("Gold"))
+            {
+                GoldCoin coin = hits[i].GetComponent<GoldCoin>();
+                if (coin != null && !coin.CanBePickedUp) continue;
 
                 hits[i].transform.position = Vector3.MoveTowards(
                     hits[i].transform.position,
@@ -57,10 +70,22 @@ public class PlayerInteraction : MonoBehaviour
             if (orb != null && !orb.CanBePickedUp) return;
 
             int gainedExp = (orb != null) ? orb.ExpValue : expPerGem;
-
             if (playerExp != null)
             {
                 playerExp.GainExperience(gainedExp);
+            }
+
+            Destroy(collision.gameObject);
+        }
+        else if (collision.CompareTag("Gold"))
+        {
+            GoldCoin coin = collision.GetComponent<GoldCoin>();
+            if (coin != null && !coin.CanBePickedUp) return;
+
+            int gainedGold = (coin != null) ? coin.GoldValue : 1;
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.AddRunGold(gainedGold);
             }
 
             Destroy(collision.gameObject);

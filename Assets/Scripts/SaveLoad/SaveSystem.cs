@@ -4,37 +4,42 @@ using UnityEngine;
 
 public class SaveSystem : MonoBehaviour
 {
-    private const string SAVE_FILE_NAME = "savegame.json";
+    public const int MAX_SLOTS = 4;
+    public static int ActiveSlotIndex { get; private set; } = 0;
 
-    private string GetSavePath()
+    public void SelectSlot(int slotIndex)
     {
-        return Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
+        ActiveSlotIndex = Mathf.Clamp(slotIndex, 0, MAX_SLOTS - 1);
     }
 
-    public void SaveGame(SaveData data)
+    private string GetSlotPath(int slotIndex)
+    {
+        int clampedIndex = Mathf.Clamp(slotIndex, 0, MAX_SLOTS - 1);
+        return Path.Combine(Application.persistentDataPath, $"save_slot_{clampedIndex}.json");
+    }
+
+    public void SaveSlot(int slotIndex, SaveData data)
     {
         if (data == null) return;
+
+        data.lastSaveTime = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
 
         try
         {
             string json = JsonUtility.ToJson(data, true);
-            string path = GetSavePath();
-            File.WriteAllText(path, json);
-            Debug.Log($"[SaveSystem] Đã lưu tiến trình Roguelite tại: {path}");
+            File.WriteAllText(GetSlotPath(slotIndex), json);
+            Debug.Log($"[SaveSystem] Đã lưu Slot {slotIndex + 1}");
         }
         catch (Exception e)
         {
-            Debug.LogError($"[SaveSystem] Lỗi khi ghi file save: {e.Message}");
+            Debug.LogError($"[SaveSystem] Lỗi ghi Slot {slotIndex + 1}: {e.Message}");
         }
     }
 
-    public SaveData LoadGame()
+    public SaveData LoadSlot(int slotIndex)
     {
-        string path = GetSavePath();
-        if (!File.Exists(path))
-        {
-            return null;
-        }
+        string path = GetSlotPath(slotIndex);
+        if (!File.Exists(path)) return null;
 
         try
         {
@@ -48,23 +53,24 @@ public class SaveSystem : MonoBehaviour
         }
         catch (Exception e)
         {
-            Debug.LogError($"[SaveSystem] File save bị lỗi, khởi tạo dữ liệu mới: {e.Message}");
+            Debug.LogError($"[SaveSystem] Lỗi đọc Slot {slotIndex + 1}: {e.Message}");
             return null;
         }
     }
 
-    public bool HasSaveFile()
+    public void DeleteSlot(int slotIndex)
     {
-        return File.Exists(GetSavePath());
-    }
-
-    public void DeleteSave()
-    {
-        string path = GetSavePath();
+        string path = GetSlotPath(slotIndex);
         if (File.Exists(path))
         {
             File.Delete(path);
-            Debug.Log("[SaveSystem] Đã xóa file save.");
+            Debug.Log($"[SaveSystem] Đã xóa Slot {slotIndex + 1}");
         }
     }
+
+    // Các hàm tương thích ngược với SaveLoadUI hiện tại (tự động thao tác trên ActiveSlotIndex)
+    public void SaveGame(SaveData data) => SaveSlot(ActiveSlotIndex, data);
+    public SaveData LoadGame() => LoadSlot(ActiveSlotIndex);
+    public bool HasSaveFile() => File.Exists(GetSlotPath(ActiveSlotIndex));
+    public void DeleteSave() => DeleteSlot(ActiveSlotIndex);
 }

@@ -9,14 +9,20 @@ public class PlayerExperience : MonoBehaviour
     [SerializeField] private int currentExp = 0;
     [SerializeField] private int baseExpPerLevel = 100;
 
+    [Header("Level Up Heal Settings")]
+    [Tooltip("Phần trăm máu tối đa được hồi mỗi khi nhân vật lên cấp.")]
+    [SerializeField] private float levelUpHealPercent = 15f;
+
     [Header("Debug Settings")]
     [SerializeField] private bool enableDebugHotkeys = true;
 
     private PlayerStats stats;
+    private PlayerHealth playerHealth;
 
     private void Awake()
     {
         stats = GetComponent<PlayerStats>();
+        playerHealth = GetComponent<PlayerHealth>();
     }
 
     public void GainExperience(int baseAmount)
@@ -42,6 +48,12 @@ public class PlayerExperience : MonoBehaviour
     {
         currentLevel++;
         Debug.Log($"🎉 Player đã lên cấp {currentLevel}! Mốc EXP tiếp theo: {GetExpNeededForNextLevel()}");
+
+        // Hồi một lượng máu nhỏ khi lên cấp
+        if (playerHealth != null && levelUpHealPercent > 0f)
+        {
+            playerHealth.HealPercent(levelUpHealPercent);
+        }
 
         if (UpgradeManager.Instance != null)
         {

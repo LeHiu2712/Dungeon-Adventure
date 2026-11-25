@@ -45,6 +45,14 @@ public class Bullet : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (hasHit) return;
+        
+        if (collision.TryGetComponent<HealingCrystal>(out var crystal))
+        {
+            hasHit = true;
+            crystal.TakeDamage(damage, critTier);
+            Destroy(gameObject);
+            return;
+        }
 
         // 1. Va chạm Wall
         if (collision.CompareTag("Wall"))
@@ -83,5 +91,6 @@ public class Bullet : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+
     }
 }
