@@ -8,6 +8,7 @@ TagManager:
   - Enemy
   - Wall
   - Boss
+  - Gold
   layers:
   - Default
   - TransparentFX
@@ -20,7 +21,7 @@ TagManager:
   - Gem
   - Wall
   - Boss
-  - 
+  - Destructable
   - 
   - 
   - 
@@ -62,6 +63,9 @@ TagManager:
     locked: 0
   - name: Characters
     uniqueID: 1639298371
+    locked: 0
+  - name: Wall
+    uniqueID: 3453286873
     locked: 0
   - name: Foreground
     uniqueID: 1232442507

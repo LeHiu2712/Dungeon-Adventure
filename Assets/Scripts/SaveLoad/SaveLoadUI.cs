@@ -21,13 +21,10 @@ public class SaveLoadUI : MonoBehaviour
 
     private void Start()
     {
-        // Tự động nạp dữ liệu Save và áp dụng chỉ số vĩnh viễn vào PlayerStats mỗi khi bắt đầu Run
+        // Tự động nạp dữ liệu của Save Slot đang chọn và áp vào PlayerStats đầu trận
         LoadAndApplyToCurrentRun();
     }
 
-    /// <summary>
-    /// Đọc file save hiện tại (nếu chưa có thì tạo dữ liệu mặc định) và áp vào PlayerStats
-    /// </summary>
     public void LoadAndApplyToCurrentRun()
     {
         if (saveSystem == null)
@@ -39,7 +36,10 @@ public class SaveLoadUI : MonoBehaviour
         cachedSaveData = saveSystem.LoadGame();
         if (cachedSaveData == null)
         {
-            cachedSaveData = new SaveData();
+            cachedSaveData = new SaveData
+            {
+                playerName = $"Adventurer {SaveSystem.ActiveSlotIndex + 1}"
+            };
         }
 
         if (playerUpgradeState != null)
@@ -64,17 +64,16 @@ public class SaveLoadUI : MonoBehaviour
             playerStats.ResetInRunUpgrades();
         }
 
-        // Cập nhật lại máu tối đa & máu hiện tại của Player sau khi đã cộng Permanent HP
         if (playerHealth != null)
         {
             playerHealth.SyncFullHealthWithStats();
         }
 
-        Debug.Log($"[SaveLoadUI] Đã nạp dữ liệu Roguelite (Gold: {cachedSaveData.gold}, HighScore: {cachedSaveData.highestScore}, Runs: {cachedSaveData.totalRuns})");
+        Debug.Log($"[SaveLoadUI] Đã nạp Slot {SaveSystem.ActiveSlotIndex + 1} ({cachedSaveData.playerName}) | Runs: {cachedSaveData.totalRuns} | Playtime: {cachedSaveData.totalPlayTimeSeconds / 3600f:F2}h");
     }
 
     /// <summary>
-    /// Lưu trạng thái Meta-Progression hiện tại xuống file (ghi đè)
+    /// Ghi đè toàn bộ tiến trình hiện tại xuống đúng Save Slot đang kích hoạt
     /// </summary>
     public void SaveGame()
     {
@@ -95,13 +94,21 @@ public class SaveLoadUI : MonoBehaviour
             cachedSaveData.unlockedPermanentUpgrades = playerUpgradeState.ExportPermanentUpgrades();
         }
 
+        // SaveSystem.SaveGame sẽ tự động cập nhật lastSaveTime = DateTime.Now
         saveSystem.SaveGame(cachedSaveData);
     }
 
+    public void LoadGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("SaveSlotScene");
+    }
+
+
     /// <summary>
-    /// Gọi hàm này khi kết thúc một lượt chơi (Game Over hoặc Victory) để lưu điểm cao, vàng và số lần chơi
+    /// Chốt sổ và tự động lưu dữ liệu sau khi kết thúc một lượt Run
     /// </summary>
-    public void RecordRunCompleted(int runScore, int earnedGold)
+    public void RecordRunCompleted(int runScore, int earnedGold, float runDurationSeconds)
     {
         if (cachedSaveData == null)
         {
@@ -109,6 +116,7 @@ public class SaveLoadUI : MonoBehaviour
         }
 
         cachedSaveData.totalRuns += 1;
+        cachedSaveData.totalPlayTimeSeconds += Mathf.Max(0f, runDurationSeconds);
         cachedSaveData.gold += Mathf.Max(0, earnedGold);
 
         if (runScore > cachedSaveData.highestScore)
@@ -117,30 +125,7 @@ public class SaveLoadUI : MonoBehaviour
         }
 
         SaveGame();
-    }
-
-    /// <summary>
-    /// Nút Load / Chơi lại từ đầu với tiến trình đã lưu
-    /// </summary>
-    public void LoadGame()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-    }
-
-    /// <summary>
-    /// Xóa save hiện tại để test lại từ trạng thái Default Stats ban đầu
-    /// </summary>
-    public void ResetSaveAndRestart()
-    {
-        if (saveSystem != null)
-        {
-            saveSystem.DeleteSave();
-        }
-
-        cachedSaveData = new SaveData();
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        Debug.Log($"<color=green>[Auto-Save]</color> Slot {SaveSystem.ActiveSlotIndex + 1}: Runs={cachedSaveData.totalRuns}, Score={runScore} (Best={cachedSaveData.highestScore}), +{earnedGold} Gold, +{runDurationSeconds:F1}s");
     }
 
     public SaveData GetCurrentSaveData()

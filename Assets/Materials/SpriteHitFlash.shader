@@ -41,10 +41,12 @@ Shader "Custom/SpriteHitFlash"
 
             fixed4 frag(v2f i) : SV_Target
             {
+            {
                 fixed4 c = tex2D(_MainTex, i.texcoord) * i.color;
-                // Pha trộn màu gốc sang màu Flash (mặc định là trắng) theo mức _FlashAmount
+                c.rgb *= c.a; // Nhân Alpha vào RGB để vùng trong suốt (a = 0) không bị biến thành nền trắng
                 c.rgb = lerp(c.rgb, _FlashColor.rgb * c.a, _FlashAmount);
                 return c;
+            }
             }
             ENDCG
         }

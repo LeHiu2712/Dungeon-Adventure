@@ -5,15 +5,17 @@ public class PlayerStats : MonoBehaviour
 {
     [Header("1. Survival (Default Stats)")]
     [SerializeField] private int defaultMaxHealth = 100;
+    [Tooltip("Hệ số hiệu quả hồi máu mặc định (1.0 = 100%).")]
+    [SerializeField] private float defaultHealingMultiplier = 1f;
 
     [Header("2. Mobility & Utility (Default Stats)")]
     [SerializeField] private float defaultMoveSpeed = 5f;
     [SerializeField] private float defaultPickupRange = 1f;
-    [SerializeField] private float defaultExpMultiplier = 1f; // 1.0 = 100% EXP
+    [SerializeField] private float defaultExpMultiplier = 1f;
 
     [Header("3. Shared Combat & Crit (Default Stats)")]
-    [SerializeField] private float defaultCritRate = 5f;       // 5%
-    [SerializeField] private float defaultCritDamage = 150f;   // 150%
+    [SerializeField] private float defaultCritRate = 5f;
+    [SerializeField] private float defaultCritDamage = 150f;
     [SerializeField] private int defaultProjectileCount = 1;
 
     [Header("4. Click Attack - Directional (Default Stats)")]
@@ -28,6 +30,7 @@ public class PlayerStats : MonoBehaviour
 
     // --- TẦNG 2: BASE STATS (Default + Permanent Upgrades) ---
     private int baseMaxHealth;
+    private float baseHealingMultiplier;
     private float baseMoveSpeed;
     private float basePickupRange;
     private float baseExpMultiplier;
@@ -44,6 +47,7 @@ public class PlayerStats : MonoBehaviour
 
     // --- TẦNG 3: CURRENT STATS (Base + In-Run Upgrades) ---
     public int CurrentMaxHealth { get; private set; }
+    public float CurrentHealingMultiplier { get; private set; }
     public float CurrentMoveSpeed { get; private set; }
     public float CurrentPickupRange { get; private set; }
     public float CurrentExpMultiplier { get; private set; }
@@ -61,6 +65,7 @@ public class PlayerStats : MonoBehaviour
 
     // --- LƯU TRỮ % / GIÁ TRỊ CỘNG DỒN VĨNH VIỄN (PERMANENT) ---
     private float permHealthPercent;
+    private float permHealingPercent;
     private float permMoveSpeedPercent;
     private float permPickupRangePercent;
     private float permExpGainPercent;
@@ -73,6 +78,7 @@ public class PlayerStats : MonoBehaviour
 
     // --- LƯU TRỮ % / GIÁ TRỊ CỘNG DỒN TRONG TRẬN (IN-RUN) ---
     private float inRunHealthPercent;
+    private float inRunHealingPercent;
     private float inRunMoveSpeedPercent;
     private float inRunPickupRangePercent;
     private float inRunExpGainPercent;
@@ -83,11 +89,9 @@ public class PlayerStats : MonoBehaviour
     private int inRunProjectileCountFlat;
     private float inRunAreaRangePercent;
 
-    // Tổng % Attack Speed hiện tại (dùng cho cả tốc độ bay của đạn)
     public float TotalAttackSpeedBonusPercent => inRunAttackSpeedPercent;
 
-    // Sự kiện thông báo khi Máu tối đa hoặc trạng thái mở khóa AreaAttack thay đổi
-    public event Action<int, int> OnMaxHealthChanged; // (oldMaxHealth, newMaxHealth)
+    public event Action<int, int> OnMaxHealthChanged;
     public event Action<bool> OnAreaAttackUnlockChanged;
 
     private void Awake()
@@ -98,7 +102,7 @@ public class PlayerStats : MonoBehaviour
     }
 
     // =========================================================================
-    // 1. NẠP NÂNG CẤP VĨNH VIỄN (Gọi lúc bắt đầu Run từ SaveLoadManager)
+    // 1. NẠP NÂNG CẤP VĨNH VIỄN
     // =========================================================================
     public void ApplyPermanentUpgrades(
         float healthPct = 0f,
@@ -110,9 +114,11 @@ public class PlayerStats : MonoBehaviour
         float critRateFlat = 0f,
         float critDamagePct = 0f,
         int projectileFlat = 0,
-        float areaRangePct = 0f)
+        float areaRangePct = 0f,
+        float healingPct = 0f)
     {
         permHealthPercent = healthPct;
+        permHealingPercent = healingPct;
         permMoveSpeedPercent = moveSpeedPct;
         permPickupRangePercent = pickupRangePct;
         permExpGainPercent = expGainPct;
@@ -130,6 +136,7 @@ public class PlayerStats : MonoBehaviour
     public void ResetInRunUpgrades()
     {
         inRunHealthPercent = 0f;
+        inRunHealingPercent = 0f;
         inRunMoveSpeedPercent = 0f;
         inRunPickupRangePercent = 0f;
         inRunExpGainPercent = 0f;
@@ -152,6 +159,7 @@ public class PlayerStats : MonoBehaviour
     private void RecalculateBaseStats()
     {
         baseMaxHealth = Mathf.RoundToInt(defaultMaxHealth * (1f + permHealthPercent / 100f));
+        baseHealingMultiplier = Mathf.Max(0f, defaultHealingMultiplier * (1f + permHealingPercent / 100f));
         baseMoveSpeed = defaultMoveSpeed * (1f + permMoveSpeedPercent / 100f);
         basePickupRange = defaultPickupRange * (1f + permPickupRangePercent / 100f);
         baseExpMultiplier = defaultExpMultiplier * (1f + permExpGainPercent / 100f);
@@ -173,6 +181,7 @@ public class PlayerStats : MonoBehaviour
         int oldMaxHealth = CurrentMaxHealth;
 
         CurrentMaxHealth = Mathf.RoundToInt(baseMaxHealth * (1f + inRunHealthPercent / 100f));
+        CurrentHealingMultiplier = Mathf.Max(0f, baseHealingMultiplier * (1f + inRunHealingPercent / 100f));
         CurrentMoveSpeed = baseMoveSpeed * (1f + inRunMoveSpeedPercent / 100f);
         CurrentPickupRange = basePickupRange * (1f + inRunPickupRangePercent / 100f);
         CurrentExpMultiplier = baseExpMultiplier * (1f + inRunExpGainPercent / 100f);
@@ -195,11 +204,17 @@ public class PlayerStats : MonoBehaviour
     }
 
     // =========================================================================
-    // 3. CÁC HÀM NHẬN NÂNG CẤP TRONG TRẬN (Gọi từ UpgradeManager)
+    // 3. CÁC HÀM NHẬN NÂNG CẤP TRONG TRẬN
     // =========================================================================
     public void AddInRunMaxHealthPercent(float percentBonus)
     {
         inRunHealthPercent += percentBonus;
+        RecalculateCurrentStats();
+    }
+
+    public void AddInRunHealingPercent(float percentBonus)
+    {
+        inRunHealingPercent += percentBonus;
         RecalculateCurrentStats();
     }
 
@@ -268,7 +283,7 @@ public class PlayerStats : MonoBehaviour
     }
 
     // =========================================================================
-    // 4. TÍNH TOÁN SÁT THƯƠNG CHÍ MẠNG DÙNG CHUNG (Hỗ trợ Overcrit 1CD, 2CD...)
+    // 4. TÍNH TOÁN SÁT THƯƠNG CHÍ MẠNG DÙNG CHUNG
     // =========================================================================
     public int CalculateClickDamageWithCrit(out int critTier)
     {
