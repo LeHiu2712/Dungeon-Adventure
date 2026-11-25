@@ -39349,6 +39349,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0dc6389d2c5b344519986d75669eb000, type: 2}
   - {fileID: 11400000, guid: 2711108a2eab0428faaa14d28c35fc9b, type: 2}
   - {fileID: 11400000, guid: 9063f60a3876b40eeb68fa4f81c7f757, type: 2}
+  playerUpgradeState: {fileID: 0}
   commonWeight: 50
   rareWeight: 25
   epicWeight: 15
@@ -40871,6 +40872,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpBarUI
   expSlider: {fileID: 1090103668}
+  fillMask: {fileID: 0}
   expText: {fileID: 391533453}
   levelText: {fileID: 1627705029}
   playerExp: {fileID: 0}
@@ -41150,6 +41152,10 @@ MonoBehaviour:
   projectilePrefab: {fileID: 49807407660614469, guid: a4833c33f50d84742bd54b740d5fe04e, type: 3}
   attackDamage: 15
   attackCooldown: 0.5
+  baseProjectileCount: 1
+  evenCenterHalfAngle: 1.5
+  outerSpreadStep: 7
+  bulletSpeedScaling: 0.5
   baseCritRate: 5
   baseCritDamage: 150
 --- !u!114 &1198258008
@@ -41186,6 +41192,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
   attackDamage: 10
   expPerGem: 25
+  basePickupRange: 1
+  orbMagnetSpeed: 10
 --- !u!61 &1198258010
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -51819,6 +51827,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarUI
   healthSlider: {fileID: 1329528338}
+  fillMask: {fileID: 0}
   healthText: {fileID: 660409719}
 --- !u!114 &1329528338
 MonoBehaviour:
@@ -53939,11 +53948,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5374163645935382345, guid: 89f2fb33f66e9da43a8563a552233a00, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5374163645935382345, guid: 89f2fb33f66e9da43a8563a552233a00, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5675087374623373341, guid: 89f2fb33f66e9da43a8563a552233a00, type: 3}
       propertyPath: m_LocalPosition.x
@@ -53991,7 +54000,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7825360178854800978, guid: 89f2fb33f66e9da43a8563a552233a00, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
