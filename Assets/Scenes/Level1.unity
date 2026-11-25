@@ -39243,6 +39243,7 @@ GameObject:
   - component: {fileID: 735287786}
   - component: {fileID: 735287790}
   - component: {fileID: 735287791}
+  - component: {fileID: 735287792}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -39378,6 +39379,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoldSpawner
   goldCoinPrefab: {fileID: 1404668881445056265, guid: 73527aa952a774f8ea085a667497dd4d, type: 3}
+--- !u!114 &735287792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735287784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd21d27e5bc9b4e3e9f0fb92276b5996, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealingCrystalSpawner
+  crystalPrefab: {fileID: -3835765612743443122, guid: b521abec178884750883529b2fcfb486, type: 3}
+  playerTransform: {fileID: 1198258014}
+  groundTilemap: {fileID: 371182235}
+  wallTilemap: {fileID: 1321025861}
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  spawnInterval: 20
+  initialSpawnDelay: 20
+  maxActiveCrystals: 10
+  crystalCheckRadius: 1.1
+  minDistanceFromPlayer: 4
+  maxDistanceFromPlayer: 18
+  minDistanceBetweenCrystals: 6
 --- !u!1 &735788448
 GameObject:
   m_ObjectHideFlags: 0
@@ -51232,10 +51259,10 @@ MonoBehaviour:
     spawnWeight: 100
     minDifficultyTier: 0
   baseEnemiesPerBatch: 2
-  baseSpawnInterval: 3
+  baseSpawnInterval: 5
   minSpawnInterval: 1
   maxActiveEnemies: 60
-  escalationInterval: 20
+  escalationInterval: 30
   extraEnemiesPerTier: 1
   intervalReductionPerTier: 0.15
   enableTimedBoss: 0
