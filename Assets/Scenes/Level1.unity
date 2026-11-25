@@ -49346,6 +49346,75 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1001 &1796061158
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2295202941773509466, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.63619
+      objectReference: {fileID: 0}
+    - target: {fileID: 2295202941773509466, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.64828
+      objectReference: {fileID: 0}
+    - target: {fileID: 2295202941773509466, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2295202941773509466, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2295202941773509466, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2295202941773509466, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2295202941773509466, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2295202941773509466, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2295202941773509466, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2295202941773509466, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115606814965824979, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115606814965824979, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4106996870214098349, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: shootImmediately
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6685870148314717546, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: m_Name
+      value: Ranger Skeleton
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
 --- !u!1 &1829018831
 GameObject:
   m_ObjectHideFlags: 0
@@ -49645,6 +49714,9 @@ MonoBehaviour:
   playerStats: {fileID: 0}
   playerHealth: {fileID: 1198258018}
   playerUpgradeState: {fileID: 695853030}
+  enableAddGoldHotkey: 1
+  addGoldKey: 103
+  debugGoldAmount: 100
 --- !u!114 &1868942966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50596,7 +50668,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2072075369
 Transform:
   m_ObjectHideFlags: 0
@@ -50738,3 +50810,4 @@ SceneRoots:
   - {fileID: 2072075369}
   - {fileID: 1868942967}
   - {fileID: 695853031}
+  - {fileID: 1796061158}

@@ -18,7 +18,7 @@ public class RangeEnemy : MonoBehaviour
     [Tooltip("Bật để bắn ngay khi gọi Attack(). Tắt nếu đã gắn Animation Event gọi ShootProjectile().")]
     [SerializeField] private bool shootImmediately = true;
 
-    private float lastAttackTime = -999f;
+    private float lastAttackTime = 0f;
     private Transform playerTransform;
 
     void Awake()

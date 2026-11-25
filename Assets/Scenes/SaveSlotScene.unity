@@ -6350,7 +6350,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1813936305}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ad2ba0578d1729344b0951635605bd4a, type: 3}
   m_Name: 
@@ -6359,6 +6359,13 @@ MonoBehaviour:
   playerStats: {fileID: 0}
   playerHealth: {fileID: 0}
   playerUpgradeState: {fileID: 0}
+  trackCurrentSceneOnSave: 1
+  nonGameplayScenes:
+  - MainMenuScene
+  - SaveSlotScene
+  enableAddGoldHotkey: 1
+  addGoldKey: 103
+  debugGoldAmount: 100
 --- !u!114 &1813936307
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6371,6 +6378,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d56f9d44bcdbbd40aa8bb656475e1f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveSystem
+  apiBaseUrl: http://localhost:5008/api/savedata
+  syncWithServer: 1
 --- !u!4 &1813936308
 Transform:
   m_ObjectHideFlags: 0
@@ -7150,7 +7159,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveSlotMenuController
   saveSystem: {fileID: 1813936307}
-  gameplaySceneName: Level1
+  homeBaseSceneName: HomeScene
+  fallbackSavedSceneName: Level1
   mainMenuSceneName: MainMenuScene
   slotUIs:
   - {fileID: 112060620077528741}
