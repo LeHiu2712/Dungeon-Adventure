@@ -16,11 +16,14 @@ public class SaveLoadUI : MonoBehaviour
 
     private void Awake()
     {
-        if (saveSystem == null) saveSystem = FindFirstObjectByType<SaveSystem>();
+        if (SaveSystem.Instance != null) saveSystem = SaveSystem.Instance;
+        else if (saveSystem == null) saveSystem = FindFirstObjectByType<SaveSystem>();
+
         if (playerStats == null) playerStats = FindFirstObjectByType<PlayerStats>();
         if (playerHealth == null) playerHealth = FindFirstObjectByType<PlayerHealth>();
         if (playerUpgradeState == null) playerUpgradeState = FindFirstObjectByType<PlayerUpgradeState>();
     }
+
 
     private void Start()
     {
@@ -73,6 +76,8 @@ public class SaveLoadUI : MonoBehaviour
         }
 
         Debug.Log($"[SaveLoadUI] Đã nạp Slot {SaveSystem.ActiveSlotIndex + 1} ({cachedSaveData.playerName}) | Runs: {cachedSaveData.totalRuns} | Playtime: {cachedSaveData.totalPlayTimeSeconds / 3600f:F2}h");
+        Debug.Log($"[SaveLoadUI] ActiveSlot={SaveSystem.ActiveSlotIndex} | Name={cachedSaveData.playerName} | Gold={cachedSaveData.gold}");
+
     }
 
     /// <summary>
