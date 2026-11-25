@@ -1,18 +1,20 @@
-using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 2f;
+    [SerializeField] private float stopDistance = 0f; // Mặc định 0 cho Skeleton cận chiến
 
     private Rigidbody2D rb;
     private Transform playerTransform;
 
     [SerializeField] private Animator animator;
 
-    // Hướng di chuyển thực tế của Enemy
+    // Hướng di chuyển thực tế (bằng Vector2.zero khi dừng lại)
     private Vector2 movementDirection;
+    // Hướng nhìn về phía Player (luôn cập nhật kể cả khi đứng yên bắn cung)
+    private Vector2 lookDirection = Vector2.down;
     private Vector2 lastDirection = Vector2.down;
 
     void Awake()
@@ -33,23 +35,39 @@ public class EnemyMovement : MonoBehaviour
 
     void Update()
     {
-        // Cập nhật Animation dựa trên hướng di chuyển hiện tại của Enemy
         UpdateAnimation();
     }
 
     void FixedUpdate()
     {
-        // Nếu chưa tìm thấy player, thử tìm lại
         if (playerTransform == null)
         {
             FindPlayer();
-            if (playerTransform == null) return;
+            if (playerTransform == null)
+            {
+                movementDirection = Vector2.zero;
+                return;
+            }
         }
 
-        // Tính toán hướng di chuyển hướng về phía Player
-        movementDirection = ((Vector2)playerTransform.position - rb.position).normalized;
+        Vector2 toPlayer = (Vector2)playerTransform.position - rb.position;
+        float sqrDistance = toPlayer.sqrMagnitude;
 
-        // Di chuyển Rigidbody2D
+        if (sqrDistance > 0.0001f)
+        {
+            lookDirection = toPlayer.normalized;
+        }
+
+        // Nếu đã vào trong khoảng cách dừng -> đứng yên, không tiến lại gần nữa
+        if (stopDistance > 0f && sqrDistance <= stopDistance * stopDistance)
+        {
+            movementDirection = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        // Di chuyển về phía Player
+        movementDirection = lookDirection;
         Vector2 targetPosition = rb.position + movementDirection * moveSpeed * Time.fixedDeltaTime;
         rb.MovePosition(targetPosition);
     }
@@ -67,20 +85,19 @@ public class EnemyMovement : MonoBehaviour
     {
         if (animator == null) return;
 
-        // Nếu Enemy đang di chuyển (có hướng)
-        if (movementDirection.sqrMagnitude > 0.01f)
+        // Dùng lookDirection để quái luôn quay mặt về phía Player ngay cả khi đứng yên bắn tên
+        if (lookDirection.sqrMagnitude > 0.01f)
         {
-            if (Mathf.Abs(movementDirection.x) > Mathf.Abs(movementDirection.y))
+            if (Mathf.Abs(lookDirection.x) > Mathf.Abs(lookDirection.y))
             {
-                lastDirection = movementDirection.x > 0 ? Vector2.right : Vector2.left;
+                lastDirection = lookDirection.x > 0 ? Vector2.right : Vector2.left;
             }
             else
             {
-                lastDirection = movementDirection.y > 0 ? Vector2.up : Vector2.down;
+                lastDirection = lookDirection.y > 0 ? Vector2.up : Vector2.down;
             }
         }
 
-        // Truyền tham số cho Animator Controller
         animator.SetFloat("DirectionX", lastDirection.x);
         animator.SetFloat("DirectionY", lastDirection.y);
         animator.SetFloat("Speed", movementDirection.magnitude);
