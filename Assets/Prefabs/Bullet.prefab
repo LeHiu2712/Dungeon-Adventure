@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 609806419853524059}
   - component: {fileID: 8722325863883183214}
   - component: {fileID: 563141350209749745}
+  - component: {fileID: -1705098409857385647}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Untagged
@@ -195,3 +196,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-1705098409857385647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49807407660614469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04dc853bfc0ee42e382511d3e7f639ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropShadow2D
+  customShadowSprite: {fileID: 0}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.45}
+  autoFitToSprite: 1
+  widthMultiplier: 0.85
+  heightMultiplier: 0.32
+  positionOffset: {x: 0, y: 0.04}
+  shadowSortingLayer: Characters
+  shadowOrderInLayer: -5

@@ -47,6 +47,11 @@ public class PlayerAreaAttack : MonoBehaviour
             {
                 bossHealth.TakeDamage(finalDamage, critTier);
             }
+
+            if (enemy.TryGetComponent<HealingCrystal>(out var crystal))
+            {
+                crystal.TakeDamage(finalDamage, critTier);
+            }
         }
     }
 
