@@ -7,6 +7,7 @@ public class EnemyHealth : MonoBehaviour
 
     [Header("EXP Reward Settings")]
     [SerializeField] private int expReward = 20; // Số EXP nhận được khi tiêu diệt quái này (Boss có thể chỉnh số lớn hơn)
+    [SerializeField] private int goldReward = 2;
 
     [Header("UI Settings")]
     [SerializeField] private EnemyHealthBar healthBar; // Kéo HealthBarCanvas vào đây
@@ -107,6 +108,12 @@ public class EnemyHealth : MonoBehaviour
         {
             ExpOrbSpawner.Instance.SpawnOrbs(expReward, transform.position);
         }
+
+        if (GoldSpawner.Instance != null)
+        {
+            GoldSpawner.Instance.SpawnGold(goldReward, transform.position);
+        }
+
 
         // 3. Hủy đối tượng hiện tại
         Destroy(gameObject);

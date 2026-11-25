@@ -25,14 +25,16 @@ public class UpgradeSaveData
 [Serializable]
 public class SaveData
 {
+    public string playerName = "Adventurer";
+    public string lastSaveTime = "";
+    public float totalPlayTimeSeconds = 0f;
+
     // Tiến trình tổng của người chơi (Meta-Progression)
     public int gold;
     public int highestScore;
     public int totalRuns;
 
-    // Chỉ số cộng dồn vĩnh viễn để nạp vào PlayerStats đầu mỗi trận
     public PermanentStatSaveData permanentStats = new PermanentStatSaveData();
-
-    // Danh sách ID các nâng cấp vĩnh viễn đã mở khóa (dùng cho UI Shop sau này)
     public UpgradeSaveData[] unlockedPermanentUpgrades = new UpgradeSaveData[0];
 }
+

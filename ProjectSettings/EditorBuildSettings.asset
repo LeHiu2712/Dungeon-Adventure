@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenuScene.unity
     guid: ff0115acc26e90d468e34c33720d220d
   - enabled: 1
+    path: Assets/Scenes/SaveSlotScene.unity
+    guid: 31e49879a718649e98b25ace5cfe3f40
+  - enabled: 1
     path: Assets/Scenes/Level1.unity
     guid: 1d4164e9776e0aa489547aad70b4b02a
   m_configObjects:
