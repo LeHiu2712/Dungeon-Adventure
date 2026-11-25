@@ -39,6 +39,13 @@ public class PlayerClickAttack : MonoBehaviour
         currentAttackCooldown = attackCooldown;
         currentCritRate = baseCritRate;
         currentCritDamage = baseCritDamage;
+        if (gunController == null)
+    {
+        gunController = GetComponentInChildren<GunController>();
+    }
+
+    stats = GetComponent<PlayerStats>();
+
     }
 
     private void Update()
@@ -54,6 +61,10 @@ public class PlayerClickAttack : MonoBehaviour
 
     private void PerformDirectionalAttack()
     {
+        
+
+
+
         if (Camera.main == null || projectilePrefab == null) return;
 
         Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
