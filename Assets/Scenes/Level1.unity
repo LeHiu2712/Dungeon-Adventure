@@ -51224,7 +51224,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   obstacleCheckRadius: 0.6
-  enemyPrefab: {fileID: 7825360178854800978, guid: 89f2fb33f66e9da43a8563a552233a00, type: 3}
+  enemyTypes:
+  - enemyPrefab: {fileID: 7825360178854800978, guid: 89f2fb33f66e9da43a8563a552233a00, type: 3}
+    spawnWeight: 100
+    minDifficultyTier: 0
   baseEnemiesPerBatch: 2
   baseSpawnInterval: 3
   minSpawnInterval: 1
