@@ -40412,7 +40412,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -49705,6 +49705,9 @@ MonoBehaviour:
   playerStats: {fileID: 0}
   playerHealth: {fileID: 1198258018}
   playerUpgradeState: {fileID: 695853030}
+  enableAddGoldHotkey: 1
+  addGoldKey: 103
+  debugGoldAmount: 100
 --- !u!114 &1868942966
 MonoBehaviour:
   m_ObjectHideFlags: 0
