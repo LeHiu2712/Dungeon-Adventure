@@ -81,31 +81,36 @@ public class PermanentUpgradeShopUI : MonoBehaviour
     }
 
     public void RefreshUI()
+{
+    EnsureSaveDataLoaded(forceReload: true);
+
+    if (playerUpgradeState != null)
     {
-        EnsureSaveDataLoaded();
-
-        if (goldDisplayText != null)
-            goldDisplayText.text = $" Gold: {currentSaveData.gold:N0}";
-
-        foreach (var item in items)
-        {
-            int currentLv = GetItemLevel(item.upgradeID);
-            bool isMax = currentLv >= item.maxLevel;
-            int cost = GetItemCost(item, currentLv);
-
-            if (item.titleText != null)
-                item.titleText.text = item.displayName;
-
-            if (item.levelText != null)
-                item.levelText.text = isMax ? $"Lv.{currentLv} (MAX)" : $"Lv.{currentLv}/{item.maxLevel}";
-
-            if (item.costText != null)
-                item.costText.text = isMax ? "MAX" : $"{cost:N0} Gold";
-
-            if (item.buyButton != null)
-                item.buyButton.interactable = !isMax && currentSaveData.gold >= cost;
-        }
+        playerUpgradeState.ApplySavedDataToPlayer(currentSaveData, playerStats);
     }
+
+    if (goldDisplayText != null)
+        goldDisplayText.text = $" Gold: {currentSaveData.gold:N0}";
+
+    foreach (var item in items)
+    {
+        int currentLv = GetItemLevel(item.upgradeID);
+        bool isMax = currentLv >= item.maxLevel;
+        int cost = GetItemCost(item, currentLv);
+
+        if (item.titleText != null)
+            item.titleText.text = item.displayName;
+
+        if (item.levelText != null)
+            item.levelText.text = isMax ? $"Lv.{currentLv} (MAX)" : $"Lv.{currentLv}/{item.maxLevel}";
+
+        if (item.costText != null)
+            item.costText.text = isMax ? "MAX" : $"{cost:N0} Gold";
+
+        if (item.buyButton != null)
+            item.buyButton.interactable = !isMax && currentSaveData.gold >= cost;
+    }
+}
 
     public void BuyUpgrade(int index)
     {
@@ -145,22 +150,22 @@ public class PermanentUpgradeShopUI : MonoBehaviour
         RefreshUI();
     }
 
-    private void EnsureSaveDataLoaded()
+    private void EnsureSaveDataLoaded(bool forceReload = false)
+{
+    if (forceReload || currentSaveData == null)
     {
+        currentSaveData = saveSystem != null ? saveSystem.LoadGame() : null;
         if (currentSaveData == null)
         {
-            currentSaveData = saveSystem != null ? saveSystem.LoadGame() : null;
-            if (currentSaveData == null)
+            currentSaveData = new SaveData
             {
-                currentSaveData = new SaveData
-                {
-                    playerName = $"Adventurer {SaveSystem.ActiveSlotIndex + 1}"
-                };
-            }
-            if (currentSaveData.permanentStats == null)
-                currentSaveData.permanentStats = new PermanentStatSaveData();
+                playerName = $"Adventurer {SaveSystem.ActiveSlotIndex + 1}"
+            };
         }
+        if (currentSaveData.permanentStats == null)
+            currentSaveData.permanentStats = new PermanentStatSaveData();
     }
+}
 
     private int GetItemLevel(string upgradeID)
     {
