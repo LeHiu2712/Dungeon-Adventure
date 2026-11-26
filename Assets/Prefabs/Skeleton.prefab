@@ -426,7 +426,7 @@ GameObject:
   - component: {fileID: 4649482278561514985}
   - component: {fileID: -4468136118192020690}
   - component: {fileID: -6313266387011987351}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Skeleton
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -588,6 +588,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   moveSpeed: 2
+  stopDistance: 0
   animator: {fileID: 2244215811733546890}
 --- !u!50 &6941020451062664524
 Rigidbody2D:

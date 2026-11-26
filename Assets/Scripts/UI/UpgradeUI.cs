@@ -24,6 +24,10 @@ public class UpgradeUI : MonoBehaviour
     [Header("3 Thẻ Nâng Cấp trên Màn Hình")]
     [SerializeField] private UpgradeCardUI[] cards = new UpgradeCardUI[3];
 
+    private int pendingUpgrades = 0;
+    private bool isShowingUpgrade = false;
+
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -111,6 +115,37 @@ public class UpgradeUI : MonoBehaviour
         }
     }
 
+    public void EnqueueLevelUpUpgrade()
+    {
+        pendingUpgrades++;
+
+        if (!isShowingUpgrade)
+        {
+            ShowNextPendingUpgrade();
+        }
+    }
+
+    private void ShowNextPendingUpgrade()
+    {
+        if (pendingUpgrades <= 0 || UpgradeManager.Instance == null)
+        {
+            CloseUpgradePanel();
+            return;
+        }
+
+        List<UpgradeOffer> choices = UpgradeManager.Instance.GetRandomUpgradeOffers(3);
+        if (choices == null || choices.Count == 0)
+        {
+            pendingUpgrades = 0;
+            CloseUpgradePanel();
+            return;
+        }
+
+        pendingUpgrades--;
+        isShowingUpgrade = true;
+        Time.timeScale = 0f;
+        ShowUpgradeOptions(choices);
+    }
     private void OnCardSelected(UpgradeOffer selectedOffer)
     {
         if (UpgradeManager.Instance != null)
@@ -118,11 +153,24 @@ public class UpgradeUI : MonoBehaviour
             UpgradeManager.Instance.ApplyUpgrade(selectedOffer);
         }
 
+        // Nếu vẫn còn lượt lên cấp đang chờ -> hiện tiếp bộ 3 thẻ mới ngay lập tức
+        if (pendingUpgrades > 0)
+        {
+            ShowNextPendingUpgrade();
+        }
+        else
+        {
+            CloseUpgradePanel();
+        }
+    }
+
+    private void CloseUpgradePanel()
+    {
+        isShowingUpgrade = false;
         if (upgradePanel != null)
         {
             upgradePanel.SetActive(false);
         }
-
         Time.timeScale = 1f;
     }
 

@@ -234,4 +234,17 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(mainMenuSceneName);
     }
+
+    public void RestoreRunProgress(float elapsedTime, int runScore, int runGold)
+    {
+        runElapsedTime = Mathf.Max(0f, elapsedTime);
+        currentRunScore = Mathf.Max(0, runScore);
+        currentRunGold = Mathf.Max(0, runGold);
+
+        if (GoldHUD.Instance != null)
+        {
+            GoldHUD.Instance.SetRunGold(currentRunGold);
+        }
+    }
+
 }

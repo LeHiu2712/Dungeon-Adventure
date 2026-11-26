@@ -55,7 +55,8 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (playerMovement != null && playerMovement.IsDashing) return;
+        // Miễn nhiễm sát thương trong lúc đang Dash và trong khoảng InvincibleTime ngay sau khi Dash
+        if (playerMovement != null && playerMovement.IsInvincible) return;
 
         if (damage <= 0 || currentHealth == 0) return;
 
@@ -143,5 +144,19 @@ public class PlayerHealth : MonoBehaviour
             Debug.LogWarning("GameManager chưa được gán trong PlayerHealth!");
         }
         Destroy(gameObject);
+    }
+
+    public void RestoreRunHealth(int savedHealth)
+    {
+        if (stats == null) stats = GetComponent<PlayerStats>();
+
+        int maxHp = stats != null ? stats.CurrentMaxHealth : savedHealth;
+        currentHealth = Mathf.Clamp(savedHealth, 1, maxHp);
+
+        if (healthBarUI != null)
+        {
+            healthBarUI.SetMaxHealth(maxHp);
+            healthBarUI.SetHealth(currentHealth);
+        }
     }
 }

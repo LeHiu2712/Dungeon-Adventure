@@ -5,6 +5,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Animator animator;
+    [SerializeField] private SpriteRenderer spriteRenderer;
     [Tooltip("(Tùy chọn) Gắn TrailRenderer trên Player để tự động bật vệt sáng khi lướt.")]
     [SerializeField] private TrailRenderer dashTrail;
 
@@ -17,6 +18,19 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Thời gian hồi chiêu giữa 2 lần lướt (giây).")]
     [SerializeField] private float dashCooldown = 1.2f;
 
+    [Header("Phase Through Enemies (Lướt xuyên quái)")]
+    [Tooltip("Tên các Layer của quái/Boss mà Player được phép lướt xuyên qua (KHÔNG điền Wall).")]
+    [SerializeField] private string[] passThroughLayerNames = { "Enemy", "Boss" };
+
+    [Header("Post-Dash Invincibility (Bất tử & Chớp sau khi lướt)")]
+    [Tooltip("Thời gian bất tử thêm ngay sau khi kết thúc cú lướt (giây).")]
+    [SerializeField] private float postDashInvincibleDuration = 0.3f;
+    [Tooltip("Khoảng thời gian mỗi nhịp chớp (giây). Số càng nhỏ chớp càng nhanh.")]
+    [SerializeField] private float blinkInterval = 0.05f;
+    [Tooltip("Độ mờ của Sprite khi chớp (0.25 - 0.5 là vừa rõ).")]
+    [Range(0.1f, 0.9f)]
+    [SerializeField] private float blinkAlpha = 0.35f;
+
     private PlayerStats stats;
     private Rigidbody2D rb;
 
@@ -25,11 +39,17 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 dashDirection;
 
     private bool isDashing;
+    private bool isIgnoringEnemyCollision;
     private float dashTimeRemaining;
     private float cooldownTimeRemaining;
+    private float postDashInvincibleRemaining;
+    private float blinkTimer;
+    private bool isBlinkDimmed;
+    private Color originalSpriteColor = Color.white;
 
-    // Thuộc tính public để PlayerHealth (bất tử khi lướt) hoặc UI đọc trạng thái
+    // Thuộc tính public để PlayerHealth và UI đọc trạng thái
     public bool IsDashing => isDashing;
+    public bool IsInvincible => isDashing || postDashInvincibleRemaining > 0f;
     public float DashCooldownRemaining => Mathf.Max(0f, cooldownTimeRemaining);
     public float DashCooldownRatio => dashCooldown > 0f ? Mathf.Clamp01(1f - (cooldownTimeRemaining / dashCooldown)) : 1f;
 
@@ -40,9 +60,16 @@ public class PlayerMovement : MonoBehaviour
 
         if (animator == null)
             animator = GetComponent<Animator>();
-
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
+
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        if (spriteRenderer != null)
+            originalSpriteColor = spriteRenderer.color;
 
         if (dashTrail == null)
             dashTrail = GetComponentInChildren<TrailRenderer>();
@@ -95,6 +122,17 @@ public class PlayerMovement : MonoBehaviour
                 EndDash();
             }
         }
+        else if (postDashInvincibleRemaining > 0f)
+        {
+            // Đếm ngược thời gian bất tử sau khi lướt & chạy hiệu ứng chớp nhanh
+            postDashInvincibleRemaining -= Time.deltaTime;
+            UpdateInvincibleBlink();
+
+            if (postDashInvincibleRemaining <= 0f)
+            {
+                EndPostDashInvincibility();
+            }
+        }
 
         UpdateAnimation();
     }
@@ -104,6 +142,13 @@ public class PlayerMovement : MonoBehaviour
         isDashing = true;
         dashTimeRemaining = dashDuration;
         cooldownTimeRemaining = dashCooldown;
+        postDashInvincibleRemaining = 0f;
+
+        // Trả lại độ rõ sprite gốc nếu đang chớp dở
+        RestoreSpriteAlpha();
+
+        // Tắt va chạm vật lý với bầy quái (vẫn va chạm tường bình thường)
+        SetEnemyCollisionIgnored(true);
 
         // Ưu tiên lướt theo hướng đang bấm WASD; nếu đứng yên thì lướt theo hướng mặt nhân vật
         dashDirection = direction.sqrMagnitude > 0.01f ? direction.normalized : lastDirection.normalized;
@@ -123,6 +168,79 @@ public class PlayerMovement : MonoBehaviour
         {
             dashTrail.emitting = false;
         }
+
+        // Bật lại va chạm với quái ngay khi kết thúc cú lướt
+        SetEnemyCollisionIgnored(false);
+
+        // Kích hoạt thời gian bất tử + chớp nhanh sau khi lướt
+        if (postDashInvincibleDuration > 0f)
+        {
+            postDashInvincibleRemaining = postDashInvincibleDuration;
+            blinkTimer = 0f;
+            isBlinkDimmed = true;
+            SetSpriteAlpha(blinkAlpha);
+        }
+    }
+
+    private void UpdateInvincibleBlink()
+    {
+        if (spriteRenderer == null || blinkInterval <= 0f) return;
+
+        blinkTimer += Time.deltaTime;
+        if (blinkTimer >= blinkInterval)
+        {
+            blinkTimer = 0f;
+            isBlinkDimmed = !isBlinkDimmed;
+            SetSpriteAlpha(isBlinkDimmed ? blinkAlpha : originalSpriteColor.a);
+        }
+    }
+
+    private void EndPostDashInvincibility()
+    {
+        postDashInvincibleRemaining = 0f;
+        RestoreSpriteAlpha();
+    }
+
+    private void SetSpriteAlpha(float alpha)
+    {
+        if (spriteRenderer == null) return;
+        Color c = spriteRenderer.color;
+        c.a = alpha;
+        spriteRenderer.color = c;
+    }
+
+    private void RestoreSpriteAlpha()
+    {
+        if (spriteRenderer == null) return;
+        Color c = spriteRenderer.color;
+        c.a = originalSpriteColor.a;
+        spriteRenderer.color = c;
+        isBlinkDimmed = false;
+    }
+
+    private void SetEnemyCollisionIgnored(bool ignore)
+    {
+        if (isIgnoringEnemyCollision == ignore) return;
+        isIgnoringEnemyCollision = ignore;
+
+        int playerLayer = gameObject.layer;
+        if (passThroughLayerNames == null) return;
+
+        for (int i = 0; i < passThroughLayerNames.Length; i++)
+        {
+            int enemyLayer = LayerMask.NameToLayer(passThroughLayerNames[i]);
+            if (enemyLayer != -1 && enemyLayer != playerLayer)
+            {
+                Physics2D.IgnoreLayerCollision(playerLayer, enemyLayer, ignore);
+            }
+        }
+    }
+
+    private void OnDisable()
+    {
+        // Đảm bảo luôn khôi phục va chạm & màu sprite nếu Player bị tắt hoặc chuyển Scene giữa lúc Dash
+        SetEnemyCollisionIgnored(false);
+        RestoreSpriteAlpha();
     }
 
     private void UpdateAnimation()

@@ -261,7 +261,7 @@ GameObject:
   - component: {fileID: 3382218296918102129}
   - component: {fileID: 4493928542555513172}
   - component: {fileID: 4106996870214098349}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ranger Skeleton
   m_TagString: Enemy
   m_Icon: {fileID: 0}
