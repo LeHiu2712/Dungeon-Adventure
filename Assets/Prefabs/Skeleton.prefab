@@ -426,7 +426,8 @@ GameObject:
   - component: {fileID: 4649482278561514985}
   - component: {fileID: -4468136118192020690}
   - component: {fileID: -6313266387011987351}
-  m_Layer: 7
+  - component: {fileID: 2973405214086899950}
+  m_Layer: 0
   m_Name: Skeleton
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -559,6 +560,19 @@ MonoBehaviour:
   attackDamage: 25
   animator: {fileID: 2244215811733546890}
   attackCooldown: 1.5
+  attackDurationFallback: 0.6
+  attackOnColliderTouch: 1
+  useProximityAttack: 1
+  attackRange: 0.75
+  hitboxOrigin: {fileID: 0}
+  hitboxSize: {x: 1, y: 1}
+  downOffset: {x: 0, y: 0}
+  upOffset: {x: 0, y: 0}
+  leftOffset: {x: 0, y: 0}
+  rightOffset: {x: 0, y: 0}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &5225738105904163953
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -661,7 +675,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.5, y: 0.75}
+  m_Size: {x: 0.5, y: 0.5}
   m_EdgeRadius: 0
 --- !u!114 &-4468136118192020690
 MonoBehaviour:
@@ -697,3 +711,18 @@ MonoBehaviour:
   positionOffset: {x: 0, y: 0.04}
   shadowSortingLayer: Characters
   shadowOrderInLayer: -5
+--- !u!114 &2973405214086899950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7825360178854800978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4154ed1fd0f4d2448eb49506f0076dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
+  player: {fileID: 0}
+  chaseRange: 6
+  attackRange: 0.75
