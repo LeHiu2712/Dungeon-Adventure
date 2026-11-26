@@ -4,18 +4,17 @@ using UnityEngine;
 public class EnemyMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 2f;
-    [SerializeField] private float stopDistance = 0f; // Mặc định 0 cho Skeleton cận chiến
+    [SerializeField] private float stopDistance = 0f;
 
     private Rigidbody2D rb;
     private Transform playerTransform;
 
     [SerializeField] private Animator animator;
 
-    // Hướng di chuyển thực tế (bằng Vector2.zero khi dừng lại)
     private Vector2 movementDirection;
-    // Hướng nhìn về phía Player (luôn cập nhật kể cả khi đứng yên bắn cung)
     private Vector2 lookDirection = Vector2.down;
     private Vector2 lastDirection = Vector2.down;
+    private bool isAttackLocked = false;
 
     void Awake()
     {
@@ -35,6 +34,7 @@ public class EnemyMovement : MonoBehaviour
 
     void Update()
     {
+        if (isAttackLocked) return;
         UpdateAnimation();
     }
 
@@ -50,6 +50,13 @@ public class EnemyMovement : MonoBehaviour
             }
         }
 
+        if (isAttackLocked)
+        {
+            movementDirection = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         Vector2 toPlayer = (Vector2)playerTransform.position - rb.position;
         float sqrDistance = toPlayer.sqrMagnitude;
 
@@ -58,7 +65,6 @@ public class EnemyMovement : MonoBehaviour
             lookDirection = toPlayer.normalized;
         }
 
-        // Nếu đã vào trong khoảng cách dừng -> đứng yên, không tiến lại gần nữa
         if (stopDistance > 0f && sqrDistance <= stopDistance * stopDistance)
         {
             movementDirection = Vector2.zero;
@@ -66,10 +72,20 @@ public class EnemyMovement : MonoBehaviour
             return;
         }
 
-        // Di chuyển về phía Player
         movementDirection = lookDirection;
         Vector2 targetPosition = rb.position + movementDirection * moveSpeed * Time.fixedDeltaTime;
         rb.MovePosition(targetPosition);
+    }
+
+    public void SetAttackLock(bool locked)
+    {
+        isAttackLocked = locked;
+        if (locked)
+        {
+            movementDirection = Vector2.zero;
+            if (rb != null) rb.linearVelocity = Vector2.zero;
+            if (animator != null) animator.SetFloat("Speed", 0f);
+        }
     }
 
     private void FindPlayer()
@@ -85,7 +101,6 @@ public class EnemyMovement : MonoBehaviour
     {
         if (animator == null) return;
 
-        // Dùng lookDirection để quái luôn quay mặt về phía Player ngay cả khi đứng yên bắn tên
         if (lookDirection.sqrMagnitude > 0.01f)
         {
             if (Mathf.Abs(lookDirection.x) > Mathf.Abs(lookDirection.y))

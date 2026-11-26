@@ -254,7 +254,6 @@ GameObject:
   - component: {fileID: 2295202941773509466}
   - component: {fileID: 2620898109854683549}
   - component: {fileID: 1180688404097751340}
-  - component: {fileID: 5390148551335623217}
   - component: {fileID: 2106286713932828713}
   - component: {fileID: 8413124328273212187}
   - component: {fileID: 4058117017971903190}
@@ -357,21 +356,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   enemyType: Goblin
   damage: 25
---- !u!114 &5390148551335623217
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6685870148314717546}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7882b81693cbf8459ebdaad87d90666, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombat
-  attackDamage: 25
-  animator: {fileID: 4493928542555513172}
-  attackCooldown: 1.5
 --- !u!114 &2106286713932828713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -518,7 +502,6 @@ MonoBehaviour:
   projectileSpeed: 10
   spawnOffset: 0.5
   animator: {fileID: 4493928542555513172}
-  shootImmediately: 1
 --- !u!1 &7222028536168221400
 GameObject:
   m_ObjectHideFlags: 0

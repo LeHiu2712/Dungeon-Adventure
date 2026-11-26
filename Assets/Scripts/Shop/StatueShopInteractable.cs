@@ -8,6 +8,10 @@ public class StatueShopInteractable : MonoBehaviour
     [SerializeField] private KeyCode interactKey = KeyCode.F;
     [SerializeField] private bool pauseGameWhenOpen = false;
 
+    [Header("Pause Blocking")]
+    [SerializeField] private GameObject pausePanel;
+    [SerializeField] private CanvasGroup shopCanvasGroup;
+
     private bool isPlayerInRange;
     private bool isShopOpen;
     private bool didPauseTime;
@@ -15,20 +19,49 @@ public class StatueShopInteractable : MonoBehaviour
     private CrosshairController crosshairController;
     private bool isCrosshairLockedByShop;
 
+    public bool IsShopOpen => isShopOpen;
+
+    public bool IsPauseOpen()
+    {
+        if (pausePanel != null && pausePanel.activeInHierarchy) return true;
+        if (GameManager.Instance != null && GameManager.Instance.IsPaused) return true;
+        return false;
+    }
+
+    public bool TryCloseShop()
+    {
+        if (!isShopOpen) return false;
+        CloseShop();
+        return true;
+    }
+
+    public void RefreshPrompt()
+    {
+        if (interactPromptUI == null) return;
+
+        bool shouldShow = isPlayerInRange && !isShopOpen && !IsPauseOpen();
+        if (interactPromptUI.activeSelf != shouldShow)
+            interactPromptUI.SetActive(shouldShow);
+    }
+
     private void Awake()
     {
         crosshairController = FindFirstObjectByType<CrosshairController>();
+        if (shopCanvasGroup == null && shopPanel != null)
+            shopCanvasGroup = shopPanel.GetComponent<CanvasGroup>();
     }
 
     public void OpenShop()
     {
-        if (shopPanel == null || isShopOpen) return;
+        if (IsPauseOpen() || shopPanel == null || isShopOpen) return;
 
         isShopOpen = true;
         shopPanel.SetActive(true);
-        if (interactPromptUI != null) interactPromptUI.SetActive(false);
+        SetShopInteractable(true);
 
-        if (pauseGameWhenOpen)
+        RefreshPrompt();
+
+        if (pauseGameWhenOpen && Time.timeScale > 0f)
         {
             previousTimeScale = Time.timeScale;
             Time.timeScale = 0f;
@@ -54,13 +87,14 @@ public class StatueShopInteractable : MonoBehaviour
         if (!isShopOpen) return;
 
         isShopOpen = false;
+        SetShopInteractable(false);
         if (shopPanel != null) shopPanel.SetActive(false);
-        if (isPlayerInRange && interactPromptUI != null)
-            interactPromptUI.SetActive(true);
+
+        RefreshPrompt();
 
         if (didPauseTime)
         {
-            Time.timeScale = previousTimeScale;
+            Time.timeScale = previousTimeScale > 0f ? previousTimeScale : 1f;
             didPauseTime = false;
         }
 
@@ -71,21 +105,37 @@ public class StatueShopInteractable : MonoBehaviour
         }
     }
 
+    public void SetShopInteractable(bool canInteract)
+    {
+        if (shopCanvasGroup != null)
+        {
+            shopCanvasGroup.interactable = canInteract;
+            shopCanvasGroup.blocksRaycasts = canInteract;
+        }
+    }
+
     private void OnDisable()
     {
         if (isShopOpen)
             CloseShop();
+
+        isPlayerInRange = false;
+        if (interactPromptUI != null && interactPromptUI.activeSelf)
+            interactPromptUI.SetActive(false);
     }
 
     private void Start()
     {
         if (shopPanel != null) shopPanel.SetActive(false);
         if (interactPromptUI != null) interactPromptUI.SetActive(false);
+        SetShopInteractable(false);
     }
 
     private void Update()
     {
-        if (!isPlayerInRange) return;
+        RefreshPrompt();
+
+        if (IsPauseOpen() || !isPlayerInRange) return;
 
         if (Input.GetKeyDown(interactKey))
         {
@@ -101,8 +151,7 @@ public class StatueShopInteractable : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         isPlayerInRange = true;
-        if (!isShopOpen && interactPromptUI != null)
-            interactPromptUI.SetActive(true);
+        RefreshPrompt();
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -110,8 +159,7 @@ public class StatueShopInteractable : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         isPlayerInRange = false;
-        if (interactPromptUI != null)
-            interactPromptUI.SetActive(false);
+        RefreshPrompt();
 
         if (isShopOpen)
             CloseShop();

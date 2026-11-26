@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
 
     private bool isGameOver;
     private bool isPaused;
+    public bool IsPaused => isPaused || (pausePanel != null && pausePanel.activeInHierarchy);
     private bool isRunRecorded;
     private float previousTimeScale = 1f;
 
@@ -81,8 +82,22 @@ public class GameManager : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            if (isPaused) ResumeGame();
-            else PauseGame();
+            if (isPaused)
+            {
+                ResumeGame();
+                return;
+            }
+
+            StatueShopInteractable[] shops = FindObjectsByType<StatueShopInteractable>(FindObjectsSortMode.None);
+            foreach (var shop in shops)
+            {
+                if (shop != null && shop.TryCloseShop())
+                {
+                    return;
+                }
+            }
+
+            PauseGame();
         }
     }
 
@@ -128,10 +143,24 @@ public class GameManager : MonoBehaviour
 
         if (pausePanel != null) pausePanel.SetActive(false);
 
+        RefreshShopPrompts();
+
         if (crosshairController != null)
         {
             bool isReturningToGameplay = previousTimeScale > 0f;
             crosshairController.SetActiveCrosshair(isReturningToGameplay);
+        }
+    }
+
+    private void RefreshShopPrompts()
+    {
+        StatueShopInteractable[] shops = FindObjectsByType<StatueShopInteractable>(FindObjectsSortMode.None);
+        foreach (var shop in shops)
+        {
+            if (shop != null)
+            {
+                shop.RefreshPrompt();
+            }
         }
     }
 

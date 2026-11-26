@@ -9,6 +9,7 @@ TagManager:
   - Wall
   - Boss
   - Gold
+  - Interactable
   layers:
   - Default
   - TransparentFX
@@ -46,11 +47,11 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Ground
-    uniqueID: 2209818181
-    locked: 0
   - name: BackGround
     uniqueID: 3921929447
+    locked: 0
+  - name: Ground
+    uniqueID: 2209818181
     locked: 0
   - name: GroundDetails
     uniqueID: 1581696143
