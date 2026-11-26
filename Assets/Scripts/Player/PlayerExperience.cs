@@ -49,20 +49,15 @@ public class PlayerExperience : MonoBehaviour
         currentLevel++;
         Debug.Log($"🎉 Player đã lên cấp {currentLevel}! Mốc EXP tiếp theo: {GetExpNeededForNextLevel()}");
 
-        // Hồi một lượng máu nhỏ khi lên cấp
         if (playerHealth != null && levelUpHealPercent > 0f)
         {
             playerHealth.HealPercent(levelUpHealPercent);
         }
 
-        if (UpgradeManager.Instance != null)
+        // Đẩy vào hàng đợi thay vì mở đè trực tiếp
+        if (UpgradeUI.Instance != null)
         {
-            List<UpgradeOffer> choices = UpgradeManager.Instance.GetRandomUpgradeOffers(3);
-            if (choices.Count > 0 && UpgradeUI.Instance != null)
-            {
-                Time.timeScale = 0f;
-                UpgradeUI.Instance.ShowUpgradeOptions(choices);
-            }
+            UpgradeUI.Instance.EnqueueLevelUpUpgrade();
         }
     }
 
@@ -84,4 +79,11 @@ public class PlayerExperience : MonoBehaviour
         }
 #endif
     }
+
+    public void RestoreRunExperience(int savedLevel, int savedExp)
+    {
+        currentLevel = Mathf.Max(1, savedLevel);
+        currentExp = Mathf.Max(0, savedExp);
+    }
+
 }

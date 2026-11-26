@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerStats))]
@@ -7,8 +8,17 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private int expPerGem = 25;
     [SerializeField] private float orbMagnetSpeed = 10f;
 
+    [Header("Level Cleared Map-Wide Vacuum")]
+    [SerializeField] private float clearVacuumRadius = 100f;
+    [SerializeField] private float clearVacuumSpeed = 25f;
+    [SerializeField] private float clearVacuumDuration = 2.5f;
+
     private PlayerStats stats;
     private PlayerExperience playerExp;
+    private EnemySpawner enemySpawner;
+
+    private bool isMapVacuumActive = false;
+    private Coroutine vacuumRoutine;
 
     private void Awake()
     {
@@ -19,6 +29,41 @@ public class PlayerInteraction : MonoBehaviour
         {
             Debug.LogWarning("Không tìm thấy component PlayerExperience trên Player!");
         }
+        enemySpawner = FindFirstObjectByType<EnemySpawner>();
+    }
+
+    private void OnEnable()
+    {
+        if (enemySpawner == null) enemySpawner = FindFirstObjectByType<EnemySpawner>();
+        if (enemySpawner != null)
+        {
+            enemySpawner.OnLevelClearedEvent += HandleLevelCleared;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (enemySpawner != null)
+        {
+            enemySpawner.OnLevelClearedEvent -= HandleLevelCleared;
+        }
+
+        isMapVacuumActive = false;
+        vacuumRoutine = null;
+    }
+
+    private void HandleLevelCleared()
+    {
+        if (vacuumRoutine != null) StopCoroutine(vacuumRoutine);
+        vacuumRoutine = StartCoroutine(MapWideVacuumRoutine());
+    }
+
+    private IEnumerator MapWideVacuumRoutine()
+    {
+        isMapVacuumActive = true;
+        yield return new WaitForSeconds(clearVacuumDuration);
+        isMapVacuumActive = false;
+        vacuumRoutine = null;
     }
 
     private void Update()
@@ -28,7 +73,9 @@ public class PlayerInteraction : MonoBehaviour
 
     private void AttractNearbyOrbs()
     {
-        float pickupRange = stats.CurrentPickupRange;
+        float pickupRange = isMapVacuumActive ? clearVacuumRadius : stats.CurrentPickupRange;
+        float magnetSpeed = isMapVacuumActive ? clearVacuumSpeed : orbMagnetSpeed;
+
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, pickupRange);
 
         for (int i = 0; i < hits.Length; i++)
@@ -42,7 +89,7 @@ public class PlayerInteraction : MonoBehaviour
                 hits[i].transform.position = Vector3.MoveTowards(
                     hits[i].transform.position,
                     transform.position,
-                    orbMagnetSpeed * Time.deltaTime
+                    magnetSpeed * Time.deltaTime
                 );
             }
             // 2. Hút Gold Coin
@@ -54,13 +101,13 @@ public class PlayerInteraction : MonoBehaviour
                 hits[i].transform.position = Vector3.MoveTowards(
                     hits[i].transform.position,
                     transform.position,
-                    orbMagnetSpeed * Time.deltaTime
+                    magnetSpeed * Time.deltaTime
                 );
             }
         }
     }
 
-    public float GetCurrentPickupRange() => stats.CurrentPickupRange;
+    public float GetCurrentPickupRange() => isMapVacuumActive ? clearVacuumRadius : stats.CurrentPickupRange;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -94,8 +141,8 @@ public class PlayerInteraction : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Gizmos.color = Color.cyan;
-        float displayRange = (Application.isPlaying && stats != null) ? stats.CurrentPickupRange : 1f;
+        Gizmos.color = isMapVacuumActive ? Color.yellow : Color.cyan;
+        float displayRange = (Application.isPlaying && stats != null) ? GetCurrentPickupRange() : 1f;
         Gizmos.DrawWireSphere(transform.position, displayRange);
     }
 }

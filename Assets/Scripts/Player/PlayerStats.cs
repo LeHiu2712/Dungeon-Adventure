@@ -321,4 +321,41 @@ public class PlayerStats : MonoBehaviour
         float totalCritMultiplier = critTier * (CurrentCritDamage / 100f);
         return Mathf.RoundToInt(rawDamage * totalCritMultiplier);
     }
+
+    // =========================================================================
+    // 5. HÀM ĐỌC GHI PHỤC VỤ CHO PERSISTENT GAME MANAGER
+    // =========================================================================
+    public InRunStatSnapshot ExportInRunStats()
+    {
+        return new InRunStatSnapshot
+        {
+            healthPercent = inRunHealthPercent,
+            moveSpeedPercent = inRunMoveSpeedPercent,
+            pickupRangePercent = inRunPickupRangePercent,
+            expGainPercent = inRunExpGainPercent,
+            damagePercent = inRunDamagePercent,
+            attackSpeedPercent = inRunAttackSpeedPercent,
+            critRateFlat = inRunCritRateFlat,
+            critDamagePercent = inRunCritDamagePercent,
+            projectileCountFlat = inRunProjectileCountFlat,
+            areaRangePercent = inRunAreaRangePercent
+        };
+    }
+
+    public void ImportInRunStats(InRunStatSnapshot snapshot)
+    {
+        if (snapshot == null) return;
+
+        inRunHealthPercent = snapshot.healthPercent;
+        inRunMoveSpeedPercent = snapshot.moveSpeedPercent;
+        inRunPickupRangePercent = snapshot.pickupRangePercent;
+        inRunExpGainPercent = snapshot.expGainPercent;
+        inRunDamagePercent = snapshot.damagePercent;
+        inRunAttackSpeedPercent = snapshot.attackSpeedPercent;
+        inRunCritRateFlat = snapshot.critRateFlat;
+        inRunCritDamagePercent = snapshot.critDamagePercent;
+        inRunProjectileCountFlat = snapshot.projectileCountFlat;
+        inRunAreaRangePercent = snapshot.areaRangePercent;
+    }
+
 }
