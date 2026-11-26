@@ -48491,26 +48491,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!1 &1438215590 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6685870148314717546, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
-  m_PrefabInstance: {fileID: 1796061158}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1438215600
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1438215590}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c4154ed1fd0f4d2448eb49506f0076dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
-  player: {fileID: 1198258014}
-  chaseRange: 6
-  attackRange: 5
 --- !u!1001 &1454963249
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49634,6 +49614,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 631167968334729325, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1198258014}
     - target: {fileID: 2295202941773509466, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6
@@ -49676,11 +49660,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3115606814965824979, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3115606814965824979, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6685870148314717546, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
       propertyPath: m_Name
@@ -49693,10 +49677,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6685870148314717546, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1438215600}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
 --- !u!1 &1829018831
 GameObject:
@@ -50759,11 +50740,11 @@ PrefabInstance:
       objectReference: {fileID: 1198258014}
     - target: {fileID: 5374163645935382345, guid: 89f2fb33f66e9da43a8563a552233a00, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5374163645935382345, guid: 89f2fb33f66e9da43a8563a552233a00, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5675087374623373341, guid: 89f2fb33f66e9da43a8563a552233a00, type: 3}
       propertyPath: m_LocalPosition.x
@@ -50811,7 +50792,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7825360178854800978, guid: 89f2fb33f66e9da43a8563a552233a00, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

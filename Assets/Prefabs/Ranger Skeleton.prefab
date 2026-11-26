@@ -34,7 +34,7 @@ RectTransform:
   m_Father: {fileID: 1298273081678202799}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -260,13 +260,14 @@ GameObject:
   - component: {fileID: 3382218296918102129}
   - component: {fileID: 4493928542555513172}
   - component: {fileID: 4106996870214098349}
+  - component: {fileID: 631167968334729325}
   m_Layer: 0
   m_Name: Ranger Skeleton
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2295202941773509466
 Transform:
   m_ObjectHideFlags: 0
@@ -496,13 +497,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
   attackDamage: 25
   attackCooldown: 1.5
-  attackRange: 6
+  attackRange: 5
   maxAttackDuration: 2
   projectilePrefab: {fileID: 2435520883664800580, guid: f3d63a0e6e5d0334ea5a796546493aca, type: 3}
   firePoint: {fileID: 2295202941773509466}
   projectileSpeed: 10
   spawnOffset: 0.5
   animator: {fileID: 4493928542555513172}
+--- !u!114 &631167968334729325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6685870148314717546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4154ed1fd0f4d2448eb49506f0076dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
+  player: {fileID: 0}
+  chaseRange: 6
+  attackRange: 5
 --- !u!1 &7222028536168221400
 GameObject:
   m_ObjectHideFlags: 0
