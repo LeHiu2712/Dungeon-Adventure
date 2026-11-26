@@ -24,7 +24,7 @@ public class PermanentShopItemConfig
     public string upgradeID;
     public string displayName;
     public PermanentStatType statType;
-    public float valuePerLevel = 10f; // VD: +10% máu hoặc +1 projectile
+    public float valuePerLevel = 10f;
     public int baseCost = 50;
     public float costMultiplier = 1.5f;
     public int maxLevel = 5;
@@ -42,6 +42,11 @@ public class PermanentUpgradeShopUI : MonoBehaviour
     [SerializeField] private SaveSystem saveSystem;
     [SerializeField] private PlayerUpgradeState playerUpgradeState;
     [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private PlayerHealth playerHealth;
+
+    [Header("Shop Behavior")]
+    [SerializeField] private bool pauseGameWhenOpen = false;
+    [SerializeField] private InteractableZone linkedInteractable;
 
     [Header("Header UI")]
     [SerializeField] private TextMeshProUGUI goldDisplayText;
@@ -51,17 +56,25 @@ public class PermanentUpgradeShopUI : MonoBehaviour
     [SerializeField] private List<PermanentShopItemConfig> items = new List<PermanentShopItemConfig>();
 
     private SaveData currentSaveData;
+    private CrosshairController crosshairController;
+    private bool isInitialized;
 
     private void Awake()
     {
-        if (saveSystem == null) saveSystem = FindFirstObjectByType<SaveSystem>();
-        if (playerUpgradeState == null) playerUpgradeState = FindFirstObjectByType<PlayerUpgradeState>();
-        if (playerStats == null) playerStats = FindFirstObjectByType<PlayerStats>();
+        InitializeIfNeeded();
+    }
+
+    private void InitializeIfNeeded()
+    {
+        if (isInitialized) return;
+        isInitialized = true;
+
+        ResolveSystemReferences();
 
         if (closeButton != null)
         {
             closeButton.onClick.RemoveAllListeners();
-            closeButton.onClick.AddListener(() => gameObject.SetActive(false));
+            closeButton.onClick.AddListener(CloseShop);
         }
 
         for (int i = 0; i < items.Count; i++)
@@ -75,20 +88,72 @@ public class PermanentUpgradeShopUI : MonoBehaviour
         }
     }
 
+    private void ResolveSystemReferences()
+    {
+        // Luôn ưu tiên Singleton DontDestroyOnLoad để tránh trỏ vào SaveSystem cục bộ đã bị Destroy
+        if (SaveSystem.Instance != null) saveSystem = SaveSystem.Instance;
+        else if (saveSystem == null) saveSystem = FindFirstObjectByType<SaveSystem>();
+
+        if (crosshairController == null) crosshairController = FindFirstObjectByType<CrosshairController>();
+        if (playerUpgradeState == null) playerUpgradeState = FindFirstObjectByType<PlayerUpgradeState>();
+        if (playerStats == null) playerStats = FindFirstObjectByType<PlayerStats>();
+        if (playerHealth == null) playerHealth = FindFirstObjectByType<PlayerHealth>();
+    }
+
     private void OnEnable()
     {
+        InitializeIfNeeded();
         RefreshUI();
     }
+
+    // ===================== PUBLIC API CHO INTERACTABLE ZONE =====================
+
+    public void ToggleShop()
+    {
+        if (gameObject.activeSelf) CloseShop();
+        else OpenShop();
+    }
+
+    public void OpenShop()
+    {
+        InitializeIfNeeded();
+        gameObject.SetActive(true);
+
+        if (linkedInteractable != null) linkedInteractable.SetPromptVisible(false);
+        if (pauseGameWhenOpen) Time.timeScale = 0f;
+
+        // Ẩn tâm ngắm và hiện con trỏ chuột hệ thống
+        if (crosshairController != null) crosshairController.SetActiveCrosshair(false);
+        Cursor.visible = true;
+    }
+
+
+    public void CloseShop()
+    {
+        if (!gameObject.activeSelf) return;
+
+        gameObject.SetActive(false);
+        if (pauseGameWhenOpen) Time.timeScale = 1f;
+
+        // Bật lại tâm ngắm (chỉ khi không có PausePanel đang giữ Time.timeScale = 0)
+        if (Time.timeScale > 0f && crosshairController != null)
+        {
+            crosshairController.SetActiveCrosshair(true);
+        }
+    }
+
+    // ===================== SHOP LOGIC =====================
 
     public void RefreshUI()
     {
         EnsureSaveDataLoaded();
 
         if (goldDisplayText != null)
-            goldDisplayText.text = $" Gold: {currentSaveData.gold:N0}";
+            goldDisplayText.text = $"{currentSaveData.gold:N0}";
 
-        foreach (var item in items)
+        for (int i = 0; i < items.Count; i++)
         {
+            PermanentShopItemConfig item = items[i];
             int currentLv = GetItemLevel(item.upgradeID);
             bool isMax = currentLv >= item.maxLevel;
             int cost = GetItemCost(item, currentLv);
@@ -125,7 +190,7 @@ public class PermanentUpgradeShopUI : MonoBehaviour
         // 1. Cộng vào PermanentStatSaveData
         ApplyStatToPermanentData(currentSaveData.permanentStats, item.statType, item.valuePerLevel);
 
-        // 2. Ghi nhận danh sách nâng cấp đã mở khóa và đồng bộ SaveData
+        // 2. Đồng bộ PlayerUpgradeState & PlayerStats
         if (playerUpgradeState != null)
         {
             playerUpgradeState.RecordPermanentUpgrade(item.upgradeID, nextLv);
@@ -138,28 +203,36 @@ public class PermanentUpgradeShopUI : MonoBehaviour
             ApplyToPlayerStatsDirect(currentSaveData.permanentStats);
         }
 
-        // 3. Lưu xuống file save của slot hiện tại
+        // 3. Đồng bộ ngay thanh máu (khi mua Max Health)
+        if (playerHealth != null)
+        {
+            playerHealth.SyncFullHealthWithStats();
+        }
+
+        // 4. Lưu xuống đúng Slot đang active (Local + MySQL)
         if (saveSystem != null)
             saveSystem.SaveGame(currentSaveData);
+
+        if (GoldHUD.Instance != null)
+            GoldHUD.Instance.RefreshFromSave();
 
         RefreshUI();
     }
 
     private void EnsureSaveDataLoaded()
     {
+        if (SaveSystem.Instance != null) saveSystem = SaveSystem.Instance;
+
+        currentSaveData = saveSystem != null ? saveSystem.LoadGame() : null;
         if (currentSaveData == null)
         {
-            currentSaveData = saveSystem != null ? saveSystem.LoadGame() : null;
-            if (currentSaveData == null)
+            currentSaveData = new SaveData
             {
-                currentSaveData = new SaveData
-                {
-                    playerName = $"Adventurer {SaveSystem.ActiveSlotIndex + 1}"
-                };
-            }
-            if (currentSaveData.permanentStats == null)
-                currentSaveData.permanentStats = new PermanentStatSaveData();
+                playerName = $"Adventurer {SaveSystem.ActiveSlotIndex + 1}"
+            };
         }
+        if (currentSaveData.permanentStats == null)
+            currentSaveData.permanentStats = new PermanentStatSaveData();
     }
 
     private int GetItemLevel(string upgradeID)
@@ -184,36 +257,16 @@ public class PermanentUpgradeShopUI : MonoBehaviour
     {
         switch (type)
         {
-            case PermanentStatType.MaxHealthPercent:
-                perm.healthPercent += amount;
-                break;
-            case PermanentStatType.MoveSpeedPercent:
-                perm.moveSpeedPercent += amount;
-                break;
-            case PermanentStatType.PickupRangePercent:
-                perm.pickupRangePercent += amount;
-                break;
-            case PermanentStatType.ExpGainPercent:
-                perm.expGainPercent += amount;
-                break;
-            case PermanentStatType.DamagePercent:
-                perm.damagePercent += amount;
-                break;
-            case PermanentStatType.AttackSpeedPercent:
-                perm.attackSpeedPercent += amount;
-                break;
-            case PermanentStatType.CritRateFlat:
-                perm.critRateFlat += amount;
-                break;
-            case PermanentStatType.CritDamagePercent:
-                perm.critDamagePercent += amount;
-                break;
-            case PermanentStatType.ProjectileCountFlat:
-                perm.projectileCountFlat += Mathf.RoundToInt(amount);
-                break;
-            case PermanentStatType.AreaRangePercent:
-                perm.areaRangePercent += amount;
-                break;
+            case PermanentStatType.MaxHealthPercent: perm.healthPercent += amount; break;
+            case PermanentStatType.MoveSpeedPercent: perm.moveSpeedPercent += amount; break;
+            case PermanentStatType.PickupRangePercent: perm.pickupRangePercent += amount; break;
+            case PermanentStatType.ExpGainPercent: perm.expGainPercent += amount; break;
+            case PermanentStatType.DamagePercent: perm.damagePercent += amount; break;
+            case PermanentStatType.AttackSpeedPercent: perm.attackSpeedPercent += amount; break;
+            case PermanentStatType.CritRateFlat: perm.critRateFlat += amount; break;
+            case PermanentStatType.CritDamagePercent: perm.critDamagePercent += amount; break;
+            case PermanentStatType.ProjectileCountFlat: perm.projectileCountFlat += Mathf.RoundToInt(amount); break;
+            case PermanentStatType.AreaRangePercent: perm.areaRangePercent += amount; break;
         }
     }
 
