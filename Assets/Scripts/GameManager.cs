@@ -9,15 +9,19 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject pausePanel;
 
+    [Header("Scene Flow")]
+    [Tooltip("Nhập đúng tên file scene Home (Base) của bạn")]
+    [SerializeField] private string homeBaseSceneName = "HomeScene";
+    [SerializeField] private string mainMenuSceneName = "MainMenuScene";
+
     [Header("Save System Link")]
     [SerializeField] private SaveLoadUI saveLoadUI;
 
     private bool isGameOver;
     private bool isPaused;
-    private bool isRunRecorded; // Đảm bảo mỗi lượt Run chỉ ghi vào SaveData đúng 1 lần
+    private bool isRunRecorded;
     private float previousTimeScale = 1f;
 
-    // Thống kê của lượt Run hiện tại
     private float runElapsedTime;
     private int currentRunScore;
     private int currentRunGold;
@@ -70,7 +74,6 @@ public class GameManager : MonoBehaviour
     {
         if (isGameOver) return;
 
-        // Chỉ tính thời gian sinh tồn khi game đang chạy thực tế (không Pause, không mở bảng chọn thẻ)
         if (!isPaused && Time.timeScale > 0f)
         {
             runElapsedTime += Time.deltaTime;
@@ -83,7 +86,6 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // --- CÁC HÀM CỘNG ĐIỂM & VÀNG TRONG TRẬN (Gọi khi hạ quái / nhặt vật phẩm) ---
     public void AddRunScore(int amount)
     {
         if (isGameOver || amount <= 0) return;
@@ -101,7 +103,6 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // --- ĐIỀU KHIỂN PAUSE / RESUME ---
     public void PauseGame()
     {
         if (isGameOver || isPaused) return;
@@ -134,7 +135,6 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // --- KẾT THÚC LƯỢT CHƠI & TỰ ĐỘNG LƯU ---
     public void GameOver()
     {
         if (isGameOver) return;
@@ -142,7 +142,7 @@ public class GameManager : MonoBehaviour
         isGameOver = true;
         isPaused = false;
 
-        // Tự động chốt sổ và lưu tiến trình vào Save Slot hiện tại
+        // Chốt sổ điểm, vàng, thời gian của lượt chơi vừa kết thúc
         FinalizeAndSaveRun();
 
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
@@ -156,9 +156,6 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Gọi hàm này nếu người chơi chiến thắng Boss cuối / hoàn thành màn chơi
-    /// </summary>
     public void Victory()
     {
         if (isGameOver) return;
@@ -175,12 +172,41 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void FinalizeAndSaveRun()
+    /// <summary>
+    /// Gắn cho nút "Home / Base" trên GameOverPanel (hoặc bất kỳ nút về Base nào)
+    /// </summary>
+    public void ReturnToHomeScene()
     {
-        if (isRunRecorded) return;
+        FinalizeAndSaveRun(homeBaseSceneName);
+
+        if (string.IsNullOrWhiteSpace(homeBaseSceneName) || !Application.CanStreamedLevelBeLoaded(homeBaseSceneName))
+        {
+            Debug.LogError($"[GameManager] Scene '{homeBaseSceneName}' chưa được thêm vào Build Profiles / Build Settings!");
+            return;
+        }
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(homeBaseSceneName);
+    }
+
+    private void FinalizeAndSaveRun(string nextSceneName = null)
+    {
+        if (isRunRecorded)
+        {
+            if (!string.IsNullOrWhiteSpace(nextSceneName) && saveLoadUI != null)
+            {
+                SaveData data = saveLoadUI.GetCurrentSaveData();
+                if (data != null)
+                {
+                    data.currentSceneName = nextSceneName;
+                    saveLoadUI.SaveGame();
+                }
+            }
+            return;
+        }
+
         isRunRecorded = true;
 
-        // Công thức tính điểm tổng hợp nếu chưa có nguồn cộng điểm riêng (thời gian sống + thưởng cấp độ)
         int finalScore = currentRunScore;
         PlayerExperience expComp = FindFirstObjectByType<PlayerExperience>();
         if (expComp != null)
@@ -191,25 +217,21 @@ public class GameManager : MonoBehaviour
 
         if (saveLoadUI != null)
         {
-            saveLoadUI.RecordRunCompleted(finalScore, currentRunGold, runElapsedTime);
+            saveLoadUI.RecordRunCompleted(finalScore, currentRunGold, runElapsedTime, nextSceneName);
         }
     }
 
     public void RestartGame()
     {
-        // Nếu người chơi chủ động Restart giữa chừng (chưa GameOver), vẫn lưu lại tiến trình lượt chơi này
         FinalizeAndSaveRun();
-
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void ReturnToMainMenu()
     {
-        // Nếu người chơi chủ động thoát về Main Menu giữa chừng, vẫn lưu lại tiến trình lượt chơi này
         FinalizeAndSaveRun();
-
         Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenuScene");
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 }

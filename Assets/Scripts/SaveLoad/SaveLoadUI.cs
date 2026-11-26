@@ -8,10 +8,16 @@ public class SaveLoadUI : MonoBehaviour
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private PlayerUpgradeState playerUpgradeState;
+
+    [Header("Scene Settings")]
+    [SerializeField] private bool trackCurrentSceneOnSave = true;
+    [SerializeField] private string[] nonGameplayScenes = { "MainMenuScene", "SaveSlotScene" };
+
     [Header("Debug / Test Hotkey")]
     [SerializeField] private bool enableAddGoldHotkey = true;
     [SerializeField] private KeyCode addGoldKey = KeyCode.G;
     [SerializeField] private int debugGoldAmount = 100;
+
     private SaveData cachedSaveData;
 
     private void Awake()
@@ -24,10 +30,8 @@ public class SaveLoadUI : MonoBehaviour
         if (playerUpgradeState == null) playerUpgradeState = FindFirstObjectByType<PlayerUpgradeState>();
     }
 
-
     private void Start()
     {
-        // Tự động nạp dữ liệu của Save Slot đang chọn và áp vào PlayerStats đầu trận
         LoadAndApplyToCurrentRun();
     }
 
@@ -75,14 +79,9 @@ public class SaveLoadUI : MonoBehaviour
             playerHealth.SyncFullHealthWithStats();
         }
 
-        Debug.Log($"[SaveLoadUI] Đã nạp Slot {SaveSystem.ActiveSlotIndex + 1} ({cachedSaveData.playerName}) | Runs: {cachedSaveData.totalRuns} | Playtime: {cachedSaveData.totalPlayTimeSeconds / 3600f:F2}h");
-        Debug.Log($"[SaveLoadUI] ActiveSlot={SaveSystem.ActiveSlotIndex} | Name={cachedSaveData.playerName} | Gold={cachedSaveData.gold}");
-
+        Debug.Log($"[SaveLoadUI] Đã nạp Slot {SaveSystem.ActiveSlotIndex + 1} ({cachedSaveData.playerName}) | Scene={cachedSaveData.currentSceneName} | Gold={cachedSaveData.gold}");
     }
 
-    /// <summary>
-    /// Ghi đè toàn bộ tiến trình hiện tại xuống đúng Save Slot đang kích hoạt
-    /// </summary>
     public void SaveGame()
     {
         if (saveSystem == null)
@@ -102,8 +101,26 @@ public class SaveLoadUI : MonoBehaviour
             cachedSaveData.unlockedPermanentUpgrades = playerUpgradeState.ExportPermanentUpgrades();
         }
 
-        // SaveSystem.SaveGame sẽ tự động cập nhật lastSaveTime = DateTime.Now
+        if (trackCurrentSceneOnSave)
+        {
+            string activeScene = SceneManager.GetActiveScene().name;
+            if (!IsNonGameplayScene(activeScene))
+            {
+                cachedSaveData.currentSceneName = activeScene;
+            }
+        }
+
         saveSystem.SaveGame(cachedSaveData);
+    }
+
+    private bool IsNonGameplayScene(string sceneName)
+    {
+        if (string.IsNullOrEmpty(sceneName) || nonGameplayScenes == null) return false;
+        for (int i = 0; i < nonGameplayScenes.Length; i++)
+        {
+            if (nonGameplayScenes[i] == sceneName) return true;
+        }
+        return false;
     }
 
     public void LoadGame()
@@ -112,11 +129,7 @@ public class SaveLoadUI : MonoBehaviour
         SceneManager.LoadScene("SaveSlotScene");
     }
 
-
-    /// <summary>
-    /// Chốt sổ và tự động lưu dữ liệu sau khi kết thúc một lượt Run
-    /// </summary>
-    public void RecordRunCompleted(int runScore, int earnedGold, float runDurationSeconds)
+    public void RecordRunCompleted(int runScore, int earnedGold, float runDurationSeconds, string nextSceneName = null)
     {
         if (cachedSaveData == null)
         {
@@ -132,6 +145,11 @@ public class SaveLoadUI : MonoBehaviour
             cachedSaveData.highestScore = runScore;
         }
 
+        if (!string.IsNullOrWhiteSpace(nextSceneName))
+        {
+            cachedSaveData.currentSceneName = nextSceneName;
+        }
+
         SaveGame();
         Debug.Log($"<color=green>[Auto-Save]</color> Slot {SaveSystem.ActiveSlotIndex + 1}: Runs={cachedSaveData.totalRuns}, Score={runScore} (Best={cachedSaveData.highestScore}), +{earnedGold} Gold, +{runDurationSeconds:F1}s");
     }
@@ -144,6 +162,7 @@ public class SaveLoadUI : MonoBehaviour
         }
         return cachedSaveData;
     }
+
     private void Update()
     {
         if (!enableAddGoldHotkey) return;
@@ -153,6 +172,7 @@ public class SaveLoadUI : MonoBehaviour
             AddDebugGold(debugGoldAmount);
         }
     }
+
     public void AddDebugGold(int amount)
     {
         if (amount <= 0) return;
@@ -168,7 +188,6 @@ public class SaveLoadUI : MonoBehaviour
         cachedSaveData.gold += amount;
         SaveGame();
 
-        // Nếu Shop đang mở thì cập nhật lại UI ngay
         PermanentUpgradeShopUI shopUI = FindFirstObjectByType<PermanentUpgradeShopUI>();
         if (shopUI != null && shopUI.gameObject.activeInHierarchy)
         {

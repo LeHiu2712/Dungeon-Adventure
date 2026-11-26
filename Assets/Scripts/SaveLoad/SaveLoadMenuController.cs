@@ -4,9 +4,10 @@ using TMPro;
 
 public class SaveSlotMenuController : MonoBehaviour
 {
-    [Header("System & Scene")]
+    [Header("System & Scenes")]
     [SerializeField] private SaveSystem saveSystem;
-    [SerializeField] private string gameplaySceneName = "Level1";
+    [SerializeField] private string homeBaseSceneName = "Home(Base).unity";
+    [SerializeField] private string fallbackSavedSceneName = "Level1";
     [SerializeField] private string mainMenuSceneName = "MainMenuScene";
 
     [Header("4 Fixed Slot UIs")]
@@ -21,7 +22,6 @@ public class SaveSlotMenuController : MonoBehaviour
 
     private void Start()
     {
-        // Ưu tiên lấy Singleton đang sống để tránh trỏ vào bản sao bị hủy
         if (SaveSystem.Instance != null) saveSystem = SaveSystem.Instance;
         else if (saveSystem == null) saveSystem = FindFirstObjectByType<SaveSystem>();
 
@@ -36,7 +36,7 @@ public class SaveSlotMenuController : MonoBehaviour
         {
             if (slotUIs[i] == null) continue;
 
-            int index = i; // Biến cục bộ bắt buộc để tránh lỗi closure trong callback
+            int index = i;
             if (saveSystem != null)
             {
                 saveSystem.LoadSlotFromServer(index, data =>
@@ -65,12 +65,19 @@ public class SaveSlotMenuController : MonoBehaviour
 
         if (existingData != null)
         {
-            // Nạp thẳng dữ liệu MySQL của slot vừa bấm vào RAM của SaveSystem rồi vào game
+            // Đã có file lưu -> nạp dữ liệu và tiếp tục ở scene đã lưu
             saveSystem.SelectSlotWithData(slotIndex, existingData);
-            SceneManager.LoadScene(gameplaySceneName);
+
+            string targetScene = !string.IsNullOrWhiteSpace(existingData.currentSceneName)
+                ? existingData.currentSceneName
+                : fallbackSavedSceneName;
+
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(targetScene);
         }
         else
         {
+            // Chưa có file lưu -> tạo mới và bắt đầu từ Home (Base) Scene
             if (newSlotPopup != null && nameInputField != null)
             {
                 pendingCreateSlotIndex = slotIndex;
@@ -79,7 +86,7 @@ public class SaveSlotMenuController : MonoBehaviour
             }
             else
             {
-                CreateNewSlotAndPlay(slotIndex, $"Adventurer {slotIndex + 1}");
+                CreateNewSlotAndEnterHome(slotIndex, $"Adventurer {slotIndex + 1}");
             }
         }
     }
@@ -92,7 +99,7 @@ public class SaveSlotMenuController : MonoBehaviour
             ? $"Adventurer {pendingCreateSlotIndex + 1}"
             : nameInputField.text.Trim();
 
-        CreateNewSlotAndPlay(pendingCreateSlotIndex, chosenName);
+        CreateNewSlotAndEnterHome(pendingCreateSlotIndex, chosenName);
     }
 
     public void CancelCreateNewSlot()
@@ -101,23 +108,24 @@ public class SaveSlotMenuController : MonoBehaviour
         if (newSlotPopup != null) newSlotPopup.SetActive(false);
     }
 
-    private void CreateNewSlotAndPlay(int slotIndex, string playerName)
+    private void CreateNewSlotAndEnterHome(int slotIndex, string playerName)
     {
         SaveData newData = new SaveData
         {
             playerName = playerName,
+            currentSceneName = homeBaseSceneName,
             gold = 0,
             highestScore = 0,
             totalRuns = 0,
             totalPlayTimeSeconds = 0f
         };
 
-        // Chốt cứng Slot mới (Gold = 0) vào RAM ngay lập tức
         saveSystem.SelectSlotWithData(slotIndex, newData);
 
+        Time.timeScale = 1f;
         saveSystem.SaveSlot(slotIndex, newData, _ =>
         {
-            SceneManager.LoadScene(gameplaySceneName);
+            SceneManager.LoadScene(homeBaseSceneName);
         });
     }
 
@@ -133,6 +141,7 @@ public class SaveSlotMenuController : MonoBehaviour
 
     public void BackToMainMenu()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(mainMenuSceneName);
     }
 }
