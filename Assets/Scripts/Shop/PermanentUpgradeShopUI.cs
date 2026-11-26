@@ -51,17 +51,27 @@ public class PermanentUpgradeShopUI : MonoBehaviour
     [SerializeField] private List<PermanentShopItemConfig> items = new List<PermanentShopItemConfig>();
 
     private SaveData currentSaveData;
+    private StatueShopInteractable shopInteractable;
+    [Header("Pause Blocking")]
+    [SerializeField] private GameObject pausePanel;
 
     private void Awake()
     {
         if (saveSystem == null) saveSystem = FindFirstObjectByType<SaveSystem>();
         if (playerUpgradeState == null) playerUpgradeState = FindFirstObjectByType<PlayerUpgradeState>();
         if (playerStats == null) playerStats = FindFirstObjectByType<PlayerStats>();
+        if (shopInteractable == null) shopInteractable = FindFirstObjectByType<StatueShopInteractable>();
 
         if (closeButton != null)
         {
             closeButton.onClick.RemoveAllListeners();
-            closeButton.onClick.AddListener(() => gameObject.SetActive(false));
+            closeButton.onClick.AddListener(() =>
+            {
+                if (shopInteractable != null)
+                    shopInteractable.CloseShop();
+                else
+                    gameObject.SetActive(false);
+            });
         }
 
         for (int i = 0; i < items.Count; i++)
@@ -81,36 +91,36 @@ public class PermanentUpgradeShopUI : MonoBehaviour
     }
 
     public void RefreshUI()
-{
-    EnsureSaveDataLoaded(forceReload: true);
-
-    if (playerUpgradeState != null)
     {
-        playerUpgradeState.ApplySavedDataToPlayer(currentSaveData, playerStats);
+        EnsureSaveDataLoaded(forceReload: true);
+
+        if (playerUpgradeState != null)
+        {
+            playerUpgradeState.ApplySavedDataToPlayer(currentSaveData, playerStats);
+        }
+
+        if (goldDisplayText != null)
+            goldDisplayText.text = $" Gold: {currentSaveData.gold:N0}";
+
+        foreach (var item in items)
+        {
+            int currentLv = GetItemLevel(item.upgradeID);
+            bool isMax = currentLv >= item.maxLevel;
+            int cost = GetItemCost(item, currentLv);
+
+            if (item.titleText != null)
+                item.titleText.text = item.displayName;
+
+            if (item.levelText != null)
+                item.levelText.text = isMax ? $"Lv.{currentLv} (MAX)" : $"Lv.{currentLv}/{item.maxLevel}";
+
+            if (item.costText != null)
+                item.costText.text = isMax ? "MAX" : $"{cost:N0} Gold";
+
+            if (item.buyButton != null)
+                item.buyButton.interactable = !isMax && currentSaveData.gold >= cost;
+        }
     }
-
-    if (goldDisplayText != null)
-        goldDisplayText.text = $" Gold: {currentSaveData.gold:N0}";
-
-    foreach (var item in items)
-    {
-        int currentLv = GetItemLevel(item.upgradeID);
-        bool isMax = currentLv >= item.maxLevel;
-        int cost = GetItemCost(item, currentLv);
-
-        if (item.titleText != null)
-            item.titleText.text = item.displayName;
-
-        if (item.levelText != null)
-            item.levelText.text = isMax ? $"Lv.{currentLv} (MAX)" : $"Lv.{currentLv}/{item.maxLevel}";
-
-        if (item.costText != null)
-            item.costText.text = isMax ? "MAX" : $"{cost:N0} Gold";
-
-        if (item.buyButton != null)
-            item.buyButton.interactable = !isMax && currentSaveData.gold >= cost;
-    }
-}
 
     public void BuyUpgrade(int index)
     {
@@ -118,54 +128,58 @@ public class PermanentUpgradeShopUI : MonoBehaviour
         EnsureSaveDataLoaded();
 
         PermanentShopItemConfig item = items[index];
+        if (item == null || item.maxLevel <= 0) return;
+
         int currentLv = GetItemLevel(item.upgradeID);
         if (currentLv >= item.maxLevel) return;
 
         int cost = GetItemCost(item, currentLv);
         if (currentSaveData.gold < cost) return;
 
-        int nextLv = currentLv + 1;
+        int nextLv = Mathf.Min(currentLv + 1, item.maxLevel);
         currentSaveData.gold -= cost;
 
-        // 1. Cộng vào PermanentStatSaveData
+        if (currentSaveData.permanentStats == null)
+            currentSaveData.permanentStats = new PermanentStatSaveData();
+
         ApplyStatToPermanentData(currentSaveData.permanentStats, item.statType, item.valuePerLevel);
 
-        // 2. Ghi nhận danh sách nâng cấp đã mở khóa và đồng bộ SaveData
         if (playerUpgradeState != null)
         {
             playerUpgradeState.RecordPermanentUpgrade(item.upgradeID, nextLv);
+            currentSaveData.unlockedPermanentUpgrades = playerUpgradeState.ExportPermanentUpgrades();
             playerUpgradeState.ApplySavedDataToPlayer(currentSaveData, playerStats);
             currentSaveData.permanentStats = playerUpgradeState.PermanentStats;
-            currentSaveData.unlockedPermanentUpgrades = playerUpgradeState.ExportPermanentUpgrades();
         }
         else if (playerStats != null)
         {
             ApplyToPlayerStatsDirect(currentSaveData.permanentStats);
         }
 
-        // 3. Lưu xuống file save của slot hiện tại
         if (saveSystem != null)
+        {
             saveSystem.SaveGame(currentSaveData);
+        }
 
         RefreshUI();
     }
 
     private void EnsureSaveDataLoaded(bool forceReload = false)
-{
-    if (forceReload || currentSaveData == null)
     {
-        currentSaveData = saveSystem != null ? saveSystem.LoadGame() : null;
-        if (currentSaveData == null)
+        if (forceReload || currentSaveData == null)
         {
-            currentSaveData = new SaveData
+            currentSaveData = saveSystem != null ? saveSystem.LoadGame() : null;
+            if (currentSaveData == null)
             {
-                playerName = $"Adventurer {SaveSystem.ActiveSlotIndex + 1}"
-            };
+                currentSaveData = new SaveData
+                {
+                    playerName = $"Adventurer {SaveSystem.ActiveSlotIndex + 1}"
+                };
+            }
+            if (currentSaveData.permanentStats == null)
+                currentSaveData.permanentStats = new PermanentStatSaveData();
         }
-        if (currentSaveData.permanentStats == null)
-            currentSaveData.permanentStats = new PermanentStatSaveData();
     }
-}
 
     private int GetItemLevel(string upgradeID)
     {
@@ -236,5 +250,12 @@ public class PermanentUpgradeShopUI : MonoBehaviour
             projectileFlat: perm.projectileCountFlat,
             areaRangePct: perm.areaRangePercent
         );
+    }
+    private bool IsPauseOpen()
+    {
+        if (pausePanel != null && pausePanel.activeInHierarchy) return true;
+        if (shopInteractable != null && shopInteractable.IsPauseOpen()) return true;
+        if (GameManager.Instance != null && GameManager.Instance.IsPaused) return true;
+        return false;
     }
 }
