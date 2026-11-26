@@ -22,9 +22,24 @@ public class DropShadow2D : MonoBehaviour
     [SerializeField] private string shadowSortingLayer = "Characters";
     [SerializeField] private int shadowOrderInLayer = -5;
 
+    [Header("Collision Settings")]
+    [Tooltip("Tên Layer riêng cho bóng (khớp với Tags & Layers và Physics 2D Collision Matrix).")]
+    [SerializeField] private string shadowLayerName = "DropShadow";
+    [SerializeField] private bool enableCollider = true;
+    [Tooltip("Bật nếu chỉ muốn bóng dò vùng chạm/trigger mà không đẩy vật lý.")]
+    [SerializeField] private bool isTriggerCollider = false;
+    [Tooltip("Tự động tính bán kính collider theo kích thước bóng; tắt để tự nhập thủ công.")]
+    [SerializeField] private bool autoSizeCollider = true;
+    [Tooltip("Hệ số phóng to/thu nhỏ bán kính collider khi bật Auto Size Collider.")]
+    [Range(0.2f, 3.0f)]
+    [SerializeField] private float colliderRadiusMultiplier = 1.25f;
+    [Min(0.01f)]
+    [SerializeField] private float manualColliderRadius = 0.25f;
+
     private Transform shadowTransform;
     private SpriteRenderer shadowRenderer;
     private SpriteRenderer targetRenderer;
+    private CircleCollider2D shadowCollider;
 
     private Vector3 baseLocalScale;
     private Vector3 baseLocalPosition;
@@ -52,6 +67,10 @@ public class DropShadow2D : MonoBehaviour
         {
             shadowTransform = existing;
             shadowRenderer = existing.GetComponent<SpriteRenderer>();
+            if (shadowRenderer == null)
+            {
+                shadowRenderer = existing.gameObject.AddComponent<SpriteRenderer>();
+            }
         }
         else
         {
@@ -61,6 +80,8 @@ public class DropShadow2D : MonoBehaviour
             shadowRenderer = shadowObj.AddComponent<SpriteRenderer>();
         }
 
+        ApplyLayerToShadow(shadowTransform.gameObject);
+
         shadowRenderer.sprite = customShadowSprite != null
             ? customShadowSprite
             : GetOrCreateDefaultOvalSprite();
@@ -68,6 +89,64 @@ public class DropShadow2D : MonoBehaviour
         shadowRenderer.color = shadowColor;
         shadowRenderer.sortingLayerName = shadowSortingLayer;
         shadowRenderer.sortingOrder = shadowOrderInLayer;
+
+        SetupShadowCollider(shadowTransform.gameObject);
+    }
+
+    private void ApplyLayerToShadow(GameObject shadowObj)
+    {
+        if (string.IsNullOrWhiteSpace(shadowLayerName)) return;
+
+        int layerIndex = LayerMask.NameToLayer(shadowLayerName);
+        if (layerIndex != -1)
+        {
+            shadowObj.layer = layerIndex;
+        }
+        else
+        {
+            Debug.LogWarning($"[DropShadow2D] Layer '{shadowLayerName}' chưa tồn tại trong Tags & Layers. Đang giữ Layer mặc định.", this);
+        }
+    }
+
+    private void SetupShadowCollider(GameObject shadowObj)
+    {
+        shadowCollider = shadowObj.GetComponent<CircleCollider2D>();
+
+        if (!enableCollider)
+        {
+            if (shadowCollider != null)
+            {
+                shadowCollider.enabled = false;
+            }
+            return;
+        }
+
+        if (shadowCollider == null)
+        {
+            shadowCollider = shadowObj.AddComponent<CircleCollider2D>();
+        }
+
+        shadowCollider.enabled = true;
+        shadowCollider.isTrigger = isTriggerCollider;
+        shadowCollider.offset = Vector2.zero;
+        UpdateColliderRadius();
+    }
+
+    private void UpdateColliderRadius()
+    {
+        if (shadowCollider == null || !shadowCollider.enabled || shadowRenderer == null || shadowRenderer.sprite == null)
+            return;
+
+        if (autoSizeCollider)
+        {
+            Vector2 spriteSize = shadowRenderer.sprite.bounds.size;
+            float baseRadius = Mathf.Max(spriteSize.x, spriteSize.y) * 0.5f;
+            shadowCollider.radius = Mathf.Max(0.01f, baseRadius * colliderRadiusMultiplier);
+        }
+        else
+        {
+            shadowCollider.radius = Mathf.Max(0.01f, manualColliderRadius);
+        }
     }
 
     /// <summary>
@@ -111,6 +190,7 @@ public class DropShadow2D : MonoBehaviour
 
         shadowTransform.localScale = baseLocalScale;
         shadowTransform.localPosition = baseLocalPosition;
+        UpdateColliderRadius();
     }
 
     /// <summary>
