@@ -8,10 +8,10 @@ public class EnemyCombat : MonoBehaviour
     [SerializeField] private float attackCooldown = 1.5f;
     [SerializeField] private float attackDurationFallback = 0.6f;
 
-    [Tooltip("Bật nếu muốn tấn công khi chạm Collider của Player (OnCollision / OnTrigger)")]
+    [Tooltip("Bật nếu muốn tấn công khi chạm Collider của Player")]
     [SerializeField] private bool attackOnColliderTouch = true;
 
-    [Tooltip("Chỉ bật nếu muốn tự tấn công theo khoảng cách mà không cần chạm Collider")]
+    [Tooltip("Chỉ bật nếu muốn tự kiểm tra tầm đánh mà không qua EnemyAI")]
     [SerializeField] private bool useProximityAttack = false;
     [SerializeField] private float attackRange = 1.5f;
 
@@ -31,22 +31,31 @@ public class EnemyCombat : MonoBehaviour
     private Vector2 currentAttackDir = Vector2.down;
     private Transform playerTransform;
     private EnemyMovement enemyMovement;
+    private EnemyAI enemyAI;
 
+    public float AttackRange => attackRange;
     public bool IsAttacking => isAttacking;
 
     private void Awake()
     {
         if (animator == null)
-            animator = GetComponent<Animator>();
-
-        if (animator == null)
-            animator = GetComponentInChildren<Animator>();
+            animator = GetComponent<Animator>() ?? GetComponentInChildren<Animator>();
 
         if (hitboxOrigin == null)
             hitboxOrigin = transform;
 
         enemyMovement = GetComponent<EnemyMovement>();
-        FindPlayer();
+        enemyAI = GetComponent<EnemyAI>();
+
+        if (enemyAI != null)
+            enemyAI.SyncAttackRange();
+
+        EnsurePlayerReference();
+    }
+
+    public void SetAttackRange(float range)
+    {
+        attackRange = Mathf.Max(0f, range);
     }
 
     private void Update()
@@ -57,10 +66,7 @@ public class EnemyCombat : MonoBehaviour
             return;
         }
 
-        if (!useProximityAttack || isAttacking) return;
-
-        FindPlayer();
-        if (playerTransform == null) return;
+        if (!useProximityAttack || isAttacking || !EnsurePlayerReference()) return;
 
         float sqrDist = ((Vector2)playerTransform.position - (Vector2)transform.position).sqrMagnitude;
         if (sqrDist <= attackRange * attackRange)
@@ -69,64 +75,47 @@ public class EnemyCombat : MonoBehaviour
         }
     }
 
-    private void FindPlayer()
+    private bool EnsurePlayerReference()
     {
-        if (playerTransform != null) return;
+        if (playerTransform != null) return true;
 
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-        if (playerObject != null)
-        {
-            playerTransform = playerObject.transform;
-        }
+        if (playerObject == null) return false;
+
+        playerTransform = playerObject.transform;
+        return true;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (!attackOnColliderTouch) return;
-        if (collision.gameObject.CompareTag("Player"))
-        {
+        if (attackOnColliderTouch && collision.gameObject.CompareTag("Player"))
             TryStartAttack(collision.transform);
-        }
     }
 
     private void OnCollisionStay2D(Collision2D collision)
     {
-        if (!attackOnColliderTouch) return;
-        if (collision.gameObject.CompareTag("Player"))
-        {
+        if (attackOnColliderTouch && collision.gameObject.CompareTag("Player"))
             TryStartAttack(collision.transform);
-        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!attackOnColliderTouch) return;
-        if (other.CompareTag("Player"))
-        {
+        if (attackOnColliderTouch && other.CompareTag("Player"))
             TryStartAttack(other.transform);
-        }
     }
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (!attackOnColliderTouch) return;
-        if (other.CompareTag("Player"))
-        {
+        if (attackOnColliderTouch && other.CompareTag("Player"))
             TryStartAttack(other.transform);
-        }
     }
 
-    // Chỉ bắt đầu animation tấn công, KHÔNG gây sát thương ở đây
     public void TryStartAttack(Transform target)
     {
-        if (isAttacking) return;
-        if (Time.time < lastAttackTime + attackCooldown) return;
+        if (isAttacking || Time.time < lastAttackTime + attackCooldown) return;
 
         lastAttackTime = Time.time;
-        if (target != null)
-        {
-            playerTransform = target;
-        }
+        if (target != null) playerTransform = target;
 
         StartAttack();
     }
@@ -137,31 +126,12 @@ public class EnemyCombat : MonoBehaviour
         hasDealtDamageThisAttack = false;
         attackStartTime = Time.time;
 
-        if (enemyMovement != null)
+        enemyMovement?.SetAttackLock(true);
+
+        if (EnsurePlayerReference())
         {
-            enemyMovement.SetAttackLock(true);
-        }
-
-        FindPlayer();
-
-        if (playerTransform != null)
-        {
-            Vector2 direction = (playerTransform.position - transform.position).normalized;
-
-            if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
-            {
-                currentAttackDir = direction.x > 0 ? Vector2.right : Vector2.left;
-            }
-            else
-            {
-                currentAttackDir = direction.y > 0 ? Vector2.up : Vector2.down;
-            }
-
-            if (animator != null)
-            {
-                animator.SetFloat("DirectionX", currentAttackDir.x);
-                animator.SetFloat("DirectionY", currentAttackDir.y);
-            }
+            Vector2 direction = ((Vector2)playerTransform.position - (Vector2)transform.position).normalized;
+            currentAttackDir = QuantizeCardinalDirection(direction, currentAttackDir);
         }
         else if (animator != null)
         {
@@ -170,7 +140,10 @@ public class EnemyCombat : MonoBehaviour
 
         if (animator != null)
         {
+            animator.SetFloat("DirectionX", currentAttackDir.x);
+            animator.SetFloat("DirectionY", currentAttackDir.y);
             animator.SetBool("IsAttacking", true);
+            animator.ResetTrigger("Attack");
             animator.SetTrigger("Attack");
         }
         else
@@ -180,68 +153,62 @@ public class EnemyCombat : MonoBehaviour
         }
     }
 
+    public static Vector2 QuantizeCardinalDirection(Vector2 dir, Vector2 fallback)
+    {
+        if (dir.sqrMagnitude < 0.0001f) return fallback;
+
+        if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
+            return dir.x > 0f ? Vector2.right : Vector2.left;
+
+        return dir.y > 0f ? Vector2.up : Vector2.down;
+    }
+
     private Vector2 GetDirectionFromAnimator()
     {
-        float x = animator.GetFloat("DirectionX");
-        float y = animator.GetFloat("DirectionY");
-
-        if (Mathf.Abs(x) > Mathf.Abs(y))
-            return x >= 0 ? Vector2.right : Vector2.left;
-
-        return y >= 0 ? Vector2.up : Vector2.down;
+        Vector2 animDir = new Vector2(animator.GetFloat("DirectionX"), animator.GetFloat("DirectionY"));
+        return QuantizeCardinalDirection(animDir, currentAttackDir);
     }
 
     private Vector2 GetOffsetForDirection(Vector2 dir)
     {
         if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
-        {
-            return dir.x > 0 ? rightOffset : leftOffset;
-        }
+            return dir.x > 0f ? rightOffset : leftOffset;
 
-        return dir.y > 0 ? upOffset : downOffset;
+        return dir.y > 0f ? upOffset : downOffset;
     }
 
     private void GetHitboxCenterAndSize(out Vector2 center, out Vector2 size)
     {
         Vector2 dir = animator != null ? GetDirectionFromAnimator() : currentAttackDir;
-        Vector2 offset = GetOffsetForDirection(dir);
-        center = (Vector2)hitboxOrigin.position + offset;
-
-        if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
-        {
-            size = new Vector2(hitboxSize.y, hitboxSize.x);
-        }
-        else
-        {
-            size = hitboxSize;
-        }
+        center = (Vector2)hitboxOrigin.position + GetOffsetForDirection(dir);
+        size = Mathf.Abs(dir.x) > Mathf.Abs(dir.y)
+            ? new Vector2(hitboxSize.y, hitboxSize.x)
+            : hitboxSize;
     }
 
-    // Chỉ chạy khi được gọi từ Animation Event ở đúng frame vung đòn
+    // Gọi qua Animation Event ở đúng frame tung đòn
     public void DealDamage()
     {
         if (!isAttacking || hasDealtDamageThisAttack) return;
 
         GetHitboxCenterAndSize(out Vector2 center, out Vector2 size);
-
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, size, 0f, playerLayer);
+
         foreach (Collider2D hit in hits)
         {
-            if (hit.CompareTag("Player"))
+            if (!hit.CompareTag("Player")) continue;
+
+            PlayerHealth playerHealth = hit.GetComponentInParent<PlayerHealth>();
+            if (playerHealth != null)
             {
-                PlayerHealth playerHealth = hit.GetComponentInParent<PlayerHealth>();
-                if (playerHealth != null)
-                {
-                    hasDealtDamageThisAttack = true;
-                    playerHealth.TakeDamage(attackDamage);
-                    Debug.Log($"Enemy tung đòn trúng Player ở hướng {currentAttackDir}, gây {attackDamage} sát thương!");
-                    break;
-                }
+                hasDealtDamageThisAttack = true;
+                playerHealth.TakeDamage(attackDamage);
+                break;
             }
         }
     }
 
-    // Gọi ở cuối clip animation attack (hoặc tự chạy sau attackDurationFallback)
+    // Gọi qua Animation Event ở cuối clip hoặc tự kích hoạt sau attackDurationFallback
     public void EndAttackAnimation()
     {
         if (!isAttacking) return;
@@ -250,14 +217,9 @@ public class EnemyCombat : MonoBehaviour
         hasDealtDamageThisAttack = false;
 
         if (animator != null)
-        {
             animator.SetBool("IsAttacking", false);
-        }
 
-        if (enemyMovement != null)
-        {
-            enemyMovement.SetAttackLock(false);
-        }
+        enemyMovement?.SetAttackLock(false);
     }
 
     private void OnDrawGizmosSelected()
@@ -273,8 +235,7 @@ public class EnemyCombat : MonoBehaviour
             ? GetDirectionFromAnimator()
             : currentAttackDir;
 
-        Vector2 offset = GetOffsetForDirection(dir);
-        Vector2 center = (Vector2)origin.position + offset;
+        Vector2 center = (Vector2)origin.position + GetOffsetForDirection(dir);
         Vector2 size = Mathf.Abs(dir.x) > Mathf.Abs(dir.y)
             ? new Vector2(hitboxSize.y, hitboxSize.x)
             : hitboxSize;

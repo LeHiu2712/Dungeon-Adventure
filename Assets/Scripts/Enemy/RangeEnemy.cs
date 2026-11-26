@@ -20,31 +20,41 @@ public class RangeEnemy : MonoBehaviour
     private float nextAttackTime = 0f;
     private float attackStartTime = 0f;
     private Transform playerTransform;
+    private EnemyAI enemyAI;
     private bool isAttacking = false;
-    // Biến lockedDirection đã được gỡ bỏ, chúng ta sẽ tính hướng ngay lúc bắn
+    private bool hasShotThisAttack = false;
 
-    void Awake()
+    public float AttackRange => attackRange;
+
+    private void Awake()
     {
-        if (animator == null) animator = GetComponentInChildren<Animator>();
-        if (firePoint == null) firePoint = transform;
+        if (animator == null)
+            animator = GetComponent<Animator>() ?? GetComponentInChildren<Animator>();
 
-        FindPlayer();
+        if (firePoint == null)
+            firePoint = transform;
+
+        enemyAI = GetComponent<EnemyAI>();
+        if (enemyAI != null)
+            enemyAI.SyncAttackRange();
+
+        EnsurePlayerReference();
     }
 
-    void Update()
+    public void SetAttackRange(float range)
     {
-        if (playerTransform == null)
-        {
-            FindPlayer();
-            if (playerTransform == null) return;
-        }
+        attackRange = Mathf.Max(0f, range);
+    }
+
+    private void Update()
+    {
+        if (!EnsurePlayerReference()) return;
 
         if (isAttacking)
         {
             if (Time.time - attackStartTime >= maxAttackDuration)
-            {
                 EndAttackAnimation();
-            }
+
             return;
         }
 
@@ -55,60 +65,53 @@ public class RangeEnemy : MonoBehaviour
         }
     }
 
-    private void FindPlayer()
+    private bool EnsurePlayerReference()
     {
+        if (playerTransform != null) return true;
+
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-        if (playerObject != null)
-        {
-            playerTransform = playerObject.transform;
-        }
+        if (playerObject == null) return false;
+
+        playerTransform = playerObject.transform;
+        return true;
     }
 
     private void StartAttack()
     {
-        Debug.Log("StartAttack");
         isAttacking = true;
+        hasShotThisAttack = false;
         attackStartTime = Time.time;
         nextAttackTime = Time.time + attackCooldown;
 
-        // TÍNH TOÁN HƯỚNG NHÌN ĐỂ SET ANIMATION (Giữ nguyên phần này để khớp với hướng mặt)
         Vector2 direction = ((Vector2)playerTransform.position - (Vector2)transform.position).normalized;
-        if (direction.sqrMagnitude < 0.0001f) direction = Vector2.down;
-
-        Vector2 animationDirection; // Hướng tạm để set animator param
-        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
-        {
-            animationDirection = new Vector2(direction.x > 0 ? 1f : -1f, 0f);
-        }
-        else
-        {
-            animationDirection = new Vector2(0f, direction.y > 0 ? 1f : -1f);
-        }
+        Vector2 animDir = EnemyCombat.QuantizeCardinalDirection(direction, Vector2.down);
 
         if (animator != null)
         {
-            animator.SetFloat("DirectionX", animationDirection.x);
-            animator.SetFloat("DirectionY", animationDirection.y);
+            animator.SetFloat("DirectionX", animDir.x);
+            animator.SetFloat("DirectionY", animDir.y);
             animator.SetBool("IsAttacking", true);
             animator.ResetTrigger("Attack");
             animator.SetTrigger("Attack");
         }
     }
 
-    // CẬP NHẬT HÀM NÀY ĐỂ BẮN THEO VỊ TRÍ PLAYER HIỆN TẠI
+    // Gọi qua Animation Event ở đúng frame bắn
     public void ShootProjectile()
     {
-        if (projectilePrefab == null || playerTransform == null) return;
+        if (!isAttacking || hasShotThisAttack || projectilePrefab == null || !EnsurePlayerReference()) return;
 
-        // 1. TÍNH LẠI HƯỚNG BẮN NGAY LÚC NÀY
+        hasShotThisAttack = true;
+
         Vector2 shootDirection = ((Vector2)playerTransform.position - (Vector2)firePoint.position).normalized;
-        float angle = Mathf.Atan2(shootDirection.y, shootDirection.x) * Mathf.Rad2Deg;
+        if (shootDirection.sqrMagnitude < 0.0001f)
+            shootDirection = Vector2.down;
 
-        // 2. Khởi tạo đạn
+        float angle = Mathf.Atan2(shootDirection.y, shootDirection.x) * Mathf.Rad2Deg;
         Vector3 spawnPos = firePoint.position + (Vector3)(shootDirection * spawnOffset);
+
         GameObject projectileGO = Instantiate(projectilePrefab, spawnPos, Quaternion.Euler(0f, 0f, angle));
 
-        // 3. Gán sát thương/tốc độ (Giữ nguyên phần này)
         if (projectileGO.TryGetComponent<EnemyArrow>(out var arrow))
         {
             arrow.Initialize(attackDamage, projectileSpeed);
@@ -120,15 +123,16 @@ public class RangeEnemy : MonoBehaviour
     }
 
     public void EndAttackAnimation()
-{
-    isAttacking = false;
-    nextAttackTime = Time.time + attackCooldown;
-
-    if (animator != null)
     {
-        animator.SetBool("IsAttacking", false);
+        if (!isAttacking) return;
+
+        isAttacking = false;
+        hasShotThisAttack = false;
+        nextAttackTime = Time.time + attackCooldown;
+
+        if (animator != null)
+            animator.SetBool("IsAttacking", false);
     }
-}
 
     private void OnDrawGizmosSelected()
     {

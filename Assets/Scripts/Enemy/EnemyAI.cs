@@ -11,7 +11,9 @@ public class EnemyAI : MonoBehaviour
     private EnemyState currentState = EnemyState.Idle;
     private EnemyCombat enemyCombat;
     private EnemyMovement enemyMovement;
+    private RangeEnemy rangeEnemy;
 
+    public float AttackRange => attackRange;
     public EnemyState CurrentState => currentState;
     public bool IsChasing => currentState == EnemyState.Chase;
     public bool IsAttacking => currentState == EnemyState.Attack;
@@ -21,32 +23,35 @@ public class EnemyAI : MonoBehaviour
     {
         enemyCombat = GetComponent<EnemyCombat>();
         enemyMovement = GetComponent<EnemyMovement>();
+        rangeEnemy = GetComponent<RangeEnemy>();
 
-        if (player == null)
-        {
-            GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-            if (playerObject != null)
-            {
-                player = playerObject.transform;
-            }
-        }
+        SyncAttackRange();
+        EnsurePlayerReference();
+    }
+
+    private void OnValidate()
+    {
+        if (attackRange < 0f) attackRange = 0f;
+        if (chaseRange < attackRange) chaseRange = attackRange;
+
+        enemyCombat = GetComponent<EnemyCombat>();
+        rangeEnemy = GetComponent<RangeEnemy>();
+        SyncAttackRange();
+    }
+
+    public void SyncAttackRange()
+    {
+        enemyCombat?.SetAttackRange(attackRange);
+        rangeEnemy?.SetAttackRange(attackRange);
     }
 
     private void Update()
     {
-        if (player == null)
+        if (!EnsurePlayerReference())
         {
-            GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-            if (playerObject != null)
-            {
-                player = playerObject.transform;
-            }
-            else
-            {
-                ChangeState(EnemyState.Idle);
-                HandleIdle();
-                return;
-            }
+            ChangeState(EnemyState.Idle);
+            SetMovementLock(true);
+            return;
         }
 
         UpdateState();
@@ -54,32 +59,43 @@ public class EnemyAI : MonoBehaviour
         switch (currentState)
         {
             case EnemyState.Idle:
-                HandleIdle();
+                SetMovementLock(true);
                 break;
 
             case EnemyState.Chase:
-                HandleChase();
+                if (enemyCombat == null || !enemyCombat.IsAttacking)
+                {
+                    SetMovementLock(false);
+                }
                 break;
 
             case EnemyState.Attack:
-                HandleAttack();
+                SetMovementLock(true);
+                enemyCombat?.TryStartAttack(player);
                 break;
         }
     }
 
+    private bool EnsurePlayerReference()
+    {
+        if (player != null) return true;
+
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+        if (playerObject == null) return false;
+
+        player = playerObject.transform;
+        return true;
+    }
+
     private void UpdateState()
     {
-        if (player == null) return;
-
         float sqrDistance = ((Vector2)player.position - (Vector2)transform.position).sqrMagnitude;
-        float attackSqrRange = attackRange * attackRange;
-        float chaseSqrRange = chaseRange * chaseRange;
 
-        if (sqrDistance <= attackSqrRange)
+        if (sqrDistance <= attackRange * attackRange)
         {
             ChangeState(EnemyState.Attack);
         }
-        else if (sqrDistance <= chaseSqrRange)
+        else if (sqrDistance <= chaseRange * chaseRange)
         {
             ChangeState(EnemyState.Chase);
         }
@@ -93,42 +109,12 @@ public class EnemyAI : MonoBehaviour
     {
         if (currentState == newState) return;
         currentState = newState;
-
-        if (enemyMovement != null)
-        {
-            enemyMovement.SetAttackLock(newState == EnemyState.Attack);
-        }
-
-        Debug.Log(gameObject.name + " State: " + currentState);
+        SetMovementLock(newState == EnemyState.Attack);
     }
 
-    private void HandleIdle()
+    private void SetMovementLock(bool locked)
     {
-        if (enemyMovement != null)
-        {
-            enemyMovement.SetAttackLock(true);
-        }
-    }
-
-    private void HandleChase()
-{
-    if (enemyMovement != null && (enemyCombat == null || !enemyCombat.IsAttacking))
-    {
-        enemyMovement.SetAttackLock(false);
-    }
-}
-
-    private void HandleAttack()
-    {
-        if (enemyMovement != null)
-        {
-            enemyMovement.SetAttackLock(true);
-        }
-
-        if (enemyCombat != null && player != null)
-        {
-            enemyCombat.TryStartAttack(player);
-        }
+        enemyMovement?.SetAttackLock(locked);
     }
 
     private void OnDrawGizmosSelected()
