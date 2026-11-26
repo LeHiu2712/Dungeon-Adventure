@@ -6,8 +6,7 @@ public class SaveSlotMenuController : MonoBehaviour
 {
     [Header("System & Scenes")]
     [SerializeField] private SaveSystem saveSystem;
-    [SerializeField] private string homeBaseSceneName = "Home(Base).unity";
-    [SerializeField] private string fallbackSavedSceneName = "Level1";
+    [SerializeField] private string homeBaseSceneName = "HomeScene";
     [SerializeField] private string mainMenuSceneName = "MainMenuScene";
 
     [Header("4 Fixed Slot UIs")]
@@ -65,19 +64,16 @@ public class SaveSlotMenuController : MonoBehaviour
 
         if (existingData != null)
         {
-            // Đã có file lưu -> nạp dữ liệu và tiếp tục ở scene đã lưu
+            // Đã có dữ liệu -> Chốt đúng SaveData vào SaveSystem.Instance rồi vào HomeScene
+            existingData.currentSceneName = homeBaseSceneName;
             saveSystem.SelectSlotWithData(slotIndex, existingData);
 
-            string targetScene = !string.IsNullOrWhiteSpace(existingData.currentSceneName)
-                ? existingData.currentSceneName
-                : fallbackSavedSceneName;
-
             Time.timeScale = 1f;
-            SceneManager.LoadScene(targetScene);
+            SceneManager.LoadScene(homeBaseSceneName);
         }
         else
         {
-            // Chưa có file lưu -> tạo mới và bắt đầu từ Home (Base) Scene
+            // Chưa có dữ liệu -> Tạo mới và vào HomeScene
             if (newSlotPopup != null && nameInputField != null)
             {
                 pendingCreateSlotIndex = slotIndex;

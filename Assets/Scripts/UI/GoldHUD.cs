@@ -14,28 +14,39 @@ public class GoldHUD : MonoBehaviour
     private void Awake()
     {
         if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        else Destroy(this); // Chỉ hủy component thừa, tránh xóa nhầm UI object
     }
 
     private void Start()
     {
-        // Đọc số vàng còn dư từ các lượt run trước trong SaveData của Slot hiện tại
-        SaveLoadUI saveLoadUI = FindFirstObjectByType<SaveLoadUI>();
-        if (saveLoadUI != null)
+        RefreshFromSave();
+    }
+
+    /// <summary>
+    /// Đọc lại số vàng mới nhất từ SaveSystem / SaveLoadUI và cập nhật ngay lên HUD
+    /// </summary>
+    public void RefreshFromSave()
+    {
+        SaveData data = null;
+
+        if (SaveSystem.Instance != null)
         {
-            SaveData data = saveLoadUI.GetCurrentSaveData();
-            if (data != null)
-            {
-                savedGoldFromPreviousRuns = data.gold;
-            }
+            data = SaveSystem.Instance.LoadGame();
+        }
+        else
+        {
+            SaveLoadUI saveLoadUI = FindFirstObjectByType<SaveLoadUI>();
+            if (saveLoadUI != null) data = saveLoadUI.GetCurrentSaveData();
+        }
+
+        if (data != null)
+        {
+            savedGoldFromPreviousRuns = data.gold;
         }
 
         UpdateDisplay();
     }
 
-    /// <summary>
-    /// Cập nhật số vàng nhặt được trong ván hiện tại và cộng dồn lên HUD
-    /// </summary>
     public void SetRunGold(int runGold)
     {
         currentRunGold = Mathf.Max(0, runGold);

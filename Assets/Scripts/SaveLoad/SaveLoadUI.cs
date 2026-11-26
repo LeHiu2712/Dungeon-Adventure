@@ -11,7 +11,7 @@ public class SaveLoadUI : MonoBehaviour
 
     [Header("Scene Settings")]
     [SerializeField] private bool trackCurrentSceneOnSave = true;
-    [SerializeField] private string[] nonGameplayScenes = { "MainMenuScene", "SaveSlotScene" };
+    [SerializeField] private string[] nonGameplayScenes = { "MainMenuScene", "SaveSlotScene", "HomeScene" };
 
     [Header("Debug / Test Hotkey")]
     [SerializeField] private bool enableAddGoldHotkey = true;
@@ -187,6 +187,8 @@ public class SaveLoadUI : MonoBehaviour
 
         cachedSaveData.gold += amount;
         SaveGame();
+        if (GoldHUD.Instance != null)
+            GoldHUD.Instance.RefreshFromSave();
 
         PermanentUpgradeShopUI shopUI = FindFirstObjectByType<PermanentUpgradeShopUI>();
         if (shopUI != null && shopUI.gameObject.activeInHierarchy)
