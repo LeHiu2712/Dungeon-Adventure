@@ -9,6 +9,21 @@ public class CrosshairController : MonoBehaviour
 
     private bool isPlaying = true; // Theo dõi trạng thái có đang hiển thị tâm ngắm hay không
     private Image crosshairImage;
+    private int uiLockCount = 0;
+
+    public void PushUIMode()
+    {
+        uiLockCount++;
+        isPlaying = false;
+        UpdateCrosshairState();
+    }
+
+    public void PopUIMode()
+    {
+        uiLockCount = Mathf.Max(0, uiLockCount - 1);
+        isPlaying = (uiLockCount == 0);
+        UpdateCrosshairState();
+    }
 
     void Start()
     {

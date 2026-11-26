@@ -10,6 +10,72 @@ public class StatueShopInteractable : MonoBehaviour
 
     private bool isPlayerInRange;
     private bool isShopOpen;
+    private bool didPauseTime;
+    private float previousTimeScale = 1f;
+    private CrosshairController crosshairController;
+    private bool isCrosshairLockedByShop;
+
+    private void Awake()
+    {
+        crosshairController = FindFirstObjectByType<CrosshairController>();
+    }
+
+    public void OpenShop()
+    {
+        if (shopPanel == null || isShopOpen) return;
+
+        isShopOpen = true;
+        shopPanel.SetActive(true);
+        if (interactPromptUI != null) interactPromptUI.SetActive(false);
+
+        if (pauseGameWhenOpen)
+        {
+            previousTimeScale = Time.timeScale;
+            Time.timeScale = 0f;
+            didPauseTime = true;
+        }
+
+        if (crosshairController == null)
+            crosshairController = FindFirstObjectByType<CrosshairController>();
+
+        if (crosshairController != null && !isCrosshairLockedByShop)
+        {
+            crosshairController.PushUIMode();
+            isCrosshairLockedByShop = true;
+        }
+
+        PermanentUpgradeShopUI shopUI = shopPanel.GetComponent<PermanentUpgradeShopUI>();
+        if (shopUI != null)
+            shopUI.RefreshUI();
+    }
+
+    public void CloseShop()
+    {
+        if (!isShopOpen) return;
+
+        isShopOpen = false;
+        if (shopPanel != null) shopPanel.SetActive(false);
+        if (isPlayerInRange && interactPromptUI != null)
+            interactPromptUI.SetActive(true);
+
+        if (didPauseTime)
+        {
+            Time.timeScale = previousTimeScale;
+            didPauseTime = false;
+        }
+
+        if (crosshairController != null && isCrosshairLockedByShop)
+        {
+            crosshairController.PopUIMode();
+            isCrosshairLockedByShop = false;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (isShopOpen)
+            CloseShop();
+    }
 
     private void Start()
     {
@@ -28,34 +94,6 @@ public class StatueShopInteractable : MonoBehaviour
             else
                 OpenShop();
         }
-    }
-
-    public void OpenShop()
-    {
-        if (shopPanel == null) return;
-
-        isShopOpen = true;
-        shopPanel.SetActive(true);
-        if (interactPromptUI != null) interactPromptUI.SetActive(false);
-
-        if (pauseGameWhenOpen)
-            Time.timeScale = 0f;
-
-        // Refresh lại UI tiền Gold và cấp độ nâng cấp mỗi lần mở
-        PermanentUpgradeShopUI shopUI = shopPanel.GetComponent<PermanentUpgradeShopUI>();
-        if (shopUI != null)
-            shopUI.RefreshUI();
-    }
-
-    public void CloseShop()
-    {
-        isShopOpen = false;
-        if (shopPanel != null) shopPanel.SetActive(false);
-        if (isPlayerInRange && interactPromptUI != null)
-            interactPromptUI.SetActive(true);
-
-        if (pauseGameWhenOpen)
-            Time.timeScale = 1f;
     }
 
     private void OnTriggerEnter2D(Collider2D other)

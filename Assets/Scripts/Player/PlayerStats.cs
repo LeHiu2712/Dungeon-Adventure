@@ -89,7 +89,8 @@ public class PlayerStats : MonoBehaviour
     private int inRunProjectileCountFlat;
     private float inRunAreaRangePercent;
 
-    public float TotalAttackSpeedBonusPercent => inRunAttackSpeedPercent;
+    // public float TotalAttackSpeedBonusPercent => inRunAttackSpeedPercent;
+    public float TotalAttackSpeedBonusPercent => permAttackSpeedPercent + inRunAttackSpeedPercent;
 
     public event Action<int, int> OnMaxHealthChanged;
     public event Action<bool> OnAreaAttackUnlockChanged;
@@ -156,6 +157,11 @@ public class PlayerStats : MonoBehaviour
     // =========================================================================
     // 2. TÍNH TOÁN LẠI BASE VÀ CURRENT STATS
     // =========================================================================
+    private float GetAttackSpeedMultiplier(float attackSpeedBonusPercent)
+    {
+        return Mathf.Max(0.1f, 1f + attackSpeedBonusPercent / 100f);
+    }
+
     private void RecalculateBaseStats()
     {
         baseMaxHealth = Mathf.RoundToInt(defaultMaxHealth * (1f + permHealthPercent / 100f));
@@ -168,11 +174,13 @@ public class PlayerStats : MonoBehaviour
         baseCritDamage = defaultCritDamage + permCritDamagePercent;
         baseProjectileCount = Mathf.Max(1, defaultProjectileCount + permProjectileCountFlat);
 
+        float permAtkSpeedMult = GetAttackSpeedMultiplier(permAttackSpeedPercent);
+
         baseClickDamage = Mathf.RoundToInt(defaultClickDamage * (1f + permDamagePercent / 100f));
-        baseClickCooldown = defaultClickCooldown / (1f + permAttackSpeedPercent / 100f);
+        baseClickCooldown = defaultClickCooldown / permAtkSpeedMult;
 
         baseAreaDamage = Mathf.RoundToInt(defaultAreaDamage * (1f + permDamagePercent / 100f));
-        baseAreaInterval = defaultAreaInterval / (1f + permAttackSpeedPercent / 100f);
+        baseAreaInterval = defaultAreaInterval / permAtkSpeedMult;
         baseAreaRange = defaultAreaRange * (1f + permAreaRangePercent / 100f);
     }
 
@@ -190,11 +198,13 @@ public class PlayerStats : MonoBehaviour
         CurrentCritDamage = baseCritDamage + inRunCritDamagePercent;
         CurrentProjectileCount = Mathf.Max(1, baseProjectileCount + inRunProjectileCountFlat);
 
+        float inRunAtkSpeedMult = GetAttackSpeedMultiplier(inRunAttackSpeedPercent);
+
         CurrentClickDamage = Mathf.RoundToInt(baseClickDamage * (1f + inRunDamagePercent / 100f));
-        CurrentClickCooldown = baseClickCooldown / (1f + inRunAttackSpeedPercent / 100f);
+        CurrentClickCooldown = baseClickCooldown / inRunAtkSpeedMult;
 
         CurrentAreaDamage = Mathf.RoundToInt(baseAreaDamage * (1f + inRunDamagePercent / 100f));
-        CurrentAreaInterval = baseAreaInterval / (1f + inRunAttackSpeedPercent / 100f);
+        CurrentAreaInterval = baseAreaInterval / inRunAtkSpeedMult;
         CurrentAreaRange = baseAreaRange * (1f + inRunAreaRangePercent / 100f);
 
         if (oldMaxHealth > 0 && CurrentMaxHealth != oldMaxHealth)
