@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Dungeon-Adventure.slnx"
+    "dotnet.defaultSolution": "Dungeon Adventure.slnx"
 }

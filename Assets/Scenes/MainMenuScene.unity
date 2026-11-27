@@ -1087,6 +1087,73 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1238849619}
   m_CullTransparentMesh: 1
+--- !u!1 &1243936036
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1243936038}
+  - component: {fileID: 1243936037}
+  m_Layer: 0
+  m_Name: PersistentGameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1243936037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243936036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b783104f04bbb6d47b330cfc833d1dce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PersistentGameManager
+  resetRunOnScenes:
+  - MainMenuScene
+  - SaveSlotScene
+  - HomeScene
+  hasActiveRunSnapshot: 0
+  currentRunSnapshot:
+    inRunStats:
+      healthPercent: 0
+      moveSpeedPercent: 0
+      pickupRangePercent: 0
+      expGainPercent: 0
+      damagePercent: 0
+      attackSpeedPercent: 0
+      critRateFlat: 0
+      critDamagePercent: 0
+      projectileCountFlat: 0
+      areaRangePercent: 0
+    currentHealth: 0
+    currentLevel: 1
+    currentExp: 0
+    runElapsedTime: 0
+    currentRunScore: 0
+    currentRunGold: 0
+--- !u!4 &1243936038
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243936036}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.69019, y: 21.62122, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1361465377
 GameObject:
   m_ObjectHideFlags: 0
@@ -2383,5 +2450,6 @@ SceneRoots:
   - {fileID: 1177888499}
   - {fileID: 1770426194}
   - {fileID: 1608571721}
-  - {fileID: 1813936308}
   - {fileID: 2119997231}
+  - {fileID: 1813936308}
+  - {fileID: 1243936038}
