@@ -3247,7 +3247,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 31587954199402513, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
       propertyPath: m_IsTrigger
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4366428172926117513, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5684490648277034953, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6075975974933568965, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
       propertyPath: m_SortingLayer
@@ -3308,6 +3316,10 @@ PrefabInstance:
     - target: {fileID: 6534199533599456260, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
       propertyPath: m_SortingLayerID
       value: 1847030301
+      objectReference: {fileID: 0}
+    - target: {fileID: 6900378002116221633, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6900378002116221633, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
       propertyPath: m_IsTrigger
@@ -4783,11 +4795,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 31587954199402513, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
       propertyPath: m_IsTrigger
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4366428172926117513, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4366428172926117513, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
       propertyPath: m_IsTrigger
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5684490648277034953, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5684490648277034953, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
       propertyPath: m_IsTrigger
@@ -4852,6 +4872,10 @@ PrefabInstance:
     - target: {fileID: 6534199533599456260, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
       propertyPath: m_SortingLayerID
       value: 1581696143
+      objectReference: {fileID: 0}
+    - target: {fileID: 6900378002116221633, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6900378002116221633, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
       propertyPath: m_IsTrigger
@@ -42183,11 +42207,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 31587954199402513, guid: c4f2be6ec434a7f459aa4b66ff7fa133, type: 3}
       propertyPath: m_IsTrigger
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4366428172926117513, guid: c4f2be6ec434a7f459aa4b66ff7fa133, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4366428172926117513, guid: c4f2be6ec434a7f459aa4b66ff7fa133, type: 3}
       propertyPath: m_IsTrigger
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5684490648277034953, guid: c4f2be6ec434a7f459aa4b66ff7fa133, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5684490648277034953, guid: c4f2be6ec434a7f459aa4b66ff7fa133, type: 3}
       propertyPath: m_IsTrigger
@@ -42252,6 +42284,10 @@ PrefabInstance:
     - target: {fileID: 6534199533599456260, guid: c4f2be6ec434a7f459aa4b66ff7fa133, type: 3}
       propertyPath: m_SortingLayerID
       value: 1847030301
+      objectReference: {fileID: 0}
+    - target: {fileID: 6900378002116221633, guid: c4f2be6ec434a7f459aa4b66ff7fa133, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6900378002116221633, guid: c4f2be6ec434a7f459aa4b66ff7fa133, type: 3}
       propertyPath: m_IsTrigger
@@ -49591,6 +49627,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameOverPanel: {fileID: 1600407520}
   pausePanel: {fileID: 1643053491}
+  victoryPanel: {fileID: 0}
+  victoryPanelUI: {fileID: 0}
+  isFinalLevel: 0
+  victoryBonusGold: 100
+  victoryShowDelay: 2
   homeBaseSceneName: HomeScene
   mainMenuSceneName: MainMenuScene
   saveLoadUI: {fileID: 0}
@@ -51792,6 +51833,6 @@ SceneRoots:
   - {fileID: 499893834}
   - {fileID: 696089717}
   - {fileID: 1599087483}
-  - {fileID: 226289333}
   - {fileID: 547128989}
+  - {fileID: 226289333}
   - {fileID: 466953417}
