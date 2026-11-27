@@ -42,25 +42,25 @@ public class PermanentUpgradeShopUI : MonoBehaviour
     [SerializeField] private SaveSystem saveSystem;
     [SerializeField] private PlayerUpgradeState playerUpgradeState;
     [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private PlayerHealth playerHealth;
 
     [Header("Header UI")]
+    [Tooltip("Kéo GoldText của GoldHUD chính (bên dưới thanh máu) vào đây để tự cập nhật vàng ngay khi mua.")]
     [SerializeField] private TextMeshProUGUI goldDisplayText;
     [SerializeField] private Button closeButton;
+
+    [Header("Pause Blocking")]
+    [SerializeField] private GameObject pausePanel;
 
     [Header("Upgrade Items")]
     [SerializeField] private List<PermanentShopItemConfig> items = new List<PermanentShopItemConfig>();
 
     private SaveData currentSaveData;
     private StatueShopInteractable shopInteractable;
-    [Header("Pause Blocking")]
-    [SerializeField] private GameObject pausePanel;
 
     private void Awake()
     {
-        if (saveSystem == null) saveSystem = FindFirstObjectByType<SaveSystem>();
-        if (playerUpgradeState == null) playerUpgradeState = FindFirstObjectByType<PlayerUpgradeState>();
-        if (playerStats == null) playerStats = FindFirstObjectByType<PlayerStats>();
-        if (shopInteractable == null) shopInteractable = FindFirstObjectByType<StatueShopInteractable>();
+        ResolveReferences();
 
         if (closeButton != null)
         {
@@ -85,6 +85,20 @@ public class PermanentUpgradeShopUI : MonoBehaviour
         }
     }
 
+    private void ResolveReferences()
+    {
+        // Luôn ưu tiên Singleton SaveSystem đang sống (DontDestroyOnLoad) để không trỏ nhầm vào object bị hủy
+        if (SaveSystem.Instance != null)
+            saveSystem = SaveSystem.Instance;
+        else if (saveSystem == null)
+            saveSystem = FindFirstObjectByType<SaveSystem>();
+
+        if (playerUpgradeState == null) playerUpgradeState = FindFirstObjectByType<PlayerUpgradeState>();
+        if (playerStats == null) playerStats = FindFirstObjectByType<PlayerStats>();
+        if (playerHealth == null) playerHealth = FindFirstObjectByType<PlayerHealth>();
+        if (shopInteractable == null) shopInteractable = FindFirstObjectByType<StatueShopInteractable>();
+    }
+
     private void OnEnable()
     {
         RefreshUI();
@@ -92,24 +106,34 @@ public class PermanentUpgradeShopUI : MonoBehaviour
 
     public void RefreshUI()
     {
+        ResolveReferences();
         EnsureSaveDataLoaded(forceReload: true);
 
-        if (playerUpgradeState != null)
+        if (playerUpgradeState != null && playerStats != null)
         {
             playerUpgradeState.ApplySavedDataToPlayer(currentSaveData, playerStats);
         }
 
         if (goldDisplayText != null)
-            goldDisplayText.text = $" Gold: {currentSaveData.gold:N0}";
+            goldDisplayText.text = $"{currentSaveData.gold:N0}";
 
         foreach (var item in items)
         {
+            if (item == null) continue;
+
             int currentLv = GetItemLevel(item.upgradeID);
             bool isMax = currentLv >= item.maxLevel;
             int cost = GetItemCost(item, currentLv);
 
             if (item.titleText != null)
-                item.titleText.text = item.displayName;
+            {
+                string unit = (item.statType == PermanentStatType.ProjectileCountFlat) ? "" : "%";
+                float totalBonus = currentLv * item.valuePerLevel;
+
+                item.titleText.text = isMax
+                    ? $"{item.displayName} <color=#4CFF4C>(+{totalBonus:0.#}{unit})</color>"
+                    : $"{item.displayName} <color=#FFD700>(+{item.valuePerLevel:0.#}{unit}/Lv)</color>";
+            }
 
             if (item.levelText != null)
                 item.levelText.text = isMax ? $"Lv.{currentLv} (MAX)" : $"Lv.{currentLv}/{item.maxLevel}";
@@ -124,7 +148,10 @@ public class PermanentUpgradeShopUI : MonoBehaviour
 
     public void BuyUpgrade(int index)
     {
+        if (IsPauseOpen()) return;
         if (index < 0 || index >= items.Count) return;
+
+        ResolveReferences();
         EnsureSaveDataLoaded();
 
         PermanentShopItemConfig item = items[index];
@@ -154,6 +181,12 @@ public class PermanentUpgradeShopUI : MonoBehaviour
         else if (playerStats != null)
         {
             ApplyToPlayerStatsDirect(currentSaveData.permanentStats);
+        }
+
+        // Đồng bộ lại thanh máu ngay lập tức nếu vừa nâng cấp Max Health
+        if (item.statType == PermanentStatType.MaxHealthPercent && playerHealth != null)
+        {
+            playerHealth.SyncFullHealthWithStats();
         }
 
         if (saveSystem != null)
@@ -251,6 +284,7 @@ public class PermanentUpgradeShopUI : MonoBehaviour
             areaRangePct: perm.areaRangePercent
         );
     }
+
     private bool IsPauseOpen()
     {
         if (pausePanel != null && pausePanel.activeInHierarchy) return true;

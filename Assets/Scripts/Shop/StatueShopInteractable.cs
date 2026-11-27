@@ -1,12 +1,15 @@
 using UnityEngine;
+using TMPro;
 
 public class StatueShopInteractable : MonoBehaviour
 {
     [Header("UI & Prompt")]
     [SerializeField] private GameObject shopPanel;
-    [SerializeField] private GameObject interactPromptUI; // VD: chữ "[F] Nâng cấp"
+    [SerializeField] private GameObject interactPromptUI;
+    [SerializeField] private TextMeshProUGUI promptText;
+    [SerializeField] private string promptMessage = "[F] Open Upgrade Shop";
     [SerializeField] private KeyCode interactKey = KeyCode.F;
-    [SerializeField] private bool pauseGameWhenOpen = false;
+    [SerializeField] private bool pauseGameWhenOpen = true;
 
     [Header("Pause Blocking")]
     [SerializeField] private GameObject pausePanel;
@@ -14,12 +17,62 @@ public class StatueShopInteractable : MonoBehaviour
 
     private bool isPlayerInRange;
     private bool isShopOpen;
+    private bool isPromptShownByMe;
     private bool didPauseTime;
     private float previousTimeScale = 1f;
-    private CrosshairController crosshairController;
     private bool isCrosshairLockedByShop;
 
+    private CrosshairController crosshairController;
+    private PermanentUpgradeShopUI cachedShopUI;
+
     public bool IsShopOpen => isShopOpen;
+
+    private void Awake()
+    {
+        crosshairController = FindFirstObjectByType<CrosshairController>();
+
+        if (promptText == null && interactPromptUI != null)
+            promptText = interactPromptUI.GetComponentInChildren<TextMeshProUGUI>(true);
+
+        if (shopPanel != null)
+        {
+            if (shopCanvasGroup == null)
+                shopCanvasGroup = shopPanel.GetComponent<CanvasGroup>();
+
+            cachedShopUI = shopPanel.GetComponent<PermanentUpgradeShopUI>();
+        }
+    }
+
+    private void Start()
+    {
+        if (shopPanel != null) shopPanel.SetActive(false);
+        if (interactPromptUI != null) interactPromptUI.SetActive(false);
+        SetShopInteractable(false);
+    }
+
+    private void Update()
+    {
+        // Chống kẹt trạng thái nếu nút [X] trên ShopPanel tự gọi SetActive(false)
+        if (isShopOpen && (shopPanel == null || !shopPanel.activeSelf))
+        {
+            CleanupAfterShopClosed();
+        }
+
+        // Chỉ xử lý khi Player ở trong vùng tương tác hoặc Shop đang mở
+        if (!isPlayerInRange && !isShopOpen) return;
+
+        RefreshPrompt();
+
+        if (IsPauseOpen() || !isPlayerInRange) return;
+
+        if (Input.GetKeyDown(interactKey))
+        {
+            if (isShopOpen)
+                CloseShop();
+            else
+                OpenShop();
+        }
+    }
 
     public bool IsPauseOpen()
     {
@@ -40,15 +93,24 @@ public class StatueShopInteractable : MonoBehaviour
         if (interactPromptUI == null) return;
 
         bool shouldShow = isPlayerInRange && !isShopOpen && !IsPauseOpen();
-        if (interactPromptUI.activeSelf != shouldShow)
-            interactPromptUI.SetActive(shouldShow);
-    }
 
-    private void Awake()
-    {
-        crosshairController = FindFirstObjectByType<CrosshairController>();
-        if (shopCanvasGroup == null && shopPanel != null)
-            shopCanvasGroup = shopPanel.GetComponent<CanvasGroup>();
+        if (shouldShow)
+        {
+            if (promptText != null && promptText.text != promptMessage)
+                promptText.text = promptMessage;
+
+            if (!interactPromptUI.activeSelf)
+                interactPromptUI.SetActive(true);
+
+            isPromptShownByMe = true;
+        }
+        else if (isPromptShownByMe)
+        {
+            if (interactPromptUI.activeSelf)
+                interactPromptUI.SetActive(false);
+
+            isPromptShownByMe = false;
+        }
     }
 
     public void OpenShop()
@@ -58,7 +120,6 @@ public class StatueShopInteractable : MonoBehaviour
         isShopOpen = true;
         shopPanel.SetActive(true);
         SetShopInteractable(true);
-
         RefreshPrompt();
 
         if (pauseGameWhenOpen && Time.timeScale > 0f)
@@ -77,19 +138,27 @@ public class StatueShopInteractable : MonoBehaviour
             isCrosshairLockedByShop = true;
         }
 
-        PermanentUpgradeShopUI shopUI = shopPanel.GetComponent<PermanentUpgradeShopUI>();
-        if (shopUI != null)
-            shopUI.RefreshUI();
+        if (cachedShopUI == null)
+            cachedShopUI = shopPanel.GetComponent<PermanentUpgradeShopUI>();
+
+        if (cachedShopUI != null)
+            cachedShopUI.RefreshUI();
     }
 
     public void CloseShop()
     {
         if (!isShopOpen) return;
 
+        if (shopPanel != null && shopPanel.activeSelf)
+            shopPanel.SetActive(false);
+
+        CleanupAfterShopClosed();
+    }
+
+    private void CleanupAfterShopClosed()
+    {
         isShopOpen = false;
         SetShopInteractable(false);
-        if (shopPanel != null) shopPanel.SetActive(false);
-
         RefreshPrompt();
 
         if (didPauseTime)
@@ -114,38 +183,6 @@ public class StatueShopInteractable : MonoBehaviour
         }
     }
 
-    private void OnDisable()
-    {
-        if (isShopOpen)
-            CloseShop();
-
-        isPlayerInRange = false;
-        if (interactPromptUI != null && interactPromptUI.activeSelf)
-            interactPromptUI.SetActive(false);
-    }
-
-    private void Start()
-    {
-        if (shopPanel != null) shopPanel.SetActive(false);
-        if (interactPromptUI != null) interactPromptUI.SetActive(false);
-        SetShopInteractable(false);
-    }
-
-    private void Update()
-    {
-        RefreshPrompt();
-
-        if (IsPauseOpen() || !isPlayerInRange) return;
-
-        if (Input.GetKeyDown(interactKey))
-        {
-            if (isShopOpen)
-                CloseShop();
-            else
-                OpenShop();
-        }
-    }
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
@@ -159,9 +196,18 @@ public class StatueShopInteractable : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         isPlayerInRange = false;
-        RefreshPrompt();
-
         if (isShopOpen)
             CloseShop();
+        else
+            RefreshPrompt();
+    }
+
+    private void OnDisable()
+    {
+        isPlayerInRange = false;
+        if (isShopOpen)
+            CloseShop();
+        else
+            RefreshPrompt();
     }
 }
