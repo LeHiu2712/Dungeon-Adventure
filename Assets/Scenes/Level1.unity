@@ -1559,6 +1559,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF Props - Altar 01
       objectReference: {fileID: 0}
+    - target: {fileID: 1605644877053889582, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
+      propertyPath: m_TagString
+      value: Finish
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2595,6 +2599,10 @@ PrefabInstance:
     - target: {fileID: 1605644877053889582, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
       propertyPath: m_Name
       value: PF Props - Altar 01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1605644877053889582, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
+      propertyPath: m_TagString
+      value: Respawn
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -42902,7 +42910,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1518036989
 MonoBehaviour:
   m_ObjectHideFlags: 0

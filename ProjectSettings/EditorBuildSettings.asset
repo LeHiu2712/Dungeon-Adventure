@@ -15,9 +15,6 @@ EditorBuildSettings:
     path: Assets/Scenes/HomeScene.unity
     guid: 298ea153839bbde49b0e77b258f21d73
   - enabled: 1
-    path: Assets/Scenes/Level11.unity
-    guid: 152d34a1de06a4796a755107579da658
-  - enabled: 1
     path: Assets/Scenes/Level1.unity
     guid: 1d4164e9776e0aa489547aad70b4b02a
   - enabled: 1
