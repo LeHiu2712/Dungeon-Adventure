@@ -12,6 +12,11 @@ public class EnemyHealth : MonoBehaviour, IEnemyScalable
     [Header("UI Settings")]
     [SerializeField] private EnemyHealthBar healthBar; // Kéo HealthBarCanvas vào đây
 
+    [Header("Audio Settings")]
+    [SerializeField] private EnemyHitSfx enemyHitSfx; // Có thể kéo tay hoặc tự lấy trong Awake
+     public AudioSource sfxSource;
+    public AudioClip[] hitClips;
+
     private int baseMaxHealth;
     private int baseExpReward;
     private int baseGoldReward;
@@ -43,6 +48,16 @@ public class EnemyHealth : MonoBehaviour, IEnemyScalable
         }
 
         hitFlash = GetComponent<HitFlashEffect>();
+
+        if (enemyHitSfx == null)
+        {
+            enemyHitSfx = GetComponent<EnemyHitSfx>();
+        }
+
+        if (enemyHitSfx == null)
+        {
+            enemyHitSfx = GetComponentInChildren<EnemyHitSfx>();
+        }
     }
 
     public void SetSpawner(EnemySpawner spawner)
@@ -81,6 +96,12 @@ public class EnemyHealth : MonoBehaviour, IEnemyScalable
         if (hitFlash != null)
         {
             hitFlash.TriggerFlash();
+        }
+
+        // Phát âm thanh trúng đòn (từ AudioSource của Enemy hoặc Manager)
+        if (enemyHitSfx != null)
+        {
+            enemyHitSfx.PlayHitSound();
         }
 
         // Hiển thị con số sát thương nhảy lên tại vị trí của Enemy/Boss
