@@ -557,7 +557,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7882b81693cbf8459ebdaad87d90666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCombat
-  attackDamage: 25
+  attackDamage: 15
   animator: {fileID: 2244215811733546890}
   attackCooldown: 1.5
   attackDurationFallback: 0.6

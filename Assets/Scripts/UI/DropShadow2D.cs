@@ -35,6 +35,7 @@ public class DropShadow2D : MonoBehaviour
     [SerializeField] private float colliderRadiusMultiplier = 1.25f;
     [Min(0.01f)]
     [SerializeField] private float manualColliderRadius = 0.25f;
+    private Sprite lastSprite;
 
     private Transform shadowTransform;
     private SpriteRenderer shadowRenderer;
@@ -213,7 +214,12 @@ public class DropShadow2D : MonoBehaviour
     {
         if (shadowTransform == null) return;
 
-        // Giữ bóng không bị lật ngược méo hình nếu object cha lật trái/phải (localScale.x = -1)
+        if (autoFitToSprite && targetRenderer != null && targetRenderer.sprite != lastSprite)
+        {
+            lastSprite = targetRenderer.sprite;
+            RecalculateShadowTransform();
+        }
+
         float signX = transform.localScale.x < 0f ? -1f : 1f;
         Vector3 s = shadowTransform.localScale;
         s.x = Mathf.Abs(s.x) * signX;

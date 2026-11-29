@@ -225,7 +225,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 64
@@ -280,12 +280,12 @@ TextureImporter:
       name: Boss_01_0
       rect:
         serializedVersion: 2
-        x: 46
-        y: 930
-        width: 36
-        height: 50
+        x: 47
+        y: 931
+        width: 34
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -302,12 +302,12 @@ TextureImporter:
       name: Boss_01_1
       rect:
         serializedVersion: 2
-        x: 174
-        y: 930
-        width: 36
-        height: 50
+        x: 175
+        y: 931
+        width: 34
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -324,12 +324,12 @@ TextureImporter:
       name: Boss_01_2
       rect:
         serializedVersion: 2
-        x: 302
-        y: 929
-        width: 37
-        height: 51
+        x: 303
+        y: 930
+        width: 35
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -346,12 +346,12 @@ TextureImporter:
       name: Boss_01_3
       rect:
         serializedVersion: 2
-        x: 429
-        y: 928
-        width: 37
-        height: 51
+        x: 430
+        y: 929
+        width: 35
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -368,12 +368,12 @@ TextureImporter:
       name: Boss_01_4
       rect:
         serializedVersion: 2
-        x: 558
-        y: 929
-        width: 37
-        height: 51
+        x: 559
+        y: 930
+        width: 35
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -390,12 +390,12 @@ TextureImporter:
       name: Boss_01_5
       rect:
         serializedVersion: 2
-        x: 686
-        y: 930
-        width: 37
-        height: 50
+        x: 687
+        y: 931
+        width: 35
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -412,12 +412,12 @@ TextureImporter:
       name: Boss_01_6
       rect:
         serializedVersion: 2
-        x: 814
-        y: 929
-        width: 37
-        height: 51
+        x: 815
+        y: 930
+        width: 35
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -434,12 +434,12 @@ TextureImporter:
       name: Boss_01_7
       rect:
         serializedVersion: 2
-        x: 942
-        y: 928
-        width: 37
-        height: 51
+        x: 943
+        y: 929
+        width: 35
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -456,12 +456,12 @@ TextureImporter:
       name: Boss_01_8
       rect:
         serializedVersion: 2
-        x: 1070
-        y: 929
-        width: 37
-        height: 51
+        x: 1071
+        y: 930
+        width: 35
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -478,12 +478,12 @@ TextureImporter:
       name: Boss_01_9
       rect:
         serializedVersion: 2
-        x: 25
-        y: 800
-        width: 51
-        height: 51
+        x: 26
+        y: 801
+        width: 70
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -500,12 +500,12 @@ TextureImporter:
       name: Boss_01_10
       rect:
         serializedVersion: 2
-        x: 159
-        y: 801
-        width: 46
-        height: 49
+        x: 160
+        y: 802
+        width: 70
+        height: 47
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -523,11 +523,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 285
-        y: 802
-        width: 48
-        height: 49
+        y: 803
+        width: 70
+        height: 47
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -544,12 +544,12 @@ TextureImporter:
       name: Boss_01_12
       rect:
         serializedVersion: 2
-        x: 413
-        y: 802
-        width: 50
-        height: 49
+        x: 415
+        y: 803
+        width: 70
+        height: 47
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -567,11 +567,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 540
-        y: 801
-        width: 52
-        height: 50
+        y: 802
+        width: 70
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -588,12 +588,12 @@ TextureImporter:
       name: Boss_01_14
       rect:
         serializedVersion: 2
-        x: 667
-        y: 801
-        width: 55
-        height: 49
+        x: 670
+        y: 802
+        width: 70
+        height: 47
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -610,12 +610,12 @@ TextureImporter:
       name: Boss_01_15
       rect:
         serializedVersion: 2
-        x: 794
-        y: 801
-        width: 54
-        height: 50
+        x: 795
+        y: 802
+        width: 70
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -632,12 +632,12 @@ TextureImporter:
       name: Boss_01_16
       rect:
         serializedVersion: 2
-        x: 923
-        y: 801
-        width: 52
-        height: 50
+        x: 924
+        y: 799
+        width: 70
+        height: 51
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -655,11 +655,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1055
-        y: 801
-        width: 47
-        height: 50
+        y: 802
+        width: 60
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -676,12 +676,12 @@ TextureImporter:
       name: Boss_01_18
       rect:
         serializedVersion: 2
-        x: 46
-        y: 671
-        width: 36
-        height: 53
+        x: 47
+        y: 672
+        width: 34
+        height: 51
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -698,12 +698,12 @@ TextureImporter:
       name: Boss_01_19
       rect:
         serializedVersion: 2
-        x: 174
-        y: 671
-        width: 36
-        height: 53
+        x: 175
+        y: 672
+        width: 34
+        height: 51
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -720,12 +720,12 @@ TextureImporter:
       name: Boss_01_20
       rect:
         serializedVersion: 2
-        x: 302
-        y: 672
-        width: 37
-        height: 52
+        x: 303
+        y: 673
+        width: 35
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -742,12 +742,12 @@ TextureImporter:
       name: Boss_01_21
       rect:
         serializedVersion: 2
-        x: 430
-        y: 672
-        width: 37
-        height: 51
+        x: 431
+        y: 673
+        width: 35
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -764,12 +764,12 @@ TextureImporter:
       name: Boss_01_22
       rect:
         serializedVersion: 2
-        x: 558
-        y: 671
-        width: 37
-        height: 53
+        x: 559
+        y: 673
+        width: 35
+        height: 51
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -786,12 +786,12 @@ TextureImporter:
       name: Boss_01_23
       rect:
         serializedVersion: 2
-        x: 686
-        y: 671
-        width: 37
-        height: 53
+        x: 687
+        y: 672
+        width: 35
+        height: 51
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -808,12 +808,12 @@ TextureImporter:
       name: Boss_01_24
       rect:
         serializedVersion: 2
-        x: 814
-        y: 672
-        width: 37
-        height: 52
+        x: 815
+        y: 673
+        width: 35
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -830,12 +830,12 @@ TextureImporter:
       name: Boss_01_25
       rect:
         serializedVersion: 2
-        x: 941
-        y: 670
-        width: 37
-        height: 53
+        x: 942
+        y: 671
+        width: 35
+        height: 51
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -852,12 +852,12 @@ TextureImporter:
       name: Boss_01_26
       rect:
         serializedVersion: 2
-        x: 1070
-        y: 671
-        width: 37
-        height: 53
+        x: 1055
+        y: 670
+        width: 70
+        height: 51
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -874,12 +874,12 @@ TextureImporter:
       name: Boss_01_27
       rect:
         serializedVersion: 2
-        x: 52
-        y: 544
-        width: 51
-        height: 51
+        x: 26
+        y: 545
+        width: 70
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -896,12 +896,12 @@ TextureImporter:
       name: Boss_01_28
       rect:
         serializedVersion: 2
-        x: 179
-        y: 545
-        width: 46
-        height: 49
+        x: 160
+        y: 546
+        width: 70
+        height: 47
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -918,12 +918,12 @@ TextureImporter:
       name: Boss_01_29
       rect:
         serializedVersion: 2
-        x: 308
-        y: 546
-        width: 48
-        height: 49
+        x: 285
+        y: 547
+        width: 70
+        height: 47
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -940,12 +940,12 @@ TextureImporter:
       name: Boss_01_30
       rect:
         serializedVersion: 2
-        x: 434
-        y: 546
-        width: 50
-        height: 49
+        x: 415
+        y: 547
+        width: 70
+        height: 47
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -962,12 +962,12 @@ TextureImporter:
       name: Boss_01_31
       rect:
         serializedVersion: 2
-        x: 561
-        y: 545
-        width: 52
-        height: 50
+        x: 540
+        y: 546
+        width: 70
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -984,12 +984,12 @@ TextureImporter:
       name: Boss_01_32
       rect:
         serializedVersion: 2
-        x: 687
-        y: 545
-        width: 55
-        height: 49
+        x: 670
+        y: 546
+        width: 70
+        height: 47
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1006,12 +1006,12 @@ TextureImporter:
       name: Boss_01_33
       rect:
         serializedVersion: 2
-        x: 817
+        x: 800
         y: 545
-        width: 54
+        width: 70
         height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1028,12 +1028,12 @@ TextureImporter:
       name: Boss_01_34
       rect:
         serializedVersion: 2
-        x: 946
-        y: 545
-        width: 52
-        height: 50
+        x: 925
+        y: 546
+        width: 70
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1050,12 +1050,12 @@ TextureImporter:
       name: Boss_01_35
       rect:
         serializedVersion: 2
-        x: 1075
+        x: 1055
         y: 545
-        width: 47
-        height: 50
+        width: 70
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1072,12 +1072,12 @@ TextureImporter:
       name: Boss_01_36
       rect:
         serializedVersion: 2
-        x: 47
-        y: 417
-        width: 34
-        height: 50
+        x: 45
+        y: 418
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1094,12 +1094,12 @@ TextureImporter:
       name: Boss_01_37
       rect:
         serializedVersion: 2
-        x: 164
-        y: 416
-        width: 44
-        height: 50
+        x: 165
+        y: 417
+        width: 55
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1116,12 +1116,12 @@ TextureImporter:
       name: Boss_01_38
       rect:
         serializedVersion: 2
-        x: 297
-        y: 416
-        width: 38
-        height: 50
+        x: 295
+        y: 417
+        width: 45
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1138,12 +1138,12 @@ TextureImporter:
       name: Boss_01_39
       rect:
         serializedVersion: 2
-        x: 420
-        y: 416
-        width: 47
-        height: 51
+        x: 410
+        y: 417
+        width: 80
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1160,12 +1160,12 @@ TextureImporter:
       name: Boss_01_40
       rect:
         serializedVersion: 2
-        x: 561
-        y: 416
-        width: 40
-        height: 66
+        x: 540
+        y: 415
+        width: 80
+        height: 65
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1182,12 +1182,12 @@ TextureImporter:
       name: Boss_01_41
       rect:
         serializedVersion: 2
-        x: 689
-        y: 416
-        width: 62
-        height: 51
+        x: 665
+        y: 418
+        width: 85
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1205,11 +1205,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 25
-        y: 288
-        width: 51
-        height: 51
+        y: 289
+        width: 75
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1226,12 +1226,12 @@ TextureImporter:
       name: Boss_01_43
       rect:
         serializedVersion: 2
-        x: 156
-        y: 280
-        width: 47
-        height: 57
+        x: 155
+        y: 281
+        width: 70
+        height: 55
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1248,12 +1248,12 @@ TextureImporter:
       name: Boss_01_44
       rect:
         serializedVersion: 2
-        x: 305
-        y: 280
-        width: 31
-        height: 59
+        x: 306
+        y: 281
+        width: 29
+        height: 57
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1270,12 +1270,12 @@ TextureImporter:
       name: Boss_01_45
       rect:
         serializedVersion: 2
-        x: 406
-        y: 284
-        width: 57
-        height: 55
+        x: 405
+        y: 285
+        width: 75
+        height: 53
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1292,12 +1292,12 @@ TextureImporter:
       name: Boss_01_46
       rect:
         serializedVersion: 2
-        x: 522
-        y: 287
-        width: 68
-        height: 52
+        x: 525
+        y: 288
+        width: 85
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1315,11 +1315,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 655
-        y: 287
-        width: 63
-        height: 52
+        y: 288
+        width: 85
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1336,12 +1336,12 @@ TextureImporter:
       name: Boss_01_48
       rect:
         serializedVersion: 2
-        x: 42
-        y: 159
+        x: 43
+        y: 160
         width: 40
-        height: 53
+        height: 51
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1358,12 +1358,12 @@ TextureImporter:
       name: Boss_01_49
       rect:
         serializedVersion: 2
-        x: 164
-        y: 159
-        width: 44
-        height: 53
+        x: 165
+        y: 160
+        width: 55
+        height: 51
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1380,12 +1380,12 @@ TextureImporter:
       name: Boss_01_50
       rect:
         serializedVersion: 2
-        x: 293
-        y: 159
-        width: 43
-        height: 51
+        x: 295
+        y: 160
+        width: 45
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1402,12 +1402,12 @@ TextureImporter:
       name: Boss_01_51
       rect:
         serializedVersion: 2
-        x: 423
-        y: 160
-        width: 44
-        height: 51
+        x: 425
+        y: 161
+        width: 50
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1424,12 +1424,12 @@ TextureImporter:
       name: Boss_01_52
       rect:
         serializedVersion: 2
-        x: 563
-        y: 147
-        width: 38
-        height: 65
+        x: 545
+        y: 150
+        width: 65
+        height: 75
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1446,12 +1446,12 @@ TextureImporter:
       name: Boss_01_53
       rect:
         serializedVersion: 2
-        x: 690
-        y: 160
-        width: 61
-        height: 52
+        x: 665
+        y: 161
+        width: 85
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1468,12 +1468,12 @@ TextureImporter:
       name: Boss_01_54
       rect:
         serializedVersion: 2
-        x: 52
-        y: 32
-        width: 51
-        height: 51
+        x: 30
+        y: 33
+        width: 75
+        height: 49
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1490,12 +1490,12 @@ TextureImporter:
       name: Boss_01_55
       rect:
         serializedVersion: 2
-        x: 181
-        y: 24
-        width: 47
-        height: 57
+        x: 155
+        y: 26
+        width: 75
+        height: 55
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1512,12 +1512,12 @@ TextureImporter:
       name: Boss_01_56
       rect:
         serializedVersion: 2
-        x: 305
-        y: 24
-        width: 31
-        height: 59
+        x: 306
+        y: 25
+        width: 29
+        height: 57
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1534,12 +1534,12 @@ TextureImporter:
       name: Boss_01_57
       rect:
         serializedVersion: 2
-        x: 434
-        y: 28
-        width: 57
-        height: 55
+        x: 415
+        y: 29
+        width: 75
+        height: 53
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1556,12 +1556,12 @@ TextureImporter:
       name: Boss_01_58
       rect:
         serializedVersion: 2
-        x: 563
-        y: 31
-        width: 68
-        height: 52
+        x: 540
+        y: 32
+        width: 90
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1578,12 +1578,12 @@ TextureImporter:
       name: Boss_01_59
       rect:
         serializedVersion: 2
-        x: 691
-        y: 31
-        width: 63
-        height: 52
+        x: 665
+        y: 32
+        width: 85
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1600,7 +1600,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 258677fe228bad347a46ae1c2d774162
     internalID: 0
     vertices: []
     indices: 
@@ -1608,7 +1608,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":4.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":20.0,"y":45.0},"gridSpritePadding":{"x":64.0,"y":64.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":1,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Boss_01_0: 5654359286615832750
       Boss_01_1: -4403124732352986552

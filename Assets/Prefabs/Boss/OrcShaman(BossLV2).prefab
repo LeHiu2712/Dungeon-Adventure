@@ -417,7 +417,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5675087374623373341}
   - component: {fileID: 2241034557044993665}
-  - component: {fileID: 2046112246757783822}
   - component: {fileID: 8498618510708762043}
   - component: {fileID: 6941020451062664524}
   - component: {fileID: 4649482278561514985}
@@ -425,6 +424,7 @@ GameObject:
   - component: {fileID: -2173676430248414049}
   - component: {fileID: 2371299315985156686}
   - component: {fileID: 4623157791777624837}
+  - component: {fileID: 1785122787643923485}
   m_Layer: 10
   m_Name: OrcShaman(BossLV2)
   m_TagString: Boss
@@ -495,7 +495,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1639298371
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 4408406346810168619, guid: ccc3233840e3c45e1bccbf0b14858d4b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -507,34 +507,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &2046112246757783822
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7825360178854800978}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7882b81693cbf8459ebdaad87d90666, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombat
-  attackDamage: 75
-  animator: {fileID: 2371299315985156686}
-  attackCooldown: 1.5
-  attackDurationFallback: 0.6
-  attackOnColliderTouch: 1
-  useProximityAttack: 0
-  attackRange: 1.5
-  hitboxOrigin: {fileID: 0}
-  hitboxSize: {x: 1.2, y: 1}
-  downOffset: {x: 0, y: -0.8}
-  upOffset: {x: 0, y: 0.8}
-  leftOffset: {x: -0.9, y: 0}
-  rightOffset: {x: 0.9, y: 0}
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!114 &8498618510708762043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -613,11 +585,11 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -707,3 +679,24 @@ MonoBehaviour:
   autoSizeCollider: 1
   colliderRadiusMultiplier: 1.25
   manualColliderRadius: 0.25
+--- !u!114 &1785122787643923485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7825360178854800978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 136652fb7d08ad049b6e2e6f3bb9d04b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
+  attackDamage: 1
+  attackCooldown: 1.5
+  attackRange: 7
+  maxAttackDuration: 2
+  projectilePrefab: {fileID: 2435520883664800580, guid: f3d63a0e6e5d0334ea5a796546493aca, type: 3}
+  firePoint: {fileID: 0}
+  projectileSpeed: 10
+  spawnOffset: 0.5
+  animator: {fileID: 0}

@@ -112,6 +112,7 @@ public class EnemyCombat : MonoBehaviour
 
     public void TryStartAttack(Transform target)
     {
+        Debug.Log("attack");
         if (isAttacking || Time.time < lastAttackTime + attackCooldown) return;
 
         lastAttackTime = Time.time;
