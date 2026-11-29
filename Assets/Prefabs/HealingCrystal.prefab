@@ -223,3 +223,9 @@ MonoBehaviour:
   positionOffset: {x: 0, y: 0.04}
   shadowSortingLayer: Characters
   shadowOrderInLayer: -5
+  shadowLayerName: DropShadow
+  enableCollider: 1
+  isTriggerCollider: 0
+  autoSizeCollider: 1
+  colliderRadiusMultiplier: 1.25
+  manualColliderRadius: 0.25
