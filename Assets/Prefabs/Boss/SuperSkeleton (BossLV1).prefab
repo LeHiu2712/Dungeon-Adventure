@@ -426,7 +426,7 @@ GameObject:
   - component: {fileID: -6313266387011987351}
   - component: {fileID: -2173676430248414049}
   m_Layer: 10
-  m_Name: SuperSkeleton (BossTest)
+  m_Name: SuperSkeleton (BossLV1)
   m_TagString: Boss
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -442,7 +442,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 9112909860761872686}
@@ -544,6 +544,19 @@ MonoBehaviour:
   attackDamage: 75
   animator: {fileID: 2244215811733546890}
   attackCooldown: 1.5
+  attackDurationFallback: 0.6
+  attackOnColliderTouch: 1
+  useProximityAttack: 0
+  attackRange: 1.5
+  hitboxOrigin: {fileID: 0}
+  hitboxSize: {x: 1.2, y: 1}
+  downOffset: {x: 0, y: -0.8}
+  upOffset: {x: 0, y: 0.8}
+  leftOffset: {x: -0.9, y: 0}
+  rightOffset: {x: 0.9, y: 0}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &8498618510708762043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -559,6 +572,12 @@ MonoBehaviour:
   moveSpeed: 2
   stopDistance: 0
   animator: {fileID: 2244215811733546890}
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  lineOfSightRadius: 0.3
+  repathInterval: 0.3
+  waypointReachDistance: 0.25
 --- !u!50 &6941020451062664524
 Rigidbody2D:
   serializedVersion: 5
@@ -666,6 +685,12 @@ MonoBehaviour:
   positionOffset: {x: 0, y: 0.04}
   shadowSortingLayer: Characters
   shadowOrderInLayer: -5
+  shadowLayerName: DropShadow
+  enableCollider: 1
+  isTriggerCollider: 0
+  autoSizeCollider: 1
+  colliderRadiusMultiplier: 1.25
+  manualColliderRadius: 0.25
 --- !u!114 &-2173676430248414049
 MonoBehaviour:
   m_ObjectHideFlags: 0

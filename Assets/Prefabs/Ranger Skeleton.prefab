@@ -375,6 +375,9 @@ MonoBehaviour:
   expReward: 20
   goldReward: 2
   healthBar: {fileID: 8735217810897356304}
+  enemyHitSfx: {fileID: 0}
+  sfxSource: {fileID: 0}
+  hitClips: []
 --- !u!114 &8413124328273212187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -390,6 +393,12 @@ MonoBehaviour:
   moveSpeed: 2
   stopDistance: 5
   animator: {fileID: 4493928542555513172}
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  lineOfSightRadius: 0.3
+  repathInterval: 0.3
+  waypointReachDistance: 0.25
 --- !u!50 &4058117017971903190
 Rigidbody2D:
   serializedVersion: 5
@@ -632,6 +641,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitSfx
   sfxSource: {fileID: 0}
   hitClips: []
+  volume: 1
   minPitch: 0.92
   maxPitch: 1.08
   minSoundInterval: 0.05

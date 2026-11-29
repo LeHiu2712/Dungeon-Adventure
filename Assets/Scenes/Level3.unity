@@ -41935,7 +41935,7 @@ MonoBehaviour:
   expBonusPerTier: 0.1
   goldBonusPerTier: 0.1
   enableTimedBoss: 1
-  bossPrefab: {fileID: 7825360178854800978, guid: 7614649a78b8149669bccbf32944c1f0, type: 3}
+  bossPrefab: {fileID: 7825360178854800978, guid: 7078a4c2738454b2babcc00070f7e56c, type: 3}
   bossSpawnTime: 5
   applyScalingToBoss: 0
   bossFightBatchMultiplier: 0.5
@@ -41985,6 +41985,7 @@ GameObject:
   - component: {fileID: 1371559532}
   - component: {fileID: 1371559531}
   - component: {fileID: 1371559530}
+  - component: {fileID: 1371559537}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -42153,6 +42154,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1371559537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1371559528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3e932da8f5814035a961cd9b64e8da4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pathfinding2D
+  cellSize: 1
+  obstacleCheckRadius: 0.4
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  maxIterations: 400
 --- !u!1 &1382318387
 GameObject:
   m_ObjectHideFlags: 0

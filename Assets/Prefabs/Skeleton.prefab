@@ -589,6 +589,9 @@ MonoBehaviour:
   expReward: 20
   goldReward: 2
   healthBar: {fileID: 119230506309563510}
+  enemyHitSfx: {fileID: 0}
+  sfxSource: {fileID: 0}
+  hitClips: []
 --- !u!114 &8498618510708762043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -604,6 +607,12 @@ MonoBehaviour:
   moveSpeed: 2
   stopDistance: 0
   animator: {fileID: 2244215811733546890}
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  lineOfSightRadius: 0.3
+  repathInterval: 0.3
+  waypointReachDistance: 0.25
 --- !u!50 &6941020451062664524
 Rigidbody2D:
   serializedVersion: 5
@@ -711,6 +720,12 @@ MonoBehaviour:
   positionOffset: {x: 0, y: 0.04}
   shadowSortingLayer: Characters
   shadowOrderInLayer: -5
+  shadowLayerName: DropShadow
+  enableCollider: 1
+  isTriggerCollider: 0
+  autoSizeCollider: 1
+  colliderRadiusMultiplier: 1.25
+  manualColliderRadius: 0.25
 --- !u!114 &2973405214086899950
 MonoBehaviour:
   m_ObjectHideFlags: 0

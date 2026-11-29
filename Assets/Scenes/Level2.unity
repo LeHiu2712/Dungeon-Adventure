@@ -39182,7 +39182,7 @@ MonoBehaviour:
   expBonusPerTier: 0.1
   goldBonusPerTier: 0.1
   enableTimedBoss: 1
-  bossPrefab: {fileID: 7825360178854800978, guid: 7614649a78b8149669bccbf32944c1f0, type: 3}
+  bossPrefab: {fileID: 1184839463338892182, guid: 6cf697414ca923d4b846b09d5344c848, type: 3}
   bossSpawnTime: 5
   applyScalingToBoss: 0
   bossFightBatchMultiplier: 0.5
