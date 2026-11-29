@@ -14,7 +14,7 @@ public class PlayerClickAttack : MonoBehaviour
     [SerializeField] private float bulletSpeedScaling = 0.5f;
 
     [Header("Audio Settings")]
-    [SerializeField] private GunController gunController;
+    private GunController gunController;
 
     private PlayerStats stats;
     private float lastAttackTime;
