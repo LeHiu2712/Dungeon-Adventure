@@ -423,8 +423,8 @@ GameObject:
   - component: {fileID: -4468136118192020690}
   - component: {fileID: -2173676430248414049}
   - component: {fileID: 2371299315985156686}
-  - component: {fileID: 4623157791777624837}
   - component: {fileID: 1785122787643923485}
+  - component: {fileID: 2775243851647645114}
   m_Layer: 10
   m_Name: OrcShaman(BossLV2)
   m_TagString: Boss
@@ -653,7 +653,28 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &4623157791777624837
+--- !u!114 &1785122787643923485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7825360178854800978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 136652fb7d08ad049b6e2e6f3bb9d04b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
+  attackDamage: 1
+  attackCooldown: 1.5
+  attackRange: 15
+  maxAttackDuration: 2
+  projectilePrefab: {fileID: 2435520883664800580, guid: f3d63a0e6e5d0334ea5a796546493aca, type: 3}
+  firePoint: {fileID: 0}
+  projectileSpeed: 10
+  spawnOffset: 0.5
+  animator: {fileID: 2371299315985156686}
+--- !u!114 &2775243851647645114
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -679,24 +700,3 @@ MonoBehaviour:
   autoSizeCollider: 1
   colliderRadiusMultiplier: 1.25
   manualColliderRadius: 0.25
---- !u!114 &1785122787643923485
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7825360178854800978}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 136652fb7d08ad049b6e2e6f3bb9d04b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
-  attackDamage: 1
-  attackCooldown: 1.5
-  attackRange: 7
-  maxAttackDuration: 2
-  projectilePrefab: {fileID: 2435520883664800580, guid: f3d63a0e6e5d0334ea5a796546493aca, type: 3}
-  firePoint: {fileID: 0}
-  projectileSpeed: 10
-  spawnOffset: 0.5
-  animator: {fileID: 0}

@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 8525605020192247464}
   - component: {fileID: 938008855283136491}
   - component: {fileID: 8735217810897356304}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: HealthBarCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -263,7 +263,8 @@ GameObject:
   - component: {fileID: 631167968334729325}
   - component: {fileID: 1618847623696552160}
   - component: {fileID: -1031060062025420595}
-  m_Layer: 0
+  - component: {fileID: 1698440023826371042}
+  m_Layer: 7
   m_Name: Ranger Skeleton
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -645,6 +646,32 @@ MonoBehaviour:
   minPitch: 0.92
   maxPitch: 1.08
   minSoundInterval: 0.05
+--- !u!114 &1698440023826371042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6685870148314717546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04dc853bfc0ee42e382511d3e7f639ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropShadow2D
+  customShadowSprite: {fileID: 0}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.45}
+  autoFitToSprite: 1
+  widthMultiplier: 0.85
+  heightMultiplier: 0.32
+  positionOffset: {x: 0, y: 0.04}
+  shadowSortingLayer: Characters
+  shadowOrderInLayer: -5
+  shadowLayerName: DropShadow
+  enableCollider: 1
+  isTriggerCollider: 0
+  autoSizeCollider: 1
+  colliderRadiusMultiplier: 1.25
+  manualColliderRadius: 0.25
 --- !u!1 &7222028536168221400
 GameObject:
   m_ObjectHideFlags: 0
