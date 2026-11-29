@@ -40868,7 +40868,7 @@ MonoBehaviour:
   expBonusPerTier: 0.1
   goldBonusPerTier: 0.1
   enableTimedBoss: 1
-  bossPrefab: {fileID: 7825360178854800978, guid: 7614649a78b8149669bccbf32944c1f0, type: 3}
+  bossPrefab: {fileID: 5236170980025766678, guid: 19438e4e223b9c144b29e576c6f1eb68, type: 3}
   bossSpawnTime: 5
   applyScalingToBoss: 0
   bossFightBatchMultiplier: 0.5
@@ -48508,7 +48508,6 @@ MonoBehaviour:
   evenCenterHalfAngle: 1.5
   outerSpreadStep: 7
   bulletSpeedScaling: 0.5
-  gunController: {fileID: 0}
 --- !u!114 &1447481325
 MonoBehaviour:
   m_ObjectHideFlags: 0

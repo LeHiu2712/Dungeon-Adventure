@@ -163,497 +163,475 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Boss_02_walk_0
+      name: Dracula_walk_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 194
-        width: 64
-        height: 64
+        y: 201
+        width: 65
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7ee4d7dbd8901e080800000000000000
-      internalID: -9160029662720733465
+      spriteID: 9539466d7cc46dc489403b057b740ad0
+      internalID: -576158483
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_1
+      name: Dracula_walk_1
       rect:
         serializedVersion: 2
         x: 64
-        y: 194
+        y: 202
         width: 64
-        height: 64
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f7de4204ea8488960800000000000000
-      internalID: 7604407884052753791
+      spriteID: 88644accf25b04c44a820273320e9452
+      internalID: 1852656272
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_2
+      name: Dracula_walk_2
       rect:
         serializedVersion: 2
-        x: 128
-        y: 194
-        width: 64
-        height: 64
+        x: 129
+        y: 203
+        width: 63
+        height: 55
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8cde0cb272fecab50800000000000000
-      internalID: 6605917704962502088
+      spriteID: 92ee555452734e14c9acaea7c539f73f
+      internalID: 1489826848
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_3
+      name: Dracula_walk_3
       rect:
         serializedVersion: 2
-        x: 192
-        y: 194
-        width: 64
-        height: 64
+        x: 193
+        y: 202
+        width: 63
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: db5e155b4a1f52a40800000000000000
-      internalID: 5342942222663935421
+      spriteID: be5da61f7d77329429a16c5f5dfdc365
+      internalID: -375986793
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_4
+      name: Dracula_walk_4
       rect:
         serializedVersion: 2
         x: 256
-        y: 194
+        y: 202
         width: 64
-        height: 64
+        height: 52
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3ae5b97935e1b9a20800000000000000
-      internalID: 3070080915357785763
+      spriteID: d6f22dce9adecef44bef7f8561f1807a
+      internalID: -1876796526
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_5
+      name: Dracula_walk_5
       rect:
         serializedVersion: 2
         x: 320
-        y: 194
+        y: 202
         width: 64
-        height: 64
+        height: 52
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 15deef08ac0459a00800000000000000
-      internalID: 762586950400929105
+      spriteID: 1147b58d2b8d747418c4c8398bcbd68d
+      internalID: -1912812542
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_6
+      name: Dracula_walk_6
       rect:
         serializedVersion: 2
-        x: 384
-        y: 194
-        width: 64
-        height: 64
+        x: 385
+        y: 202
+        width: 63
+        height: 52
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4cf28eb0420a00740800000000000000
-      internalID: 5116265253371916228
+      spriteID: 691d162edfae5054d8a808bcec1d1430
+      internalID: -897475508
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_7
+      name: Dracula_walk_7
       rect:
         serializedVersion: 2
         x: 448
-        y: 194
+        y: 202
         width: 64
-        height: 64
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 77ce4a74769634610800000000000000
-      internalID: 1604241784578567287
+      spriteID: d6a50d9b3a113d14e98928a5003a778d
+      internalID: -908429044
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_8
+      name: Dracula_walk_8
       rect:
         serializedVersion: 2
-        x: 512
-        y: 194
+        x: 513
+        y: 202
         width: 64
-        height: 64
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 244c4b98e832997f0800000000000000
-      internalID: -605413579801967550
+      spriteID: db60f070189804f499a53c1c75763aee
+      internalID: -1603688070
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_9
+      name: Dracula_walk_9
       rect:
         serializedVersion: 2
         x: 0
-        y: 130
-        width: 64
-        height: 64
+        y: 140
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7576ca44b056b4b90800000000000000
-      internalID: -7256595275506227369
+      spriteID: 489084c769edb22408e6edf44375c8c1
+      internalID: -1085883962
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_10
+      name: Dracula_walk_10
       rect:
         serializedVersion: 2
         x: 64
-        y: 130
-        width: 64
-        height: 64
+        y: 140
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b008b7eb89a0531d0800000000000000
-      internalID: -3371777094869876725
+      spriteID: 1a415a6058072844baa7b22f535fdf30
+      internalID: 968524018
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_11
+      name: Dracula_walk_11
       rect:
         serializedVersion: 2
         x: 128
-        y: 130
-        width: 64
-        height: 64
+        y: 140
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c53f8b39b103a07b0800000000000000
-      internalID: -5257336720001010852
+      spriteID: 2a6b66fdda426524693e68858162c0c4
+      internalID: -2029845759
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_12
+      name: Dracula_walk_12
       rect:
         serializedVersion: 2
         x: 192
-        y: 130
-        width: 64
-        height: 64
+        y: 140
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 632ea2769b3d85070800000000000000
-      internalID: 8095453123451740726
+      spriteID: 94a7e5da49b87b7458ddd05643b554c7
+      internalID: 187576636
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_13
+      name: Dracula_walk_13
       rect:
         serializedVersion: 2
-        x: 256
-        y: 130
-        width: 64
-        height: 64
+        x: 258
+        y: 140
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a3904573d262f9c0800000000000000
-      internalID: -3894942067377269848
+      spriteID: a0c96c4a28daf3a40ab17a98985a9122
+      internalID: 318528681
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_14
+      name: Dracula_walk_14
       rect:
         serializedVersion: 2
-        x: 320
-        y: 130
-        width: 64
-        height: 64
+        x: 323
+        y: 140
+        width: 62
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: aac5a305c7a663df0800000000000000
-      internalID: -200856051216917334
+      spriteID: 030298d863cf38b45ba2bb73312c913b
+      internalID: -1530283668
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_15
+      name: Dracula_walk_15
       rect:
         serializedVersion: 2
-        x: 384
-        y: 130
+        x: 385
+        y: 140
         width: 64
-        height: 64
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 382a0dd56b4dd2200800000000000000
-      internalID: 157015441750925955
+      spriteID: 1957b07eb4ade54429fdf5a35a678264
+      internalID: 1868885049
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_16
+      name: Dracula_walk_16
       rect:
         serializedVersion: 2
         x: 448
-        y: 130
-        width: 64
-        height: 64
+        y: 140
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6796b93d4d3e264f0800000000000000
-      internalID: -836856077514741386
+      spriteID: d2971162bcd98bd4f863c62d54d0e136
+      internalID: -581160364
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_17
+      name: Dracula_walk_17
       rect:
         serializedVersion: 2
         x: 512
-        y: 130
-        width: 64
-        height: 64
+        y: 140
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 621a36a03eaf1b260800000000000000
-      internalID: 7111741139633545510
+      spriteID: 3b4c4ddddfdc6f44499d8a76b94d6b33
+      internalID: 451911397
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_18
+      name: Dracula_walk_18
       rect:
         serializedVersion: 2
         x: 0
-        y: 66
-        width: 64
-        height: 64
+        y: 75
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c63880db0cc896e0800000000000000
-      internalID: -1830488897410812216
+      spriteID: a051924c0ba51df4ebf8d399df1f1e20
+      internalID: 1202843993
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_19
+      name: Dracula_walk_19
       rect:
         serializedVersion: 2
         x: 64
-        y: 66
-        width: 64
-        height: 64
+        y: 75
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7809e4954c799f2d0800000000000000
-      internalID: -3244395186976026489
+      spriteID: f775e9f00ef81094fa226b313fcc3a93
+      internalID: 2123705611
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_20
+      name: Dracula_walk_20
       rect:
         serializedVersion: 2
         x: 128
-        y: 66
-        width: 64
-        height: 64
+        y: 75
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d26f84c0ae569d800800000000000000
-      internalID: 637652878152496685
+      spriteID: bd7438745cd008347b07690a74c861a2
+      internalID: 620281638
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_21
+      name: Dracula_walk_21
       rect:
         serializedVersion: 2
         x: 192
-        y: 66
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6fb6aa10d6d3c1b00800000000000000
-      internalID: 800582372153781238
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boss_02_walk_22
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 66
-        width: 64
-        height: 64
+        y: 75
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -662,20 +640,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 101ae6bb77f0e074cb0ee3fe27b0bbf4
-      internalID: 565948100
+      spriteID: b4a6f500d9d98444cba7c8aad71086c1
+      internalID: -2110965405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_23
+      name: Dracula_walk_22
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 74
+        width: 62
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea60ed6a4aa2cf64a9903e7657026bed
+      internalID: 251408485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dracula_walk_23
       rect:
         serializedVersion: 2
         x: 320
-        y: 66
-        width: 64
-        height: 64
+        y: 75
+        width: 63
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -684,20 +684,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 96e71671cd85b4e4d8caab1a693901e1
-      internalID: -1509448562
+      spriteID: 328e46c1a0c55004b952e989fcf38a7f
+      internalID: 133284997
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_24
+      name: Dracula_walk_24
       rect:
         serializedVersion: 2
         x: 384
-        y: 66
-        width: 64
-        height: 64
+        y: 75
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -706,20 +706,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f0c8c15719112ba4489fc8e769ed21f1
-      internalID: -545829952
+      spriteID: 99e4988c3aaa3df4d847557dd0054188
+      internalID: 1210183498
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_25
+      name: Dracula_walk_25
       rect:
         serializedVersion: 2
         x: 448
-        y: 66
-        width: 64
-        height: 64
+        y: 75
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -728,20 +728,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae7a695a725106e4683a4b4171774b98
-      internalID: -943320116
+      spriteID: d0efdb3936dac71489c3c9dbd7538454
+      internalID: 645647855
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_26
+      name: Dracula_walk_26
       rect:
         serializedVersion: 2
         x: 512
-        y: 66
-        width: 64
-        height: 64
+        y: 75
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -750,20 +750,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0f903bdf6723e549bbf5096d33ecfce
-      internalID: -1029563221
+      spriteID: 057d638711266b54d9d6a53342223a6e
+      internalID: 1304615412
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_27
+      name: Dracula_walk_27
       rect:
         serializedVersion: 2
         x: 0
-        y: 2
-        width: 64
-        height: 64
+        y: 12
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -772,20 +772,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d449380c4356dfa41910f242263c953a
-      internalID: -1220678422
+      spriteID: a9e0d048951f17b4bae9af6ee99cfeee
+      internalID: -1170457526
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_28
+      name: Dracula_walk_28
       rect:
         serializedVersion: 2
         x: 64
-        y: 2
-        width: 64
-        height: 64
+        y: 12
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -794,20 +794,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 743a83b46077e6644842b77aa2e1a1d6
-      internalID: -40114701
+      spriteID: 8a4b2b6990613bd4b912947281244de9
+      internalID: -1947096698
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_29
+      name: Dracula_walk_29
       rect:
         serializedVersion: 2
         x: 128
-        y: 2
-        width: 64
-        height: 64
+        y: 12
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -816,20 +816,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e34e76851bd71304d9de12fbb9ffeade
-      internalID: 1625742245
+      spriteID: eafc42e8527a2034bae507c796d3c715
+      internalID: 1287029797
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_30
+      name: Dracula_walk_30
       rect:
         serializedVersion: 2
         x: 192
-        y: 2
-        width: 64
-        height: 64
+        y: 12
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -838,20 +838,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1b8e8c0c450cab845bc024a83ab0ff2e
-      internalID: 296001795
+      spriteID: d238c8ad6d33ac541b63f0898998b8d5
+      internalID: 1750803874
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_31
+      name: Dracula_walk_31
       rect:
         serializedVersion: 2
         x: 256
-        y: 2
-        width: 64
-        height: 64
+        y: 12
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -860,20 +860,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 66fec644add4238449a40810d7e307fb
-      internalID: 1770593869
+      spriteID: 4ec9f0f2961b1604cba4e29f1f4eb9de
+      internalID: 468913616
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_32
+      name: Dracula_walk_32
       rect:
         serializedVersion: 2
         x: 320
-        y: 2
-        width: 64
-        height: 64
+        y: 12
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -882,20 +882,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f114129560dee004f955c97807b10225
-      internalID: -1721045562
+      spriteID: 55796a54329082641bf875a9982db98b
+      internalID: 705367222
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_33
+      name: Dracula_walk_33
       rect:
         serializedVersion: 2
         x: 384
-        y: 2
+        y: 12
         width: 64
-        height: 64
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -904,20 +904,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 725602b9dd25dd94f9f1d3f7e9ee4312
-      internalID: -2115503581
+      spriteID: 42e7c5c4c231897438bf6e4d79b3219c
+      internalID: -264263352
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_34
+      name: Dracula_walk_34
       rect:
         serializedVersion: 2
         x: 448
-        y: 2
-        width: 64
-        height: 64
+        y: 12
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -926,20 +926,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 102b0793e051dbf4d92457964e19ff95
-      internalID: -164362602
+      spriteID: 1bc1bd447f60f7541aad724428104462
+      internalID: 1429381445
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss_02_walk_35
+      name: Dracula_walk_35
       rect:
         serializedVersion: 2
         x: 512
-        y: 2
-        width: 64
-        height: 64
+        y: 12
+        width: 65
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -948,8 +948,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a6dd21be05f339458b0821554a882be
-      internalID: 792920690
+      spriteID: 132fd0c22d43c8d409d28faab0706cee
+      internalID: -251744932
       vertices: []
       indices: 
       edges: []
@@ -968,44 +968,44 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":9.0,"y":4.0},"gridSpriteSize":{"x":65.0,"y":57.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":10.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Boss_02_walk_0: -9160029662720733465
-      Boss_02_walk_1: 7604407884052753791
-      Boss_02_walk_10: -3371777094869876725
-      Boss_02_walk_11: -5257336720001010852
-      Boss_02_walk_12: 8095453123451740726
-      Boss_02_walk_13: -3894942067377269848
-      Boss_02_walk_14: -200856051216917334
-      Boss_02_walk_15: 157015441750925955
-      Boss_02_walk_16: -836856077514741386
-      Boss_02_walk_17: 7111741139633545510
-      Boss_02_walk_18: -1830488897410812216
-      Boss_02_walk_19: -3244395186976026489
-      Boss_02_walk_2: 6605917704962502088
-      Boss_02_walk_20: 637652878152496685
-      Boss_02_walk_21: 800582372153781238
-      Boss_02_walk_22: 565948100
-      Boss_02_walk_23: -1509448562
-      Boss_02_walk_24: -545829952
-      Boss_02_walk_25: -943320116
-      Boss_02_walk_26: -1029563221
-      Boss_02_walk_27: -1220678422
-      Boss_02_walk_28: -40114701
-      Boss_02_walk_29: 1625742245
-      Boss_02_walk_3: 5342942222663935421
-      Boss_02_walk_30: 296001795
-      Boss_02_walk_31: 1770593869
-      Boss_02_walk_32: -1721045562
-      Boss_02_walk_33: -2115503581
-      Boss_02_walk_34: -164362602
-      Boss_02_walk_35: 792920690
-      Boss_02_walk_4: 3070080915357785763
-      Boss_02_walk_5: 762586950400929105
-      Boss_02_walk_6: 5116265253371916228
-      Boss_02_walk_7: 1604241784578567287
-      Boss_02_walk_8: -605413579801967550
-      Boss_02_walk_9: -7256595275506227369
+      Dracula_walk_0: -576158483
+      Dracula_walk_1: 1852656272
+      Dracula_walk_10: 968524018
+      Dracula_walk_11: -2029845759
+      Dracula_walk_12: 187576636
+      Dracula_walk_13: 318528681
+      Dracula_walk_14: -1530283668
+      Dracula_walk_15: 1868885049
+      Dracula_walk_16: -581160364
+      Dracula_walk_17: 451911397
+      Dracula_walk_18: 1202843993
+      Dracula_walk_19: 2123705611
+      Dracula_walk_2: 1489826848
+      Dracula_walk_20: 620281638
+      Dracula_walk_21: -2110965405
+      Dracula_walk_22: 251408485
+      Dracula_walk_23: 133284997
+      Dracula_walk_24: 1210183498
+      Dracula_walk_25: 645647855
+      Dracula_walk_26: 1304615412
+      Dracula_walk_27: -1170457526
+      Dracula_walk_28: -1947096698
+      Dracula_walk_29: 1287029797
+      Dracula_walk_3: -375986793
+      Dracula_walk_30: 1750803874
+      Dracula_walk_31: 468913616
+      Dracula_walk_32: 705367222
+      Dracula_walk_33: -264263352
+      Dracula_walk_34: 1429381445
+      Dracula_walk_35: -251744932
+      Dracula_walk_4: -1876796526
+      Dracula_walk_5: -1912812542
+      Dracula_walk_6: -897475508
+      Dracula_walk_7: -908429044
+      Dracula_walk_8: -1603688070
+      Dracula_walk_9: -1085883962
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
