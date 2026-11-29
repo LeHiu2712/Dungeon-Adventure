@@ -509,7 +509,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
   attackDamage: 25
   attackCooldown: 1.5
-  attackRange: 5
+  attackRange: 15
   maxAttackDuration: 2
   projectilePrefab: {fileID: 2435520883664800580, guid: f3d63a0e6e5d0334ea5a796546493aca, type: 3}
   firePoint: {fileID: 2295202941773509466}
@@ -529,8 +529,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   player: {fileID: 0}
-  chaseRange: 6
-  attackRange: 5
+  chaseRange: 99
+  attackRange: 15
 --- !u!82 &1618847623696552160
 AudioSource:
   m_ObjectHideFlags: 0

@@ -40870,7 +40870,7 @@ MonoBehaviour:
   enableTimedBoss: 1
   bossPrefab: {fileID: 5236170980025766678, guid: 19438e4e223b9c144b29e576c6f1eb68, type: 3}
   bossSpawnTime: 5
-  applyScalingToBoss: 0
+  applyScalingToBoss: 1
   bossFightBatchMultiplier: 0.5
   bossFightIntervalMultiplier: 1.5
   bossFightMaxEnemiesMultiplier: 0.5

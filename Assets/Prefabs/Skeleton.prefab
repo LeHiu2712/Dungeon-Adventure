@@ -564,7 +564,7 @@ MonoBehaviour:
   attackDurationFallback: 0.6
   attackOnColliderTouch: 1
   useProximityAttack: 1
-  attackRange: 0.75
+  attackRange: 1
   hitboxOrigin: {fileID: 0}
   hitboxSize: {x: 1, y: 1}
   downOffset: {x: 0, y: 0}
@@ -740,8 +740,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   player: {fileID: 0}
-  chaseRange: 6
-  attackRange: 0.75
+  chaseRange: 99
+  attackRange: 1
 --- !u!114 &8146935609897023947
 MonoBehaviour:
   m_ObjectHideFlags: 0
