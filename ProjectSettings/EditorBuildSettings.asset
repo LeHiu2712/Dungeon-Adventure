@@ -24,7 +24,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Level3.unity
     guid: bb694777de3431b48a6cb299bacecfb5
   - enabled: 1
-    path: Assets/Scenes/Level4.unity
+    path: Assets/Scenes/Level4 (FinalBoss).unity
     guid: a933c9038c293bb42962cbe1d10fd519
   - enabled: 1
     path: Assets/Scenes/Level5(FinalBoss).unity
