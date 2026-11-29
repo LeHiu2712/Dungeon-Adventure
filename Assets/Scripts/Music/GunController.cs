@@ -5,6 +5,7 @@ public class GunController : MonoBehaviour
     public AudioSource sfxSource;
     public AudioClip[] shootClips;
     [Tooltip("Khoảng cách tối thiểu (giây) giữa 2 lần phát tiếng để tránh chồng tiếng khi bắn nhanh")]
+    [Tooltip("Khoảng cách tối thiểu (giây) giữa 2 lần phát tiếng để tránh chồng tiếng khi bắn nhanh")]      
     public float minSoundInterval = 0.05f;
 
     private float lastSoundTime;
