@@ -427,6 +427,7 @@ GameObject:
   - component: {fileID: -4468136118192020690}
   - component: {fileID: -6313266387011987351}
   - component: {fileID: 2973405214086899950}
+  - component: {fileID: 8146935609897023947}
   m_Layer: 0
   m_Name: Skeleton
   m_TagString: Enemy
@@ -741,3 +742,29 @@ MonoBehaviour:
   player: {fileID: 0}
   chaseRange: 6
   attackRange: 0.75
+--- !u!114 &8146935609897023947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7825360178854800978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04dc853bfc0ee42e382511d3e7f639ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropShadow2D
+  customShadowSprite: {fileID: 0}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.45}
+  autoFitToSprite: 1
+  widthMultiplier: 0.85
+  heightMultiplier: 0.32
+  positionOffset: {x: 0, y: 0.04}
+  shadowSortingLayer: Characters
+  shadowOrderInLayer: -5
+  shadowLayerName: DropShadow
+  enableCollider: 1
+  isTriggerCollider: 0
+  autoSizeCollider: 1
+  colliderRadiusMultiplier: 1.25
+  manualColliderRadius: 0.25
