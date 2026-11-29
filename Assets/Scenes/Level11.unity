@@ -39574,6 +39574,7 @@ GameObject:
   - component: {fileID: 735287790}
   - component: {fileID: 735287791}
   - component: {fileID: 735287792}
+  - component: {fileID: 735287793}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -39742,6 +39743,24 @@ MonoBehaviour:
   minDistanceFromPlayer: 4
   maxDistanceFromPlayer: 18
   minDistanceBetweenCrystals: 6
+--- !u!114 &735287793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735287784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3e932da8f5814035a961cd9b64e8da4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pathfinding2D
+  cellSize: 1
+  obstacleCheckRadius: 0.4
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  maxIterations: 400
 --- !u!1 &735788448
 GameObject:
   m_ObjectHideFlags: 0
@@ -42506,6 +42525,12 @@ MonoBehaviour:
   positionOffset: {x: 0, y: 0.04}
   shadowSortingLayer: Characters
   shadowOrderInLayer: -5
+  shadowLayerName: DropShadow
+  enableCollider: 1
+  isTriggerCollider: 0
+  autoSizeCollider: 1
+  colliderRadiusMultiplier: 1.25
+  manualColliderRadius: 0.25
 --- !u!114 &1198258022
 MonoBehaviour:
   m_ObjectHideFlags: 0
