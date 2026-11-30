@@ -112,6 +112,10 @@ MonoBehaviour:
   postDashInvincibleDuration: 0.75
   blinkInterval: 0.05
   blinkAlpha: 0.17
+  dashAudioSource: {fileID: 7151035782831842565}
+  dashSfx: {fileID: 8300000, guid: 6e3e78203550948fe8209bfef09c0d12, type: 3}
+  dashSfxVolume: 1
+  dashPitchRange: {x: 0.95, y: 1.08}
 --- !u!114 &2831323039794445696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -388,7 +392,7 @@ MonoBehaviour:
   sfxSource: {fileID: 7151035782831842565}
   shootClips:
   - {fileID: 8300000, guid: 24e5685e4876c48cb97018096056f006, type: 3}
-  volume: 0.6
+  volume: 0.25
   minSoundInterval: 0.05
 --- !u!82 &7151035782831842565
 AudioSource:
@@ -403,7 +407,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.7
   m_Pitch: 1
   Loop: 0
   Mute: 0

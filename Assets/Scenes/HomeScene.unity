@@ -1191,6 +1191,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3287375760105945960, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
+      propertyPath: volume
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3577622894895422714, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
       propertyPath: defaultClickDamage
       value: 9999
@@ -1198,10 +1202,6 @@ PrefabInstance:
     - target: {fileID: 5426294294412184834, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 7151035782831842565, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
-      propertyPath: m_Resource
-      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

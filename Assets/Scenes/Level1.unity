@@ -51350,14 +51350,6 @@ PrefabInstance:
       propertyPath: levelUpHealPercent
       value: 15
       objectReference: {fileID: 0}
-    - target: {fileID: 7151035782831842565, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
-      propertyPath: m_Volume
-      value: 0.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 7151035782831842565, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
-      propertyPath: m_Resource
-      value: 
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
