@@ -31,7 +31,11 @@ public class EnemyHitSfx : MonoBehaviour
 
     [Header("Game Result Audio")]
     public AudioClip gameOverClip;
+    public bool loopGameOverClip = false;
+
     public AudioClip victoryClip;
+    public bool loopVictoryClip = true;
+
     [Range(0f, 1f)]
     public float resultVolume = 0.8f;
     [Tooltip("Tự động dừng nhạc nền khi phát tiếng GameOver / Victory để âm thanh rõ hơn")]
@@ -93,15 +97,22 @@ public class EnemyHitSfx : MonoBehaviour
 
     public void PlayGameOverSound()
     {
-        PlayResultClip(gameOverClip);
+        PlayResultClip(gameOverClip, loopGameOverClip);
     }
 
     public void PlayVictorySound()
     {
-        PlayResultClip(victoryClip);
+        PlayResultClip(victoryClip, loopVictoryClip);
     }
 
-    private void PlayResultClip(AudioClip clip)
+    public void StopResultSound()
+    {
+        if (sfxSource == null) return;
+        sfxSource.loop = false;
+        sfxSource.Stop();
+    }
+
+    private void PlayResultClip(AudioClip clip, bool shouldLoop)
     {
         if (stopBgmOnResult && BackgroundMusic.Instance != null)
         {
@@ -110,8 +121,21 @@ public class EnemyHitSfx : MonoBehaviour
 
         if (sfxSource == null || clip == null) return;
 
-        // Trả pitch về chuẩn 1.0 để đoạn nhạc GameOver/Victory không bị méo tiếng
+        // Trả pitch về chuẩn 1.0 để nhạc không bị méo cao độ do tiếng trúng đạn trước đó
         sfxSource.pitch = 1f;
-        sfxSource.PlayOneShot(clip, resultVolume);
+
+        if (shouldLoop)
+        {
+            sfxSource.Stop();
+            sfxSource.clip = clip;
+            sfxSource.volume = resultVolume;
+            sfxSource.loop = true;
+            sfxSource.Play();
+        }
+        else
+        {
+            sfxSource.loop = false;
+            sfxSource.PlayOneShot(clip, resultVolume);
+        }
     }
 }

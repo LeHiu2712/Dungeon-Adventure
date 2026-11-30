@@ -1191,6 +1191,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3577622894895422714, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
+      propertyPath: defaultClickDamage
+      value: 9999
+      objectReference: {fileID: 0}
     - target: {fileID: 5426294294412184834, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
       propertyPath: m_Name
       value: Player

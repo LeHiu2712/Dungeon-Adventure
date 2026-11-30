@@ -39203,22 +39203,22 @@ MonoBehaviour:
   - enemyPrefab: {fileID: 6685870148314717546, guid: 5f129f3a498b14433bca54d50fbcf530, type: 3}
     spawnWeight: 15
     minDifficultyTier: 0
-  baseEnemiesPerBatch: 2
-  baseSpawnInterval: 5
-  minSpawnInterval: 1
-  maxActiveEnemies: 60
+  baseEnemiesPerBatch: 6
+  baseSpawnInterval: 2
+  minSpawnInterval: 1.2
+  maxActiveEnemies: 80
   escalationInterval: 30
-  extraEnemiesPerTier: 1
+  extraEnemiesPerTier: 2
   intervalReductionPerTier: 0.15
   levelHpMultiplier: 1.4
   levelDamageMultiplier: 1.15
   levelSpeedMultiplier: 1.05
-  levelExpMultiplier: 1.2
+  levelExpMultiplier: 0.85
   levelGoldMultiplier: 1.2
   hpBonusPerTier: 0.1
   damageBonusPerTier: 0.05
   speedBonusPerTier: 0.02
-  expBonusPerTier: 0.1
+  expBonusPerTier: 0.05
   goldBonusPerTier: 0.1
   enableTimedBoss: 1
   bossPrefab: {fileID: 1184839463338892182, guid: 6cf697414ca923d4b846b09d5344c848, type: 3}
@@ -40381,7 +40381,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
   targetSceneName: Level3
   savePermanentDataOnEnter: 0
-  saveLoadUI: {fileID: 0}
+  saveLoadUI: {fileID: 1535348217}
   preserveRunStateOnEnter: 1
   onBeforeSceneLoad:
     m_PersistentCalls:
