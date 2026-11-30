@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,6 +8,7 @@ using UnityEngine.SceneManagement;
 public class InRunStatSnapshot
 {
     public float healthPercent;
+    public float healingPercent;
     public float moveSpeedPercent;
     public float pickupRangePercent;
     public float expGainPercent;
@@ -16,7 +18,9 @@ public class InRunStatSnapshot
     public float critDamagePercent;
     public int projectileCountFlat;
     public float areaRangePercent;
+    public bool isAreaAttackUnlocked;
 }
+
 
 [Serializable]
 public class RunSessionSnapshot
@@ -33,6 +37,9 @@ public class RunSessionSnapshot
     public float runElapsedTime;
     public int currentRunScore;
     public int currentRunGold;
+
+    // 4. Danh sách hiển thị trên ActiveUpgradesHUD
+    public List<ActiveUpgradeHudSnapshot> activeHudUpgrades = new List<ActiveUpgradeHudSnapshot>();
 }
 
 public class PersistentGameManager : MonoBehaviour
@@ -131,6 +138,15 @@ public class PersistentGameManager : MonoBehaviour
             currentRunSnapshot.currentRunGold = gm.CurrentRunGold;
         }
 
+        ActiveUpgradesHUD hud = ActiveUpgradesHUD.Instance != null
+            ? ActiveUpgradesHUD.Instance
+            : FindFirstObjectByType<ActiveUpgradesHUD>();
+        if (hud != null)
+        {
+            currentRunSnapshot.activeHudUpgrades = hud.ExportHudEntries();
+        }
+
+
         hasActiveRunSnapshot = true;
         Debug.Log($"<color=cyan>[PersistentGameManager]</color> Đã chụp Run State: " +
                   $"Lv.{currentRunSnapshot.currentLevel} | HP: {currentRunSnapshot.currentHealth} | " +
@@ -177,6 +193,15 @@ public class PersistentGameManager : MonoBehaviour
                 currentRunSnapshot.currentRunScore,
                 currentRunSnapshot.currentRunGold
             );
+        }
+
+        // 5. Khôi phục toàn bộ icon & chỉ số cộng dồn trên ActiveUpgradesHUD
+        ActiveUpgradesHUD hud = ActiveUpgradesHUD.Instance != null
+            ? ActiveUpgradesHUD.Instance
+            : FindFirstObjectByType<ActiveUpgradesHUD>();
+        if (hud != null && currentRunSnapshot.activeHudUpgrades != null)
+        {
+            hud.RestoreHudEntries(currentRunSnapshot.activeHudUpgrades);
         }
 
         Debug.Log($"<color=green>[PersistentGameManager]</color> Đã khôi phục Run State vào '{sceneName}': " +

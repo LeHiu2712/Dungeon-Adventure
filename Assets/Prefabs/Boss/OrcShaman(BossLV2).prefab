@@ -417,14 +417,14 @@ GameObject:
   m_Component:
   - component: {fileID: 5675087374623373341}
   - component: {fileID: 2241034557044993665}
-  - component: {fileID: 8498618510708762043}
   - component: {fileID: 6941020451062664524}
   - component: {fileID: 4649482278561514985}
-  - component: {fileID: -4468136118192020690}
-  - component: {fileID: -2173676430248414049}
   - component: {fileID: 2371299315985156686}
-  - component: {fileID: 1785122787643923485}
+  - component: {fileID: -4468136118192020690}
   - component: {fileID: 2775243851647645114}
+  - component: {fileID: -2173676430248414049}
+  - component: {fileID: 8498618510708762043}
+  - component: {fileID: 1785122787643923485}
   m_Layer: 10
   m_Name: OrcShaman(BossLV2)
   m_TagString: Boss
@@ -507,27 +507,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &8498618510708762043
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7825360178854800978}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6bd6f875d6ab89741a5ad9e0007f418b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  moveSpeed: 2
-  stopDistance: 0
-  animator: {fileID: 2371299315985156686}
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  lineOfSightRadius: 0.3
-  repathInterval: 0.3
-  waypointReachDistance: 0.25
 --- !u!50 &6941020451062664524
 Rigidbody2D:
   serializedVersion: 5
@@ -601,36 +580,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.5, y: 0.75}
   m_EdgeRadius: 0
---- !u!114 &-4468136118192020690
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7825360178854800978}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 629863b8c4c284b48b70e9f2f2b304da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HitFlashEffect
-  flashColor: {r: 1, g: 1, b: 1, a: 1}
-  flashDuration: 0.1
---- !u!114 &-2173676430248414049
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7825360178854800978}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3859edbb63428d2448a4d2f6c88000cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 1500
-  expReward: 300
-  goldReward: 20
-  healthBar: {fileID: 119230506309563510}
 --- !u!95 &2371299315985156686
 Animator:
   serializedVersion: 7
@@ -653,7 +602,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1785122787643923485
+--- !u!114 &-4468136118192020690
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -662,18 +611,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 7825360178854800978}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 136652fb7d08ad049b6e2e6f3bb9d04b, type: 3}
+  m_Script: {fileID: 11500000, guid: 629863b8c4c284b48b70e9f2f2b304da, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
-  attackDamage: 1
-  attackCooldown: 1.5
-  attackRange: 15
-  maxAttackDuration: 2
-  projectilePrefab: {fileID: 2435520883664800580, guid: f3d63a0e6e5d0334ea5a796546493aca, type: 3}
-  firePoint: {fileID: 0}
-  projectileSpeed: 10
-  spawnOffset: 0.5
-  animator: {fileID: 2371299315985156686}
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlashEffect
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.1
 --- !u!114 &2775243851647645114
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -700,3 +642,61 @@ MonoBehaviour:
   autoSizeCollider: 1
   colliderRadiusMultiplier: 1.25
   manualColliderRadius: 0.25
+--- !u!114 &-2173676430248414049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7825360178854800978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3859edbb63428d2448a4d2f6c88000cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  maxHealth: 6500
+  expReward: 800
+  goldReward: 120
+  healthBar: {fileID: 119230506309563510}
+--- !u!114 &8498618510708762043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7825360178854800978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bd6f875d6ab89741a5ad9e0007f418b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
+  moveSpeed: 2.5
+  stopDistance: 5
+  animator: {fileID: 2371299315985156686}
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  lineOfSightRadius: 0.3
+  repathInterval: 0.3
+  waypointReachDistance: 0.25
+--- !u!114 &1785122787643923485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7825360178854800978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 136652fb7d08ad049b6e2e6f3bb9d04b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
+  attackDamage: 28
+  attackCooldown: 1.4
+  attackRange: 8.5
+  maxAttackDuration: 2
+  projectilePrefab: {fileID: 4967122307698743682, guid: caa1991f269174325b88fd70cbb4a547, type: 3}
+  firePoint: {fileID: 0}
+  projectileSpeed: 10
+  spawnOffset: 0.5
+  animator: {fileID: 2371299315985156686}

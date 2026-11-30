@@ -25,7 +25,7 @@ GameObject:
   - component: {fileID: 3287375760105945960}
   - component: {fileID: 7151035782831842565}
   m_Layer: 6
-  m_Name: Player 1
+  m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -112,6 +112,10 @@ MonoBehaviour:
   postDashInvincibleDuration: 0.75
   blinkInterval: 0.05
   blinkAlpha: 0.17
+  dashAudioSource: {fileID: 7151035782831842565}
+  dashSfx: {fileID: 8300000, guid: 6e3e78203550948fe8209bfef09c0d12, type: 3}
+  dashSfxVolume: 1
+  dashPitchRange: {x: 0.95, y: 1.08}
 --- !u!114 &2831323039794445696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,7 +149,7 @@ MonoBehaviour:
   currentExp: 0
   baseExpPerLevel: 100
   levelUpHealPercent: 10
-  enableDebugHotkeys: 1
+  enableDebugHotkeys: 0
 --- !u!114 &3207052322825611957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178,6 +182,7 @@ MonoBehaviour:
   evenCenterHalfAngle: 1.5
   outerSpreadStep: 7
   bulletSpeedScaling: 0.5
+  gunController: {fileID: 3287375760105945960}
 --- !u!50 &9180287152221895389
 Rigidbody2D:
   serializedVersion: 5
@@ -384,8 +389,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16c64fcea944d9a40b1b3234040afece, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunController
-  sfxSource: {fileID: 0}
-  shootClips: []
+  sfxSource: {fileID: 7151035782831842565}
+  shootClips:
+  - {fileID: 8300000, guid: 24e5685e4876c48cb97018096056f006, type: 3}
+  volume: 0.25
   minSoundInterval: 0.05
 --- !u!82 &7151035782831842565
 AudioSource:
@@ -398,9 +405,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 81f2640e62877bb42b640c6bf1d362f1, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.7
   m_Pitch: 1
   Loop: 0
   Mute: 0

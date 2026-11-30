@@ -73,6 +73,10 @@ public class BossHealth : MonoBehaviour, IEnemyScalable
             hitFlash.TriggerFlash();
         }
 
+        if (EnemyHitSfx.Instance != null)
+            EnemyHitSfx.Instance.PlayHitSound();
+
+
         if (DamagePopupManager.Instance != null)
         {
             DamagePopupManager.Instance.ShowDamage(damage, transform.position, critTier);

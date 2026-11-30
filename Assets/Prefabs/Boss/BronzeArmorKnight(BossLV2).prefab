@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6016921607326565630}
-  m_Layer: 7
+  m_Layer: 10
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49,15 +49,14 @@ GameObject:
   - component: {fileID: 1560652030137305542}
   - component: {fileID: 1341137256899777288}
   - component: {fileID: 1266295813221478168}
+  - component: {fileID: -5500389198024359564}
   - component: {fileID: 7189305020471898140}
   - component: {fileID: 8813981433940490796}
-  - component: {fileID: -5500389198024359564}
   - component: {fileID: -1278414820369401527}
   - component: {fileID: 4059805202126461042}
-  - component: {fileID: 8965907737995878956}
-  m_Layer: 7
+  m_Layer: 10
   m_Name: BronzeArmorKnight(BossLV2)
-  m_TagString: Enemy
+  m_TagString: Boss
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -232,55 +231,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &7189305020471898140
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1184839463338892182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7882b81693cbf8459ebdaad87d90666, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombat
-  attackDamage: 50
-  animator: {fileID: 1266295813221478168}
-  attackCooldown: 1.5
-  attackDurationFallback: 0.6
-  attackOnColliderTouch: 1
-  useProximityAttack: 1
-  attackRange: 3
-  hitboxOrigin: {fileID: 0}
-  hitboxSize: {x: 3.5, y: 3.5}
-  downOffset: {x: 0, y: -1.5}
-  upOffset: {x: 0, y: 0}
-  leftOffset: {x: -1, y: -0.5}
-  rightOffset: {x: 1, y: -0.5}
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 64
---- !u!114 &8813981433940490796
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1184839463338892182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6bd6f875d6ab89741a5ad9e0007f418b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  moveSpeed: 2
-  stopDistance: 0
-  animator: {fileID: 1266295813221478168}
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  lineOfSightRadius: 0.3
-  repathInterval: 0.3
-  waypointReachDistance: 0.25
 --- !u!114 &-5500389198024359564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -307,6 +257,55 @@ MonoBehaviour:
   autoSizeCollider: 1
   colliderRadiusMultiplier: 1.25
   manualColliderRadius: 0.25
+--- !u!114 &7189305020471898140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184839463338892182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7882b81693cbf8459ebdaad87d90666, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombat
+  attackDamage: 26
+  animator: {fileID: 1266295813221478168}
+  attackCooldown: 1.4
+  attackDurationFallback: 0.6
+  attackOnColliderTouch: 1
+  useProximityAttack: 1
+  attackRange: 2.8
+  hitboxOrigin: {fileID: 0}
+  hitboxSize: {x: 3.5, y: 3.5}
+  downOffset: {x: 0, y: -1.5}
+  upOffset: {x: 0, y: 0}
+  leftOffset: {x: -1, y: -0.5}
+  rightOffset: {x: 1, y: -0.5}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &8813981433940490796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184839463338892182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bd6f875d6ab89741a5ad9e0007f418b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
+  moveSpeed: 3.1
+  stopDistance: 0
+  animator: {fileID: 1266295813221478168}
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  lineOfSightRadius: 0.3
+  repathInterval: 0.3
+  waypointReachDistance: 0.25
 --- !u!114 &-1278414820369401527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -319,10 +318,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3859edbb63428d2448a4d2f6c88000cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 500
-  expReward: 100
-  goldReward: 15
-  healthBar: {fileID: 0}
+  maxHealth: 3200
+  expReward: 500
+  goldReward: 80
+  healthBar: {fileID: 5353513670941065626}
 --- !u!114 &4059805202126461042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -337,21 +336,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitFlashEffect
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashDuration: 0.1
---- !u!114 &8965907737995878956
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1184839463338892182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c4154ed1fd0f4d2448eb49506f0076dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
-  player: {fileID: 0}
-  chaseRange: 35
-  attackRange: 3
 --- !u!1 &3562754961731232467
 GameObject:
   m_ObjectHideFlags: 0
@@ -364,7 +348,7 @@ GameObject:
   - component: {fileID: 3744946935107470195}
   - component: {fileID: 8184924292668735537}
   - component: {fileID: 2862575200088188965}
-  m_Layer: 7
+  m_Layer: 10
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -452,7 +436,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7891932040405480795}
   - component: {fileID: 4381881300353029648}
-  m_Layer: 7
+  m_Layer: 10
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -542,7 +526,7 @@ GameObject:
   - component: {fileID: 1207756265885369202}
   - component: {fileID: 8703501482469577766}
   - component: {fileID: 3644609401171019715}
-  m_Layer: 7
+  m_Layer: 10
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -619,7 +603,7 @@ GameObject:
   - component: {fileID: 8671146238909082152}
   - component: {fileID: 4842738433461424907}
   - component: {fileID: 5353513670941065626}
-  m_Layer: 7
+  m_Layer: 10
   m_Name: HealthBarCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}

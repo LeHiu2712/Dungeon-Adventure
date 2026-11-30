@@ -31,6 +31,15 @@ public class PlayerMovement : MonoBehaviour
     [Range(0.1f, 0.9f)]
     [SerializeField] private float blinkAlpha = 0.35f;
 
+    [Header("Dash SFX")]
+    [Tooltip("AudioSource riêng cho Dash (tránh tranh pitch với tiếng bắn súng). Nếu để trống sẽ dùng PlayClipAtPoint.")]
+    [SerializeField] private AudioSource dashAudioSource;
+    [SerializeField] private AudioClip dashSfx;
+    [Range(0f, 1f)]
+    [SerializeField] private float dashSfxVolume = 0.7f;
+    [Tooltip("Biên độ random pitch nhẹ để tiếng lướt không bị lặp đơn điệu.")]
+    [SerializeField] private Vector2 dashPitchRange = new Vector2(0.95f, 1.08f);
+
     private PlayerStats stats;
     private Rigidbody2D rb;
 
@@ -76,6 +85,12 @@ public class PlayerMovement : MonoBehaviour
 
         if (dashTrail != null)
             dashTrail.emitting = false;
+
+        if (dashAudioSource != null)
+        {
+            dashAudioSource.playOnAwake = false;
+            dashAudioSource.spatialBlend = 0f;
+        }
     }
 
     private void Update()
@@ -157,6 +172,25 @@ public class PlayerMovement : MonoBehaviour
         {
             dashTrail.Clear();
             dashTrail.emitting = true;
+        }
+
+        PlayDashSfx();
+    }
+
+    private void PlayDashSfx()
+    {
+        if (dashSfx == null) return;
+
+        if (dashAudioSource != null)
+        {
+            float minPitch = Mathf.Min(dashPitchRange.x, dashPitchRange.y);
+            float maxPitch = Mathf.Max(dashPitchRange.x, dashPitchRange.y);
+            dashAudioSource.pitch = Random.Range(minPitch, maxPitch);
+            dashAudioSource.PlayOneShot(dashSfx, dashSfxVolume);
+        }
+        else
+        {
+            AudioSource.PlayClipAtPoint(dashSfx, transform.position, dashSfxVolume);
         }
     }
 

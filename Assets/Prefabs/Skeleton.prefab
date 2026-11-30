@@ -564,13 +564,13 @@ MonoBehaviour:
   attackDurationFallback: 0.6
   attackOnColliderTouch: 1
   useProximityAttack: 1
-  attackRange: 0.75
+  attackRange: 1
   hitboxOrigin: {fileID: 0}
   hitboxSize: {x: 1, y: 1}
-  downOffset: {x: 0, y: 0}
-  upOffset: {x: 0, y: 0}
-  leftOffset: {x: 0, y: 0}
-  rightOffset: {x: 0, y: 0}
+  downOffset: {x: 0, y: -0.5}
+  upOffset: {x: 0, y: 0.5}
+  leftOffset: {x: -0.6, y: 0}
+  rightOffset: {x: 0.6, y: 0}
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -587,12 +587,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 50
-  expReward: 20
-  goldReward: 2
+  expReward: 50
+  goldReward: 4
   healthBar: {fileID: 119230506309563510}
-  enemyHitSfx: {fileID: 0}
-  sfxSource: {fileID: 0}
-  hitClips: []
 --- !u!114 &8498618510708762043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -740,8 +737,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   player: {fileID: 0}
-  chaseRange: 6
-  attackRange: 0.75
+  chaseRange: 99
+  attackRange: 1
 --- !u!114 &8146935609897023947
 MonoBehaviour:
   m_ObjectHideFlags: 0

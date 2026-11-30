@@ -330,6 +330,7 @@ public class PlayerStats : MonoBehaviour
         return new InRunStatSnapshot
         {
             healthPercent = inRunHealthPercent,
+            healingPercent = inRunHealingPercent,
             moveSpeedPercent = inRunMoveSpeedPercent,
             pickupRangePercent = inRunPickupRangePercent,
             expGainPercent = inRunExpGainPercent,
@@ -338,7 +339,8 @@ public class PlayerStats : MonoBehaviour
             critRateFlat = inRunCritRateFlat,
             critDamagePercent = inRunCritDamagePercent,
             projectileCountFlat = inRunProjectileCountFlat,
-            areaRangePercent = inRunAreaRangePercent
+            areaRangePercent = inRunAreaRangePercent,
+            isAreaAttackUnlocked = IsAreaAttackUnlocked
         };
     }
 
@@ -347,6 +349,7 @@ public class PlayerStats : MonoBehaviour
         if (snapshot == null) return;
 
         inRunHealthPercent = snapshot.healthPercent;
+        inRunHealingPercent = snapshot.healingPercent;
         inRunMoveSpeedPercent = snapshot.moveSpeedPercent;
         inRunPickupRangePercent = snapshot.pickupRangePercent;
         inRunExpGainPercent = snapshot.expGainPercent;
@@ -356,6 +359,13 @@ public class PlayerStats : MonoBehaviour
         inRunCritDamagePercent = snapshot.critDamagePercent;
         inRunProjectileCountFlat = snapshot.projectileCountFlat;
         inRunAreaRangePercent = snapshot.areaRangePercent;
+
+        IsAreaAttackUnlocked = snapshot.isAreaAttackUnlocked || startWithAreaAttackUnlocked;
+        OnAreaAttackUnlockChanged?.Invoke(IsAreaAttackUnlocked);
+
+        // BẮT BUỘC: tính toán lại toàn bộ chỉ số Current sau khi nạp dữ liệu In-Run
+        RecalculateCurrentStats();
     }
+
 
 }

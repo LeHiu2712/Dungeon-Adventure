@@ -22,6 +22,16 @@ public class SaveLoadUI : MonoBehaviour
 
     private void Awake()
     {
+        ResolveReferences();
+    }
+
+    private void Start()
+    {
+        LoadAndApplyToCurrentRun();
+    }
+
+    private void ResolveReferences()
+    {
         if (SaveSystem.Instance != null) saveSystem = SaveSystem.Instance;
         else if (saveSystem == null) saveSystem = FindFirstObjectByType<SaveSystem>();
 
@@ -30,27 +40,67 @@ public class SaveLoadUI : MonoBehaviour
         if (playerUpgradeState == null) playerUpgradeState = FindFirstObjectByType<PlayerUpgradeState>();
     }
 
-    private void Start()
+    private SaveData LoadLatestSaveData()
     {
-        LoadAndApplyToCurrentRun();
+        ResolveReferences();
+
+        SaveData latest = saveSystem != null ? saveSystem.LoadGame() : null;
+        if (latest == null)
+        {
+            latest = cachedSaveData ?? new SaveData
+            {
+                playerName = $"Adventurer {SaveSystem.ActiveSlotIndex + 1}"
+            };
+        }
+
+        cachedSaveData = latest;
+        return cachedSaveData;
     }
 
-    public void LoadAndApplyToCurrentRun()
+    private void CommitSaveData(bool syncUpgradeState = true, bool updateSceneName = true)
     {
+        ResolveReferences();
+
         if (saveSystem == null)
         {
             Debug.LogWarning("[SaveLoadUI] Thiếu tham chiếu SaveSystem!");
             return;
         }
 
-        cachedSaveData = saveSystem.LoadGame();
         if (cachedSaveData == null)
         {
-            cachedSaveData = new SaveData
-            {
-                playerName = $"Adventurer {SaveSystem.ActiveSlotIndex + 1}"
-            };
+            cachedSaveData = LoadLatestSaveData();
         }
+
+        if (syncUpgradeState && playerUpgradeState != null)
+        {
+            cachedSaveData.permanentStats = playerUpgradeState.PermanentStats;
+            cachedSaveData.unlockedPermanentUpgrades = playerUpgradeState.ExportPermanentUpgrades();
+        }
+
+        if (updateSceneName && trackCurrentSceneOnSave)
+        {
+            string activeScene = SceneManager.GetActiveScene().name;
+            if (!IsNonGameplayScene(activeScene))
+            {
+                cachedSaveData.currentSceneName = activeScene;
+            }
+        }
+
+        saveSystem.SaveGame(cachedSaveData);
+    }
+
+    public void LoadAndApplyToCurrentRun()
+    {
+        ResolveReferences();
+
+        if (saveSystem == null)
+        {
+            Debug.LogWarning("[SaveLoadUI] Thiếu tham chiếu SaveSystem!");
+            return;
+        }
+
+        cachedSaveData = LoadLatestSaveData();
 
         if (playerUpgradeState != null)
         {
@@ -79,38 +129,26 @@ public class SaveLoadUI : MonoBehaviour
             playerHealth.SyncFullHealthWithStats();
         }
 
+        if (GoldHUD.Instance != null)
+        {
+            GoldHUD.Instance.RefreshFromSave();
+        }
+
         Debug.Log($"[SaveLoadUI] Đã nạp Slot {SaveSystem.ActiveSlotIndex + 1} ({cachedSaveData.playerName}) | Scene={cachedSaveData.currentSceneName} | Gold={cachedSaveData.gold}");
     }
 
     public void SaveGame()
     {
+        ResolveReferences();
         if (saveSystem == null)
         {
             Debug.LogWarning("[SaveLoadUI] Thiếu tham chiếu SaveSystem!");
             return;
         }
 
-        if (cachedSaveData == null)
-        {
-            cachedSaveData = saveSystem.LoadGame() ?? new SaveData();
-        }
-
-        if (playerUpgradeState != null)
-        {
-            cachedSaveData.permanentStats = playerUpgradeState.PermanentStats;
-            cachedSaveData.unlockedPermanentUpgrades = playerUpgradeState.ExportPermanentUpgrades();
-        }
-
-        if (trackCurrentSceneOnSave)
-        {
-            string activeScene = SceneManager.GetActiveScene().name;
-            if (!IsNonGameplayScene(activeScene))
-            {
-                cachedSaveData.currentSceneName = activeScene;
-            }
-        }
-
-        saveSystem.SaveGame(cachedSaveData);
+        // Luôn đọc bản mới nhất từ SaveSystem để không ghi đè mất Gold vừa trừ ở Shop
+        cachedSaveData = LoadLatestSaveData();
+        CommitSaveData(syncUpgradeState: true, updateSceneName: true);
     }
 
     private bool IsNonGameplayScene(string sceneName)
@@ -131,10 +169,8 @@ public class SaveLoadUI : MonoBehaviour
 
     public void RecordRunCompleted(int runScore, int earnedGold, float runDurationSeconds, string nextSceneName = null)
     {
-        if (cachedSaveData == null)
-        {
-            cachedSaveData = (saveSystem != null ? saveSystem.LoadGame() : null) ?? new SaveData();
-        }
+        // Đọc bản lưu mới nhất trước khi cộng thưởng cuối ván
+        cachedSaveData = LoadLatestSaveData();
 
         cachedSaveData.totalRuns += 1;
         cachedSaveData.totalPlayTimeSeconds += Mathf.Max(0f, runDurationSeconds);
@@ -145,22 +181,19 @@ public class SaveLoadUI : MonoBehaviour
             cachedSaveData.highestScore = runScore;
         }
 
-        if (!string.IsNullOrWhiteSpace(nextSceneName))
+        bool hasExplicitNextScene = !string.IsNullOrWhiteSpace(nextSceneName);
+        if (hasExplicitNextScene)
         {
             cachedSaveData.currentSceneName = nextSceneName;
         }
 
-        SaveGame();
+        CommitSaveData(syncUpgradeState: true, updateSceneName: !hasExplicitNextScene);
         Debug.Log($"<color=green>[Auto-Save]</color> Slot {SaveSystem.ActiveSlotIndex + 1}: Runs={cachedSaveData.totalRuns}, Score={runScore} (Best={cachedSaveData.highestScore}), +{earnedGold} Gold, +{runDurationSeconds:F1}s");
     }
 
     public SaveData GetCurrentSaveData()
     {
-        if (cachedSaveData == null && saveSystem != null)
-        {
-            cachedSaveData = saveSystem.LoadGame() ?? new SaveData();
-        }
-        return cachedSaveData;
+        return LoadLatestSaveData();
     }
 
     private void Update()
@@ -177,16 +210,11 @@ public class SaveLoadUI : MonoBehaviour
     {
         if (amount <= 0) return;
 
-        if (cachedSaveData == null)
-        {
-            cachedSaveData = (saveSystem != null ? saveSystem.LoadGame() : null) ?? new SaveData
-            {
-                playerName = $"Adventurer {SaveSystem.ActiveSlotIndex + 1}"
-            };
-        }
-
+        cachedSaveData = LoadLatestSaveData();
         cachedSaveData.gold += amount;
-        SaveGame();
+
+        CommitSaveData(syncUpgradeState: false, updateSceneName: false);
+
         if (GoldHUD.Instance != null)
             GoldHUD.Instance.RefreshFromSave();
 
