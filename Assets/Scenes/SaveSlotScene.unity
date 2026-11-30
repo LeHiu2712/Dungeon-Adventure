@@ -5604,6 +5604,62 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &1510184766
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1510184768}
+  - component: {fileID: 1510184767}
+  m_Layer: 0
+  m_Name: SaveLoadUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1510184767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510184766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad2ba0578d1729344b0951635605bd4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveLoadUI
+  saveSystem: {fileID: 1813936307}
+  playerStats: {fileID: 0}
+  playerHealth: {fileID: 0}
+  playerUpgradeState: {fileID: 0}
+  trackCurrentSceneOnSave: 1
+  nonGameplayScenes:
+  - MainMenuScene
+  - SaveSlotScene
+  - HomeScene
+  enableAddGoldHotkey: 1
+  addGoldKey: 103
+  debugGoldAmount: 100
+--- !u!4 &1510184768
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510184766}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1527383164
 GameObject:
   m_ObjectHideFlags: 0
@@ -6551,7 +6607,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1813936308}
   - component: {fileID: 1813936307}
-  - component: {fileID: 1813936306}
   m_Layer: 0
   m_Name: SaveSystem
   m_TagString: Untagged
@@ -6559,30 +6614,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1813936306
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1813936305}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad2ba0578d1729344b0951635605bd4a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SaveLoadUI
-  saveSystem: {fileID: 1813936307}
-  playerStats: {fileID: 0}
-  playerHealth: {fileID: 0}
-  playerUpgradeState: {fileID: 0}
-  trackCurrentSceneOnSave: 1
-  nonGameplayScenes:
-  - MainMenuScene
-  - SaveSlotScene
-  - HomeScene
-  enableAddGoldHotkey: 1
-  addGoldKey: 103
-  debugGoldAmount: 100
 --- !u!114 &1813936307
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9687,3 +9718,4 @@ SceneRoots:
   - {fileID: 1608571721}
   - {fileID: 1177888499}
   - {fileID: 1813936308}
+  - {fileID: 1510184768}

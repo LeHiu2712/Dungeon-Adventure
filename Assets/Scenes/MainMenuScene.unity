@@ -1295,6 +1295,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1436631735}
   - component: {fileID: 1436631734}
+  - component: {fileID: 1436631736}
   m_Layer: 0
   m_Name: MainMenu
   m_TagString: Untagged
@@ -1314,7 +1315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f541e3745ab99724ca50c91970be89c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  saveLoadUI: {fileID: 1813936306}
+  saveLoadUI: {fileID: 1436631736}
   saveSystem: {fileID: 1813936307}
   continueButton: {fileID: 0}
   deleteSaveButton: {fileID: 0}
@@ -1333,6 +1334,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1436631736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436631733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad2ba0578d1729344b0951635605bd4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveLoadUI
+  saveSystem: {fileID: 1813936307}
+  playerStats: {fileID: 0}
+  playerHealth: {fileID: 0}
+  playerUpgradeState: {fileID: 0}
+  trackCurrentSceneOnSave: 1
+  nonGameplayScenes:
+  - MainMenuScene
+  - HomeScene
+  - SaveSlotScene
+  enableAddGoldHotkey: 0
+  addGoldKey: 103
+  debugGoldAmount: 100
 --- !u!1 &1542720559
 GameObject:
   m_ObjectHideFlags: 0
@@ -1665,7 +1690,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1813936308}
   - component: {fileID: 1813936307}
-  - component: {fileID: 1813936306}
   m_Layer: 0
   m_Name: SaveSystem
   m_TagString: Untagged
@@ -1673,30 +1697,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1813936306
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1813936305}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad2ba0578d1729344b0951635605bd4a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SaveLoadUI
-  saveSystem: {fileID: 1813936307}
-  playerStats: {fileID: 0}
-  playerHealth: {fileID: 0}
-  playerUpgradeState: {fileID: 0}
-  trackCurrentSceneOnSave: 1
-  nonGameplayScenes:
-  - MainMenuScene
-  - HomeScene
-  - SaveSlotScene
-  enableAddGoldHotkey: 0
-  addGoldKey: 103
-  debugGoldAmount: 100
 --- !u!114 &1813936307
 MonoBehaviour:
   m_ObjectHideFlags: 0

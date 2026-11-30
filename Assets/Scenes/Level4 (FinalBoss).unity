@@ -1039,6 +1039,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10820db0ce8bf29479cc229ff10af2f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerExperience
+--- !u!114 &279645574 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 385346050255106557, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
+  m_PrefabInstance: {fileID: 279645570}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58e98cb06dce5054ba04db54993176e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
 --- !u!1 &288086138
 GameObject:
   m_ObjectHideFlags: 0
@@ -1502,6 +1513,7 @@ GameObject:
   - component: {fileID: 358712649}
   - component: {fileID: 358712648}
   - component: {fileID: 358712655}
+  - component: {fileID: 358712656}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1688,6 +1700,30 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   maxIterations: 400
+--- !u!114 &358712656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 358712646}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad2ba0578d1729344b0951635605bd4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveLoadUI
+  saveSystem: {fileID: 0}
+  playerStats: {fileID: 279645572}
+  playerHealth: {fileID: 279645574}
+  playerUpgradeState: {fileID: 1219329579}
+  trackCurrentSceneOnSave: 1
+  nonGameplayScenes:
+  - MainMenuScene
+  - SaveSlotScene
+  - HomeScene
+  enableAddGoldHotkey: 0
+  addGoldKey: 103
+  debugGoldAmount: 100
 --- !u!1001 &410644891
 PrefabInstance:
   m_ObjectHideFlags: 0
