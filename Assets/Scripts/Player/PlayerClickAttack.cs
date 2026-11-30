@@ -14,7 +14,8 @@ public class PlayerClickAttack : MonoBehaviour
     [SerializeField] private float bulletSpeedScaling = 0.5f;
 
     [Header("Audio Settings")]
-    private GunController gunController;
+    [SerializeField] private GunController gunController;
+
 
     private PlayerStats stats;
     private float lastAttackTime;
@@ -31,6 +32,8 @@ public class PlayerClickAttack : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale <= 0f) return;
+
         float cooldown = stats != null ? stats.CurrentClickCooldown : 0.5f;
 
         if (Time.time >= lastAttackTime + cooldown)
@@ -39,6 +42,7 @@ public class PlayerClickAttack : MonoBehaviour
             lastAttackTime = Time.time;
         }
     }
+
 
     private void PerformDirectionalAttack()
     {

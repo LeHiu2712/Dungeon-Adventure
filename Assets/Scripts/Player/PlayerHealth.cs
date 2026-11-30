@@ -66,6 +66,11 @@ public class PlayerHealth : MonoBehaviour
             hitFlash.TriggerFlash();
         }
 
+        // Chỉ phát tiếng bị đánh khi Player vẫn còn sống (chết sẽ phát tiếng GameOver)
+        if (currentHealth > 0)
+        {
+            EnemyHitSfx.Instance?.PlayPlayerHitSound();
+        }
 
         if (healthBarUI != null)
         {

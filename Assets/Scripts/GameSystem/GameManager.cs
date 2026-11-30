@@ -221,6 +221,9 @@ public class GameManager : MonoBehaviour
         if (pausePanel != null) pausePanel.SetActive(false);
         if (victoryPanel != null) victoryPanel.SetActive(false);
 
+        if (EnemyHitSfx.Instance != null)
+            EnemyHitSfx.Instance.PlayGameOverSound();
+
         Time.timeScale = 0f;
 
         if (crosshairController != null)
@@ -260,6 +263,9 @@ public class GameManager : MonoBehaviour
         isVictory = true;
         isVictoryPending = false;
         isPaused = false;
+
+        EnemyHitSfx.Instance?.PlayVictorySound();
+
 
         // 2. Chốt lưu toàn bộ tiến trình xuống SaveSystem & xóa dữ liệu Run tạm
         int finalScore = CalculateFinalScore();

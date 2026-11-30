@@ -26,9 +26,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level4 (FinalBoss).unity
     guid: a933c9038c293bb42962cbe1d10fd519
-  - enabled: 0
-    path: Assets/Scenes/Level5(FinalBoss).unity
-    guid: 02481554267616c45bca0022b36c7762
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
