@@ -59,15 +59,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e341d64429ede47efbe32d87cbc11be8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  defaultMaxHealth: 100
+  defaultMaxHealth: 120
   defaultHealingMultiplier: 1
   defaultMoveSpeed: 5
-  defaultPickupRange: 1
+  defaultPickupRange: 1.5
   defaultExpMultiplier: 1
   defaultCritRate: 5
   defaultCritDamage: 150
   defaultProjectileCount: 1
-  defaultClickDamage: 15
+  defaultClickDamage: 18
   defaultClickCooldown: 0.5
   startWithAreaAttackUnlocked: 0
   defaultAreaDamage: 10

@@ -344,13 +344,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 136652fb7d08ad049b6e2e6f3bb9d04b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
-  attackDamage: 35
+  attackDamage: 32
   attackCooldown: 1.1
   attackRange: 9.5
   maxAttackDuration: 2
   projectilePrefab: {fileID: 6721063720715290417, guid: 0552d0395afff274eac58f2a054a4c5a, type: 3}
   firePoint: {fileID: 0}
-  projectileSpeed: 12
+  projectileSpeed: 13
   spawnOffset: 0.5
   animator: {fileID: 2169952274522152982}
 --- !u!114 &363198293965631959
@@ -365,9 +365,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3859edbb63428d2448a4d2f6c88000cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 12000
-  expReward: 1200
-  goldReward: 250
+  maxHealth: 32000
+  expReward: 0
+  goldReward: 200
   healthBar: {fileID: 4654419287721658330}
 --- !u!114 &-5711369617087097503
 MonoBehaviour:

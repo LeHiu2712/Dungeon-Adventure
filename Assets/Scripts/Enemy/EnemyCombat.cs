@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyCombat : MonoBehaviour
+public class EnemyCombat : MonoBehaviour, IEnemyScalable
 {
     [Header("Attack Settings")]
     [SerializeField] private int attackDamage = 25;
@@ -15,6 +15,9 @@ public class EnemyCombat : MonoBehaviour
     [SerializeField] private bool useProximityAttack = false;
     [SerializeField] private float attackRange = 1.5f;
 
+    [Tooltip("Độ rơ tối đa cho phép vượt attackRange ở đúng frame DealDamage. Player chạy xa hơn (attackRange + giá trị này) sẽ né được đòn.")]
+    [SerializeField] private float damageRangeTolerance = 0.15f;
+
     [Header("Directional Hitbox Settings")]
     [SerializeField] private Transform hitboxOrigin;
     [SerializeField] private Vector2 hitboxSize = new Vector2(1.2f, 1.0f);
@@ -24,6 +27,7 @@ public class EnemyCombat : MonoBehaviour
     [SerializeField] private Vector2 rightOffset = new Vector2(0.9f, 0f);
     [SerializeField] private LayerMask playerLayer;
 
+    private int baseAttackDamage;
     private float lastAttackTime = -999f;
     private float attackStartTime = 0f;
     private bool isAttacking = false;
@@ -38,6 +42,8 @@ public class EnemyCombat : MonoBehaviour
 
     private void Awake()
     {
+        baseAttackDamage = attackDamage;
+
         if (animator == null)
             animator = GetComponent<Animator>() ?? GetComponentInChildren<Animator>();
 
@@ -51,6 +57,11 @@ public class EnemyCombat : MonoBehaviour
             enemyAI.SyncAttackRange();
 
         EnsurePlayerReference();
+    }
+
+    public void ApplyDifficultyScaling(float hpMult, float damageMult, float speedMult, float expMult, float goldMult)
+    {
+        attackDamage = Mathf.Max(1, Mathf.RoundToInt(baseAttackDamage * damageMult));
     }
 
     public void SetAttackRange(float range)
@@ -112,7 +123,6 @@ public class EnemyCombat : MonoBehaviour
 
     public void TryStartAttack(Transform target)
     {
-        Debug.Log("attack");
         if (isAttacking || Time.time < lastAttackTime + attackCooldown) return;
 
         lastAttackTime = Time.time;
@@ -180,17 +190,22 @@ public class EnemyCombat : MonoBehaviour
 
     private void GetHitboxCenterAndSize(out Vector2 center, out Vector2 size)
     {
-        Vector2 dir = animator != null ? GetDirectionFromAnimator() : currentAttackDir;
+        // Luôn dùng hướng đã khóa ở StartAttack() để không tự xoay hitbox theo Player đang né
+        Vector2 dir = currentAttackDir;
         center = (Vector2)hitboxOrigin.position + GetOffsetForDirection(dir);
         size = Mathf.Abs(dir.x) > Mathf.Abs(dir.y)
             ? new Vector2(hitboxSize.y, hitboxSize.x)
             : hitboxSize;
     }
 
-    // Gọi qua Animation Event ở đúng frame tung đòn
+    // Gọi qua Animation Event ở frame 4 (đúng frame tung đòn)
     public void DealDamage()
     {
         if (!isAttacking || hasDealtDamageThisAttack) return;
+
+        Vector2 originPos = hitboxOrigin != null ? (Vector2)hitboxOrigin.position : (Vector2)transform.position;
+        float maxAllowedDist = Mathf.Max(0.1f, attackRange + damageRangeTolerance);
+        float maxAllowedSqrDist = maxAllowedDist * maxAllowedDist;
 
         GetHitboxCenterAndSize(out Vector2 center, out Vector2 size);
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, size, 0f, playerLayer);
@@ -198,6 +213,10 @@ public class EnemyCombat : MonoBehaviour
         foreach (Collider2D hit in hits)
         {
             if (!hit.CompareTag("Player")) continue;
+
+            // Kiểm tra khoảng cách thực tế tại đúng frame tung đòn: nếu Player đã chạy ra xa -> trượt
+            Vector2 closestPoint = hit.ClosestPoint(originPos);
+            if ((closestPoint - originPos).sqrMagnitude > maxAllowedSqrDist) continue;
 
             PlayerHealth playerHealth = hit.GetComponentInParent<PlayerHealth>();
             if (playerHealth != null)
@@ -209,7 +228,7 @@ public class EnemyCombat : MonoBehaviour
         }
     }
 
-    // Gọi qua Animation Event ở cuối clip hoặc tự kích hoạt sau attackDurationFallback
+    // Gọi qua Animation Event ở frame 6 hoặc tự kích hoạt sau attackDurationFallback
     public void EndAttackAnimation()
     {
         if (!isAttacking) return;
@@ -225,16 +244,11 @@ public class EnemyCombat : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        if (useProximityAttack)
-        {
-            Gizmos.color = new Color(1f, 0.8f, 0f, 0.25f);
-            Gizmos.DrawWireSphere(transform.position, attackRange);
-        }
+        Gizmos.color = new Color(1f, 0.8f, 0f, 0.25f);
+        Gizmos.DrawWireSphere(transform.position, attackRange + damageRangeTolerance);
 
         Transform origin = hitboxOrigin != null ? hitboxOrigin : transform;
-        Vector2 dir = (Application.isPlaying && animator != null)
-            ? GetDirectionFromAnimator()
-            : currentAttackDir;
+        Vector2 dir = Application.isPlaying ? currentAttackDir : Vector2.down;
 
         Vector2 center = (Vector2)origin.position + GetOffsetForDirection(dir);
         Vector2 size = Mathf.Abs(dir.x) > Mathf.Abs(dir.y)

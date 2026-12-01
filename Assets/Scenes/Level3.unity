@@ -363,7 +363,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 24a14df1659dfad46a6f0d723f1d6c44, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.3
+  m_Volume: 0.4
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -41644,16 +41644,16 @@ MonoBehaviour:
   escalationInterval: 30
   extraEnemiesPerTier: 3
   intervalReductionPerTier: 0.15
-  levelHpMultiplier: 1.9
-  levelDamageMultiplier: 1.3
+  levelHpMultiplier: 2.25
+  levelDamageMultiplier: 1.12
   levelSpeedMultiplier: 1.08
-  levelExpMultiplier: 0.75
-  levelGoldMultiplier: 1.4
+  levelExpMultiplier: 2.4
+  levelGoldMultiplier: 1
   hpBonusPerTier: 0.1
   damageBonusPerTier: 0.05
   speedBonusPerTier: 0.02
   expBonusPerTier: 0
-  goldBonusPerTier: 0.1
+  goldBonusPerTier: 0
   enableTimedBoss: 1
   bossPrefab: {fileID: 7825360178854800978, guid: 7078a4c2738454b2babcc00070f7e56c, type: 3}
   bossSpawnTime: 120

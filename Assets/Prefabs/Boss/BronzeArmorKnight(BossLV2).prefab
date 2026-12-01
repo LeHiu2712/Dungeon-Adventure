@@ -270,7 +270,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7882b81693cbf8459ebdaad87d90666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCombat
-  attackDamage: 26
+  attackDamage: 22
   animator: {fileID: 1266295813221478168}
   attackCooldown: 1.4
   attackDurationFallback: 0.6
@@ -319,9 +319,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3859edbb63428d2448a4d2f6c88000cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 3200
-  expReward: 500
-  goldReward: 80
+  maxHealth: 5500
+  expReward: 2000
+  goldReward: 100
   healthBar: {fileID: 5353513670941065626}
 --- !u!114 &4059805202126461042
 MonoBehaviour:

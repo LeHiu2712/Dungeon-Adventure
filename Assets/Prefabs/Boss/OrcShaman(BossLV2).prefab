@@ -655,9 +655,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3859edbb63428d2448a4d2f6c88000cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 6500
-  expReward: 800
-  goldReward: 120
+  maxHealth: 14000
+  expReward: 5000
+  goldReward: 150
   healthBar: {fileID: 119230506309563510}
 --- !u!114 &8498618510708762043
 MonoBehaviour:
@@ -692,7 +692,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 136652fb7d08ad049b6e2e6f3bb9d04b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
-  attackDamage: 28
+  attackDamage: 26
   attackCooldown: 1.4
   attackRange: 8.5
   maxAttackDuration: 2

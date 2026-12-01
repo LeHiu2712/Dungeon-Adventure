@@ -426,7 +426,6 @@ GameObject:
   - component: {fileID: 4649482278561514985}
   - component: {fileID: -4468136118192020690}
   - component: {fileID: -6313266387011987351}
-  - component: {fileID: 2973405214086899950}
   m_Layer: 7
   m_Name: Skeleton
   m_TagString: Enemy
@@ -564,6 +563,7 @@ MonoBehaviour:
   attackOnColliderTouch: 1
   useProximityAttack: 1
   attackRange: 1
+  damageRangeTolerance: 0.15
   hitboxOrigin: {fileID: 0}
   hitboxSize: {x: 1, y: 1}
   downOffset: {x: 0, y: -0.5}
@@ -585,9 +585,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83c2ad0c2d2b1d0408195c74fbe6cd5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 50
-  expReward: 50
-  goldReward: 4
+  maxHealth: 65
+  expReward: 60
+  goldReward: 1
+  goldDropChance: 0.55
   healthBar: {fileID: 119230506309563510}
 --- !u!114 &8498618510708762043
 MonoBehaviour:
@@ -723,18 +724,3 @@ MonoBehaviour:
   autoSizeCollider: 1
   colliderRadiusMultiplier: 1.25
   manualColliderRadius: 0.25
---- !u!114 &2973405214086899950
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7825360178854800978}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c4154ed1fd0f4d2448eb49506f0076dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
-  player: {fileID: 0}
-  chaseRange: 99
-  attackRange: 1

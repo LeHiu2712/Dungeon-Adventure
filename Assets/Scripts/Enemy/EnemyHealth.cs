@@ -8,6 +8,9 @@ public class EnemyHealth : MonoBehaviour, IEnemyScalable
     [Header("EXP & Gold Reward Settings")]
     [SerializeField] private int expReward = 20;
     [SerializeField] private int goldReward = 2;
+    [Tooltip("Tỉ lệ rơi vàng khi quái chết (1 = 100%, 0.55 = 55%). Dùng để cân bằng tổng vàng khi mật độ quái Swarm cao.")]
+    [Range(0f, 1f)]
+    [SerializeField] private float goldDropChance = 1f;
 
     [Header("UI Settings")]
     [SerializeField] private EnemyHealthBar healthBar;
@@ -128,7 +131,7 @@ public class EnemyHealth : MonoBehaviour, IEnemyScalable
             ExpOrbSpawner.Instance.SpawnOrbs(expReward, transform.position);
         }
 
-        if (GoldSpawner.Instance != null)
+        if (GoldSpawner.Instance != null && goldReward > 0 && Random.value <= goldDropChance)
         {
             GoldSpawner.Instance.SpawnGold(goldReward, transform.position);
         }
