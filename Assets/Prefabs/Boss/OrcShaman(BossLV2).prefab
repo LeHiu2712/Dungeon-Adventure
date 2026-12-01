@@ -425,6 +425,7 @@ GameObject:
   - component: {fileID: -2173676430248414049}
   - component: {fileID: 8498618510708762043}
   - component: {fileID: 1785122787643923485}
+  - component: {fileID: 4205157094196135570}
   m_Layer: 10
   m_Name: OrcShaman(BossLV2)
   m_TagString: Boss
@@ -700,3 +701,19 @@ MonoBehaviour:
   projectileSpeed: 10
   spawnOffset: 0.5
   animator: {fileID: 2371299315985156686}
+--- !u!114 &4205157094196135570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7825360178854800978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f6e25f211db745bbbd0737236add06d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OffscreenTarget
+  iconSprite: {fileID: 4408406346810168619, guid: ccc3233840e3c45e1bccbf0b14858d4b, type: 3}
+  arrowColor: {r: 1, g: 0.2, b: 0.2, a: 1}
+  iconColor: {r: 1, g: 1, b: 1, a: 1}
+  worldOffset: {x: 0, y: 0, z: 0}

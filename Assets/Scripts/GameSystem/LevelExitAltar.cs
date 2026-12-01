@@ -26,6 +26,7 @@ public class LevelExitAltar : MonoBehaviour
     [Header("Settings")]
     [Tooltip("Để false cho Level 1 -> Level 4. Riêng Level 5 (Final Boss) bật true để không mở cổng qua màn.")]
     [SerializeField] private bool isFinalLevel = false;
+    [SerializeField] private OffscreenTarget offscreenTarget;
 
     private SpriteRenderer[] runeRenderers;
     private bool isActivated = false;
@@ -66,6 +67,10 @@ public class LevelExitAltar : MonoBehaviour
         {
             runeRenderers = runeObject.GetComponentsInChildren<SpriteRenderer>(true);
         }
+
+        if (offscreenTarget == null)
+            offscreenTarget = GetComponent<OffscreenTarget>();
+
     }
 
     private void Start()
@@ -155,5 +160,9 @@ public class LevelExitAltar : MonoBehaviour
         {
             triggerCollider.enabled = active;
         }
+
+        if (offscreenTarget != null)
+            offscreenTarget.enabled = active;
+
     }
 }

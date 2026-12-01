@@ -947,7 +947,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
   targetSceneName: Level1
-  savePermanentDataOnEnter: 0
+  savePermanentDataOnEnter: 1
   saveLoadUI: {fileID: 0}
   preserveRunStateOnEnter: 0
   onBeforeSceneLoad:
@@ -1194,10 +1194,6 @@ PrefabInstance:
     - target: {fileID: 3287375760105945960, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
       propertyPath: volume
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3577622894895422714, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
-      propertyPath: defaultClickDamage
-      value: 9999
       objectReference: {fileID: 0}
     - target: {fileID: 5426294294412184834, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
       propertyPath: m_Name

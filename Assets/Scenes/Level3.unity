@@ -1385,6 +1385,60 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4fdd2d191ed68b0458ac373d43e8de1e, type: 3}
+--- !u!1 &330461449
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 330461450}
+  - component: {fileID: 330461451}
+  m_Layer: 5
+  m_Name: OffscreenIndicatorManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &330461450
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330461449}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.0000799, y: 1.0000799, z: 1.0000799}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2134450147}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &330461451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330461449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5560cc7fd522444a1833c51215446a48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OffscreenIndicatorManager
+  indicatorPrefab: {fileID: 6245793813182142569, guid: 1a26dec5534a640dc902328f614cd813, type: 3}
+  targetCamera: {fileID: 2076140711}
+  edgePaddingX: 0.06
+  edgePaddingY: 0.11
+  onScreenMargin: 0.02
+  hideWhenPaused: 1
 --- !u!1 &354541770
 GameObject:
   m_ObjectHideFlags: 0
@@ -48184,6 +48238,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1605644877053889582, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1576057443}
+    - targetCorrespondingSourceObject: {fileID: 1605644877053889582, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1576057446}
   m_SourcePrefab: {fileID: 100100000, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
 --- !u!1 &1576057440 stripped
 GameObject:
@@ -48222,6 +48279,7 @@ MonoBehaviour:
   maxRuneAlpha: 1
   extraActivatedEffects: []
   isFinalLevel: 0
+  offscreenTarget: {fileID: 1576057446}
 --- !u!114 &1576057444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48283,6 +48341,22 @@ MonoBehaviour:
   onPlayerExit:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1576057446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1576057440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f6e25f211db745bbbd0737236add06d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OffscreenTarget
+  iconSprite: {fileID: 21300142, guid: 29c9cded5e558164aaf8c9bf08aa1510, type: 3}
+  arrowColor: {r: 0.2, g: 0.9411765, b: 1, a: 1}
+  iconColor: {r: 1, g: 1, b: 1, a: 1}
+  worldOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &1587823249
 GameObject:
   m_ObjectHideFlags: 0
@@ -48762,14 +48836,6 @@ PrefabInstance:
     - target: {fileID: 5426294294412184834, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 7151035782831842565, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
-      propertyPath: m_Volume
-      value: 0.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 7151035782831842565, guid: 1bd2815a7c6a5214a935c91f7c7cb94a, type: 3}
-      propertyPath: m_Resource
-      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -49821,112 +49887,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1605644877053889582, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1798747610}
-    - targetCorrespondingSourceObject: {fileID: 1605644877053889582, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1798747609}
-    - targetCorrespondingSourceObject: {fileID: 1605644877053889582, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1798747608}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
---- !u!1 &1798747605 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1605644877053889582, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
-  m_PrefabInstance: {fileID: 1798747604}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1798747606 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7618337930763147654, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
-  m_PrefabInstance: {fileID: 1798747604}
-  m_PrefabAsset: {fileID: 0}
---- !u!61 &1798747607 stripped
-BoxCollider2D:
-  m_CorrespondingSourceObject: {fileID: 3116120331690049770, guid: 0d741b15d59437f4c8fe0a4f59c8d452, type: 3}
-  m_PrefabInstance: {fileID: 1798747604}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1798747608
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1798747605}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 452acdccfc875452a961726b08a5bf81, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LevelExitAltar
-  enemySpawner: {fileID: 0}
-  interactableZone: {fileID: 0}
-  triggerCollider: {fileID: 1798747607}
-  runeObject: {fileID: 1798747606}
-  pulseRuneGlow: 1
-  pulseSpeed: 3
-  minRuneAlpha: 0.55
-  maxRuneAlpha: 1
-  extraActivatedEffects: []
-  isFinalLevel: 0
---- !u!114 &1798747609
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1798747605}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 549c6575497314585818a6ad722adee1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
-  targetSceneName: Level2
-  savePermanentDataOnEnter: 0
-  saveLoadUI: {fileID: 0}
-  preserveRunStateOnEnter: 1
-  onBeforeSceneLoad:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &1798747610
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1798747605}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2da9691cb50a4e75853f3209c2f50d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InteractableZone
-  interactKey: 102
-  promptMessage: '[F] Proceed to Next Level'
-  allowWhenPaused: 0
-  promptObject: {fileID: 19951526}
-  promptText: {fileID: 19951527}
-  blockingPanels: []
-  onInteract:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1798747609}
-        m_TargetAssemblyTypeName: ScenePortal, Assembly-CSharp
-        m_MethodName: EnterScene
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onPlayerEnter:
-    m_PersistentCalls:
-      m_Calls: []
-  onPlayerExit:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1001 &1806658534
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51464,6 +51426,7 @@ RectTransform:
   - {fileID: 1978539857}
   - {fileID: 1980880688}
   - {fileID: 19160366}
+  - {fileID: 330461450}
   - {fileID: 1182571018}
   - {fileID: 393859656}
   - {fileID: 1486148630}
