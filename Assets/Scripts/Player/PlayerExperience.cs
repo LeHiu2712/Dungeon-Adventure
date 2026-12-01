@@ -7,7 +7,9 @@ public class PlayerExperience : MonoBehaviour
     [Header("Level & EXP Settings")]
     [SerializeField] private int currentLevel = 1;
     [SerializeField] private int currentExp = 0;
-    [SerializeField] private int baseExpPerLevel = 100;
+    [SerializeField] private int baseExpPerLevel = 95;
+    [Tooltip("Số mũ tăng trưởng EXP theo cấp (1.35 giúp Default đạt ~Lv60 và Build EXP đạt ~Lv90 với mật độ Swarm 4 màn).")]
+    [SerializeField] private float expExponent = 1.35f;
 
     [Header("Level Up Heal Settings")]
     [Tooltip("Phần trăm máu tối đa được hồi mỗi khi nhân vật lên cấp.")]
@@ -41,7 +43,8 @@ public class PlayerExperience : MonoBehaviour
 
     public int GetExpNeededForNextLevel()
     {
-        return currentLevel * baseExpPerLevel;
+        float required = baseExpPerLevel * Mathf.Pow(Mathf.Max(1, currentLevel), expExponent);
+        return Mathf.Max(1, Mathf.RoundToInt(required));
     }
 
     private void LevelUp()
@@ -85,5 +88,4 @@ public class PlayerExperience : MonoBehaviour
         currentLevel = Mathf.Max(1, savedLevel);
         currentExp = Mathf.Max(0, savedExp);
     }
-
 }

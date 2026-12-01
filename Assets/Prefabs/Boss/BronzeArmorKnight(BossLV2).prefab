@@ -54,6 +54,7 @@ GameObject:
   - component: {fileID: 8813981433940490796}
   - component: {fileID: -1278414820369401527}
   - component: {fileID: 4059805202126461042}
+  - component: {fileID: 3368076970156641015}
   m_Layer: 10
   m_Name: BronzeArmorKnight(BossLV2)
   m_TagString: Boss
@@ -269,7 +270,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7882b81693cbf8459ebdaad87d90666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCombat
-  attackDamage: 26
+  attackDamage: 22
   animator: {fileID: 1266295813221478168}
   attackCooldown: 1.4
   attackDurationFallback: 0.6
@@ -318,9 +319,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3859edbb63428d2448a4d2f6c88000cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 3200
-  expReward: 500
-  goldReward: 80
+  maxHealth: 5500
+  expReward: 2000
+  goldReward: 100
   healthBar: {fileID: 5353513670941065626}
 --- !u!114 &4059805202126461042
 MonoBehaviour:
@@ -336,6 +337,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitFlashEffect
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashDuration: 0.1
+--- !u!114 &3368076970156641015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184839463338892182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f6e25f211db745bbbd0737236add06d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OffscreenTarget
+  iconSprite: {fileID: -2450840472510225380, guid: 210456bbb85cd9f4e8c107c392579201, type: 3}
+  arrowColor: {r: 1, g: 0.2, b: 0.2, a: 1}
+  iconColor: {r: 1, g: 1, b: 1, a: 1}
+  worldOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &3562754961731232467
 GameObject:
   m_ObjectHideFlags: 0

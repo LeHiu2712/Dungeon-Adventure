@@ -173,7 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   speed: 8
   damage: 15
-  lifeTime: 3
+  lifeTime: 1.2
 --- !u!95 &563141350209749745
 Animator:
   serializedVersion: 7

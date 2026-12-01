@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections.Generic;
+
 
 [RequireComponent(typeof(PlayerStats))]
 public class PlayerMovement : MonoBehaviour
@@ -49,6 +51,8 @@ public class PlayerMovement : MonoBehaviour
 
     private bool isDashing;
     private bool isIgnoringEnemyCollision;
+    private readonly List<(int layerA, int layerB)> ignoredLayerPairs = new List<(int, int)>();
+
     private float dashTimeRemaining;
     private float cooldownTimeRemaining;
     private float postDashInvincibleRemaining;
@@ -257,18 +261,47 @@ public class PlayerMovement : MonoBehaviour
         if (isIgnoringEnemyCollision == ignore) return;
         isIgnoringEnemyCollision = ignore;
 
-        int playerLayer = gameObject.layer;
-        if (passThroughLayerNames == null) return;
-
-        for (int i = 0; i < passThroughLayerNames.Length; i++)
+        if (ignore)
         {
-            int enemyLayer = LayerMask.NameToLayer(passThroughLayerNames[i]);
-            if (enemyLayer != -1 && enemyLayer != playerLayer)
+            ignoredLayerPairs.Clear();
+            if (passThroughLayerNames == null) return;
+
+            // Lấy toàn bộ Layer của các Collider trên Player (gồm cả Player và object con DropShadow)
+            Collider2D[] playerColliders = GetComponentsInChildren<Collider2D>(false);
+            HashSet<int> playerLayers = new HashSet<int> { gameObject.layer };
+            for (int i = 0; i < playerColliders.Length; i++)
             {
-                Physics2D.IgnoreLayerCollision(playerLayer, enemyLayer, ignore);
+                if (!playerColliders[i].isTrigger)
+                    playerLayers.Add(playerColliders[i].gameObject.layer);
+            }
+
+            foreach (int myLayer in playerLayers)
+            {
+                for (int i = 0; i < passThroughLayerNames.Length; i++)
+                {
+                    int targetLayer = LayerMask.NameToLayer(passThroughLayerNames[i]);
+                    if (targetLayer == -1) continue;
+
+                    // Chỉ tắt những cặp vốn đang bật va chạm để khi bật lại không làm sai Matrix gốc
+                    if (!Physics2D.GetIgnoreLayerCollision(myLayer, targetLayer))
+                    {
+                        Physics2D.IgnoreLayerCollision(myLayer, targetLayer, true);
+                        ignoredLayerPairs.Add((myLayer, targetLayer));
+                    }
+                }
             }
         }
+        else
+        {
+            for (int i = 0; i < ignoredLayerPairs.Count; i++)
+            {
+                var pair = ignoredLayerPairs[i];
+                Physics2D.IgnoreLayerCollision(pair.layerA, pair.layerB, false);
+            }
+            ignoredLayerPairs.Clear();
+        }
     }
+
 
     private void OnDisable()
     {

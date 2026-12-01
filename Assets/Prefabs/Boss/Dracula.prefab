@@ -93,6 +93,7 @@ GameObject:
   - component: {fileID: 4408253228174229474}
   - component: {fileID: 1344675801147173152}
   - component: {fileID: 363198293965631959}
+  - component: {fileID: -5711369617087097503}
   m_Layer: 10
   m_Name: Dracula
   m_TagString: Boss
@@ -343,13 +344,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 136652fb7d08ad049b6e2e6f3bb9d04b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
-  attackDamage: 35
+  attackDamage: 32
   attackCooldown: 1.1
   attackRange: 9.5
   maxAttackDuration: 2
   projectilePrefab: {fileID: 6721063720715290417, guid: 0552d0395afff274eac58f2a054a4c5a, type: 3}
   firePoint: {fileID: 0}
-  projectileSpeed: 10
+  projectileSpeed: 13
   spawnOffset: 0.5
   animator: {fileID: 2169952274522152982}
 --- !u!114 &363198293965631959
@@ -364,10 +365,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3859edbb63428d2448a4d2f6c88000cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 12000
-  expReward: 1200
-  goldReward: 250
+  maxHealth: 32000
+  expReward: 0
+  goldReward: 200
   healthBar: {fileID: 4654419287721658330}
+--- !u!114 &-5711369617087097503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5236170980025766678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f6e25f211db745bbbd0737236add06d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OffscreenTarget
+  iconSprite: {fileID: 1202843993, guid: f47944ccc2f8c91468ed57c6a08bb603, type: 3}
+  arrowColor: {r: 1, g: 0.2, b: 0.2, a: 1}
+  iconColor: {r: 1, g: 1, b: 1, a: 1}
+  worldOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &5517685474201861314
 GameObject:
   m_ObjectHideFlags: 0

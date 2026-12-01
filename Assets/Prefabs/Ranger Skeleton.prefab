@@ -371,13 +371,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83c2ad0c2d2b1d0408195c74fbe6cd5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 50
-  expReward: 50
-  goldReward: 3
+  maxHealth: 65
+  expReward: 60
+  goldReward: 2
+  goldDropChance: 0.75
   healthBar: {fileID: 8735217810897356304}
-  enemyHitSfx: {fileID: 0}
-  sfxSource: {fileID: 0}
-  hitClips: []
 --- !u!114 &8413124328273212187
 MonoBehaviour:
   m_ObjectHideFlags: 0
